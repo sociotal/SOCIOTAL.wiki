@@ -64,7 +64,7 @@ Response JSON:
                             },
                             {
                                 "name": "Location",
-                                "value": "-0.58823666, 51.24346692",
+                                "value": "12.34567, -12.34567",
                                 "type": "http://sensorml.com/ont/swe/property/Location"
                             }
                         ]
@@ -142,7 +142,7 @@ Response JSON:
                             },
                             {
                                 "name": "Location",
-                                "value": "-0.58823666, 51.24346692",
+                                "value": "12.34567, -12.34567",
                                 "type": "http://sensorml.com/ont/swe/property/Location"
                             }
                         ]
@@ -220,7 +220,7 @@ Response JSON:
                             },
                             {
                                 "name": "Location",
-                                "value": "-0.58823666, 51.24346692",
+                                "value": "12.34567, -12.34567",
                                 "type": "http://sensorml.com/ont/swe/property/Location"
                             }
                         ]
@@ -280,7 +280,7 @@ Payload:
                         },
                         {
                             "type": "http://sensorml.com/ont/swe/property/Location",
-                            "value": "-0.5931919, 51.2434711",
+                            "value": "12.34567, -12.34567",
                             "name": "Location"
                         }
                     ],
@@ -329,7 +329,7 @@ Response JSON:
                             },
                             {
                                 "type": "http://sensorml.com/ont/swe/property/Location",
-                                "value": "-0.5931919, 51.2434711",
+                                "value": "12.34567, -12.34567",
                                 "name": "Location"
                             }
                         ],
@@ -381,7 +381,7 @@ Payload:
                         },
                         {
                             "type": "http://sensorml.com/ont/swe/property/Location",
-                            "value": "-0.5931919, 51.2434711",
+                            "value": "12.34567, -12.34567",
                             "name": "Location"
                         }
                     ],
@@ -430,7 +430,7 @@ Response JSON:
                             },
                             {
                                 "type": "http://sensorml.com/ont/swe/property/Location",
-                                "value": "-0.5931919, 51.2434711",
+                                "value": "12.34567, -12.34567",
                                 "name": "Location"
                             }
                         ],
@@ -483,7 +483,7 @@ Payload:
                         },
                         {
                             "type": "http://sensorml.com/ont/swe/property/Location",
-                            "value": "51.2431, 0.5894",
+                            "value": "12.34567, -12.34567",
                             "name": "Location"
                         }
                     ],
@@ -532,7 +532,7 @@ Response JSON:
                             },
                             {
                                 "type": "http://sensorml.com/ont/swe/property/Location",
-                                "value": "51.2431, 0.5894",
+                                "value": "12.34567, -12.34567",
                                 "name": "Location"
                             }
                         ],
