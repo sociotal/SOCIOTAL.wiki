@@ -58,4 +58,48 @@ The payload includes a list of **contextRegistration** elements, each one with t
 * **providing application** (or Context Provider):  the URL that represents the actual context information for the entities and attributes being registered. In the example we are assuming that all the sensors info (attribute values) are provided by [http://capella.tlmat.unican.es:3500/SocIoTal_Context_UC_REST/NGSI10_API] (currently, just an example). IMPORTANT: if we’re defining a list of entities within the same registration request, all will share the same “providing application” value.
 * **duration**: sets the duration of the registration so after that time has passed it can be considered as expired (however, duration can be extended). ISO 8601 standard is used for duration format, for example "P1M" means "one month".
 
+When performing the above example, the response payload will be something similar to:
+```
+{
+	"duration": "P1M",
+	"registrationId": "549304a81860a3e2039f5ae4"
+}
+```
+The registrationId provides a unique reference to the registration. It is used for updating (when needed) the registration of the entity/ies, by adding it to a new “registerContext” request (within the payload), for example:
+```
+{
+	"contextRegistrations": [{
+		"entities": [{
+			"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+			"type": "urn:x-org:sociotal:resource:device",
+			"isPattern": "false"
+		}],
+		"attributes": [{
+			"name": "AmbientTemperature",
+			"isDomain": "false",
+			"type": "http://sensorml.com/ont/swe/property/AmbientTemperature"
+		},
+		{
+			"name": "HumidityValue",
+			"isDomain": "false",
+			"type": "http://sensorml.com/ont/swe/property/HumidityValue"
+		},
+		{
+			"name": "Location",
+			"isDomain": "false",
+			"type": "http://sensorml.com/ont/swe/property/Location"
+		}],
+		"providingApplication": "http://capella.tlmat.unican.es:3500/SocIoTal_Context_UC_REST/NGSI10_API"
+	}],
+	"duration": "PT1H",
+	"registrationId": "549304a81860a3e2039f5ae4"
+}
+```
+This is the way to **MODIFY** existing context registrations. The example above changes de duration of the registered context to 1 hour, but other attributes, types or names could also be modified by including them in the “registerContext” payload.
+OMA NGSI9 does not (currently) provide methods to **DELETE** context registrations.
+**PROVIDING APPLICATION** element: as mentioned above, this element will provide (when discovering request is performed) the URL of the service providing the related Context Information --> The Context Provider. 
+
+Using ORION Context Broker when implementing SocIoTal Context Manager (centralized), when a query or update operation (NGSI10) is requested and the targeted context element is not stored locally (i.e. in Orion’s internal database) but a Context Provider is registered (“providingApplication” element is defined) for that context element, then this request (NGSI10 context query/update) will be forwarded to the Context Provider URL specified. In this case, Orion acts as a pure "NGSI proxy" (i.e. doesn't cache the result of the query internally) and, from the point of view of the client launching the original request, the process is mostly transparent. In this case, the Context Provider specified is supposed to implement the NGSI10 API (at least partially) to support the query/update operation.
+
+
 
