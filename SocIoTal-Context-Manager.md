@@ -591,13 +591,13 @@ Payload [ONTIMEINTERVAL]
 	}]
 }
 ```
--	**“entities”** and **“attributes”** define which context elements will be included in the notification message. They work the same way as in the queryContext request, so lists of attributes or patterns in the entity id can be included to specify a set of entities and/or attributes the requestor would like to be subscribed.
--	**“reference”** element specifies the callback function where the Context Manager is going to send the notifications (when happen). It will POST a JSON object including the context information to the URL pointed here.
--	**“duration”** gives the subscription duration, specified using the ISO 8601 standard format, for example “P1M” means 1 moth. 
--	**“condValues”** specifies:
+*	**“entities”** and **“attributes”** define which context elements will be included in the notification message. They work the same way as in the queryContext request, so lists of attributes or patterns in the entity id can be included to specify a set of entities and/or attributes the requestor would like to be subscribed.
+*	**“reference”** element specifies the callback function where the Context Manager is going to send the notifications (when happen). It will POST a JSON object including the context information to the URL pointed here.
+*	**“duration”** gives the subscription duration, specified using the ISO 8601 standard format, for example “P1M” means 1 moth. 
+*	**“condValues”** specifies:
 ⋅⋅*	ONCHANGE subscription: the attribute or set of attributes that, when changing, triggers a notification.
 ⋅⋅*	ONTIMEINTERVAL subscription: the time between received notifications.
--	**“throttling”** specifies a minimum inter-notification arrival time. So, setting throttling to 5 seconds as in the example above makes that a notification will not be sent if a previous notification was sent less than 5 seconds ago, no matter how many actual changes take place in that period.
+*	**“throttling”** specifies a minimum inter-notification arrival time. So, setting throttling to 5 seconds as in the example above makes that a notification will not be sent if a previous notification was sent less than 5 seconds ago, no matter how many actual changes take place in that period.
 
 Response
 ```
