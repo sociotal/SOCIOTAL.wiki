@@ -156,6 +156,7 @@ This example searches for all context provided by SocIoTal entities. The respons
 }
 ```
 Using an empty set of attributes (by not providing an “attributes” element, as in the example) in the request, the discovering process searches for any registered entity matching the “entities” element, no matter which attributes have been registered. If a discovering process based on an attribute or a set of attributes is required, the name (or names) of the attribute(s) to search for should be included in the request, within the “attributes” element:
+Payload
 ```
 {
 	"entities": [{
