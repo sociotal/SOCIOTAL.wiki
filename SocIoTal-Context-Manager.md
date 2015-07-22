@@ -13,7 +13,7 @@ SocIoTal Context Manager NGSI9 API is represented by the URI:
 ```
 
 ###registerContext
-Register NEW Context Entities or UPDATE existing ones, including their attribute names and availability. THIS should be the first operation to be performed when creating a new Context Entity.
+Register NEW Context Entities or UPDATE existing ones, including their attribute names and availability. This should be the first operation to be performed when creating a new Context Entity.
 ```
 SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
 POST                /SocIoTal_CM_REST_V2/NGSI9_API/registerContext
