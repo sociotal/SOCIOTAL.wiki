@@ -96,7 +96,9 @@ The registrationId provides a unique reference to the registration. It is used f
 }
 ```
 This is the way to **MODIFY** existing context registrations. The example above changes de duration of the registered context to 1 hour, but other attributes, types or names could also be modified by including them in the “registerContext” payload.
+
 OMA NGSI9 does not (currently) provide methods to **DELETE** context registrations.
+
 **PROVIDING APPLICATION** element: as mentioned above, this element will provide (when discovering request is performed) the URL of the service providing the related Context Information --> The Context Provider. 
 
 Using ORION Context Broker when implementing SocIoTal Context Manager (centralized), when a query or update operation (NGSI10) is requested and the targeted context element is not stored locally (i.e. in Orion’s internal database) but a Context Provider is registered (“providingApplication” element is defined) for that context element, then this request (NGSI10 context query/update) will be forwarded to the Context Provider URL specified. In this case, Orion acts as a pure "NGSI proxy" (i.e. doesn't cache the result of the query internally) and, from the point of view of the client launching the original request, the process is mostly transparent. In this case, the Context Provider specified is supposed to implement the NGSI10 API (at least partially) to support the query/update operation.
