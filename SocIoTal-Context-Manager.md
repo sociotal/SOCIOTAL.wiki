@@ -164,3 +164,80 @@ Using an empty set of attributes (by not providing an “attributes” element, 
 	"attributes": ["AmbientTemperature"]
 }
 ```
+###subscribeContextAvailability
+Allows the asynchronous discovery of the potential set of context entities belonging to an identified type and/or providing desired attributes. This is, by using this method, we will could receive (by POST method) an asynchronous notification (to the “reference” registered callback function) when a new entity is added to SocIoTal group (or an existing one changes), when a new device appears or when a new “AmbientTemperature” attribute is added (by a new entity or an existing one). Also, different options can be combined, in order to subscribe e.g. to devices registered within SocIoTal and providing “AmbientTemperature” information.
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI9_API/subscribeContextAvailability
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload
+```
+{
+	"entities": [{
+		"type": "urn:x-org:sociotal:resource:device",
+		"isPattern": "true",
+		"id": "SocIoTal.*"
+	}],
+	"attributes": ["AmbientTemperature", "HumidityValue"],
+	"reference": "http://capela.unican.es:1650/Callback_Apps/Listeners/LogWriterFile",
+	"duration": "P1M"
+}
+```
+This request will return a subscriptionId which will identify the context subscription.
+
+###unsubscribeContextAvailability
+Just deletes an existing subscription to discover Context Information. The payload will only contain the “subscriptionId” returned by the “subscribeContextAvailability” method.
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI9_API/unsubscribeContextAvailability
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload
+```
+{
+    "subscriptionId": "55a51fbad9e4be3111e2a2d1"
+}
+```
+###updateContextAvailabilitySubscription
+This method updates an existing context availability subscription (performed using NGSI9 “subscribeContextAvailability). The request includes, in its payload, the “subscriptionId” element that identifies the subscription to modify and the set of elements to be updated:
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI9_API/updateContextAvailabilitySubscription
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload
+```
+{
+	"entities": [{
+		"type": "urn:x-org:sociotal:resource:device",
+		"isPattern": "true",
+		"id": "SocIoTal.*"
+	}],
+	"attributes": ["HumidityValue"],
+	"duration": "P1D",
+	"subscriptionId": "54b406a01860a3cc3260a7e0"
+}
+```
+This example will keep the devices, but changes the attributes (this time only devices providing Humidity values will be targeted) and the duration, set to 1 day. 
+
+####What can be updated through a Context Availability Subscription?
+Although the payload used by an updateContextAvailabilitySubscription is pretty similar to the one in the subscribeContextAvailability request, not all fields can be updated. In particular, the following fields cannot be updated:
+*	subscriptionId (you must include it in the request but you can’t change it)
+*	reference
+The following fields can be updated:
+*	entityIdList 
+*	attributeList
+*	duration
+
+
+
