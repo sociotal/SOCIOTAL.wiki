@@ -1,0 +1,1 @@
+# SocIoTal Context Manager API
