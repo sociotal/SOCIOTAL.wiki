@@ -477,4 +477,136 @@ Payload
 	"updateAction": "DELETE"
 }
 ```
+###queryContext
+Retrieval of Context Information. The requestor can specify restrictions on returned Context Information and perform context searching. The standard response includes all the attributes belonging to the given entities with their current values. An empty attributes element in the request will return all the attributes of the entity. If you include an actual list of attributes (e.g. “AmbientTemperature”) only that are retrieved. A powerful feature (based on functionalities provided by Orion Context Broker) is that a regular expression for the entity ID can be used. For example, all SocIoTal Weather Stations context information could be retrieved by using “SocIoTal:IoTWeek:WeatherStation:.*” as “id” and “true” as “isPattern” elements. In the case that a list of context entities are required, a “limit” param can be included, so the response will be limited to the first “n” hits. 
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI10_API/queryContext?limit=1
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload
+```
+{"entities":[
+    {"type":"",
+     "isPattern":"false",
+     "id":"SocIoTal:IoTWeek:WeatherStation:Dev_001"
+    }
+  ],
+"attributes":["AmbientTemperature"]
+}
+```
+Response
+```
+{
+	"errorCode": {
+		"details": "Count: 1",
+		"reasonPhrase": "OK",
+		"code": "200"
+	},
+	"contextResponses": [{
+		"statusCode": {
+			"reasonPhrase": "OK",
+			"code": "200"
+		},
+		"contextElement": {
+			"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+			"attributes": [{
+				"name": "AmbientTemperature",
+				"value": "25.44",
+				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+				"metadatas": [{
+					"name": "DateTimeStamp",
+					"value": "20141030T113343Z",
+					"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+				},
+				{
+					"name": "Unit",
+					"value": "celsius",
+					"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+				},
+				{
+					"name": "accuracy",
+					"value": "0,5",
+					"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+				},
+                                                                     {
+					"name": "DataDescription",
+					"value": "float",
+					"type": "http://sensorml.com/ont/swe/property/DataDescription"
+				}]
+			}],
+			"type": "urn:x-org:sociotal:resource:device",
+			"isPattern": "false"
+		}
+	}]
+}
+```
+###subscribeContext
+According to NGSI10 specification, this method provides asynchronous retrieval of specified context information. Based on NGSI and the ORION context broker provided by FI-WARE, SocIoTal Context Manager will provide 3 different notification triggers:
+-	ONTIMEINTERVAL: will send a notification when the time interval specified in the “notifyConditions” element is reached.
+-	ONCHANGE: provides a notification every time a change in the specified context attributes happens
+-	ONVALUE (currently not implemented)
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI10_API/subscribeContext
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload [ONCHANGE]
+```
+{
+	"entities": [{
+		"type": " urn:x-org:sociotal:resource:device ",
+		"isPattern": "false",
+		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001"
+	}],
+	"reference": "http://capela.unican.es:1650/Callback_Apps/Listeners/LogWriterFile", 
+	"duration": "P1M",
+	"notifyConditions": [{
+		"type": "ONCHANGE",
+		"condValues": ["AmbientTemperature"]
+	}],
+	"throttling": "PT5S"
+}
+```
+Payload [ONTIMEINTERVAL]
+```
+{
+	"entities": [{
+		"type": "urn:x-org:sociotal:resource:device",
+		"isPattern": "false",
+		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001"
+	}],
+	"attributes": ["HumidityValue"],
+	"reference": "http://capela.unican.es:1650/Callback_Apps/Listeners/LogWriterFile",
+	"duration": "P1M",
+	"notifyConditions": [{
+		"type": "ONTIMEINTERVAL",
+		"condValues": ["PT10S"]
+	}]
+}
+```
+-	**“entities”** and **“attributes”** define which context elements will be included in the notification message. They work the same way as in the queryContext request, so lists of attributes or patterns in the entity id can be included to specify a set of entities and/or attributes the requestor would like to be subscribed.
+-	**“reference”** element specifies the callback function where the Context Manager is going to send the notifications (when happen). It will POST a JSON object including the context information to the URL pointed here.
+-	**“duration”** gives the subscription duration, specified using the ISO 8601 standard format, for example “P1M” means 1 moth. 
+-	**“condValues”** specifies:
+--	ONCHANGE subscription: the attribute or set of attributes that, when changing, triggers a notification.
+--	ONTIMEINTERVAL subscription: the time between received notifications.
+--	**“throttling”** specifies a minimum inter-notification arrival time. So, setting throttling to 5 seconds as in the example above makes that a notification will not be sent if a previous notification was sent less than 5 seconds ago, no matter how many actual changes take place in that period.
 
+Response
+```
+{
+  "subscribeResponse" : {
+     “duration”: "P1M",
+     “throttling”: "PT5S",  // if “ONCHANGE” type is selected 
+     “subscriptionId” : "51de3b21e7256c1b36dad955",
+  }
+}
+```
+The response given by the SocIoTal context manager will include the subscription ID, used lately to modify and/or delete it.
