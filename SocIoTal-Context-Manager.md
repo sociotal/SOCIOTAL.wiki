@@ -610,3 +610,81 @@ Response
 }
 ```
 The response given by the SocIoTal context manager will include the subscription ID, used lately to modify and/or delete it.
+
+###unsubscribeContext
+This method deletes the context subscription pointed by the “subscriptionId” element of the payload.
+
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI10_API/unsubscribeContext
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload 
+```
+{
+	"subscriptionId" : "51de3b21e7256c1b36dad955"
+}
+```
+###updateContextSubscription
+Subscriptions can be updated using this NGSI10 updateContextSubscription method. The request includes a subscriptionId that identifies the subscription to modify, and the actual update payload, including the new values of the subscription the requester would like to change. 
+
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI10_API/updateContextSubscription
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload [ONCHANGE] **e.g. changes the duration, the attribute triggering the notification and the throttling**
+```
+{
+	"subscriptionId" : "51de3b21e7256c1b36dad955",
+	"duration": "P2M",
+	"notifyConditions": [{
+		"type": "ONCHANGE",
+		"condValues": ["HumidityValue"]
+	}],
+	"throttling": "PT10S"
+}
+```
+Payload [ONTIMEINTERVAL] **e.g. changes the time interval**
+```
+{
+	"subscriptionId" : "51de3b21e7256c1b36dad955",
+	"notifyConditions": [{
+		"type": "ONTIMEINTERVAL",
+		"condValues": ["PT20S"]
+	}]
+}
+```
+####What can be updated in a Context Subscription?
+Not all the fields can be updated through the updateContextSubscription request. In particular, the following fields can’t be updated:
+*	subscriptionId (you must include it in the request but you can’t change it)
+*	entityIDList
+*	attributeList
+*	reference
+
+The following fields can be modified:
+
+*	notifyConditions
+*	throttling
+*	duration
+*	restriction
+
+##Extended methods
+Retrieval of Context Information. This method (not NGSI native) will retrieve the whole current context of the Entity ID passed as an http parameter.
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/EXTENDED/queryContext/Entity_ID
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload 
+```
+```
