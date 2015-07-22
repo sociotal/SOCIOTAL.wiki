@@ -345,6 +345,7 @@ Payload
 ```
 #####How to manage attributes with the same name
 It could happen that you may need to add attributes with the same name and type to an entity. In order to differentiate them we will use a metadata named by ID. For example:
+
 Payload
 ```
 {
@@ -378,6 +379,7 @@ Payload
 ```
 #####Structures for attribute values
 Apart from simple strings such as "22.5" or "ground", you can use complex structures as **attribute** values (this is not valid for values within metadata). In particular, an attribute can be set to a vector or to a key-value map (usually referred to as an "object").
+
 Payload
 ```
 {
