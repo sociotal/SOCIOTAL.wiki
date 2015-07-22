@@ -10,7 +10,7 @@ SocIoTal Context Manager NGSI9 API is represented by the URI:
 ```
 /SocIoTal_CM_REST_V2/NGSI9_API/{method}
 
-´´´
+```
 
 ###registerContext
 Register NEW Context Entities or UPDATE existing ones, including their attribute names and availability. THIS should be the first operation to be performed when creating a new Context Entity.
@@ -51,7 +51,7 @@ Payload
 	}],
 	"duration": "P1M"
 }
-´´´
+```
 The payload includes a list of **contextRegistration** elements, each one with the following information:
 ***entities**: entities to be registered; the example only shows one entity (SocIoTal:IoTWeek:WeatherStation:Dev_001) but one payload can be used to register several entities (if they share the same set of attributes) by just adding them as a list of entities. For each entity we specify a **type** and an **ID**. The isPattern field is not actually used in registerContext, so it always has a value of "false".
 ***attributes**: a list of attributes to register for the entities. In our case, they are the “AmbientTemperature”, “HumidityValue” and “Location” attributes, according to what have been discussed within SocIoTal related to Context Model. For each one, we define a name, a type and whether it is a domain attribute or not. Current version of SocIoTal Context Manager does not support domain attributes, so isDomain must always be set to "false". IMPORTANT, this set of attributes will be defined for all entities within the list specified above.
