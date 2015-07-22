@@ -248,5 +248,233 @@ Oriented to Manage (get, update, discover and subscribe) Context Information. Ve
 /SocIoTal_CM_REST_V2/NGSI10_API/{method}
 ```
 
+###updateContext
+Update Context NGSI10 method provides 3 main functionalities (specified through its JSON payload element UPDATEACTION values):
+*	APPEND --> to create a new context entity and/or add new attributes to the context (NGSI10 level).
+*	UPDATE --> to replace existing attributes values (and metadata) of a given entity (or context element) with the current values
+*	DELETE --> removes an existing context entity (only at NGSI10 level. It won’t remove the corresponding –if exists- NGSI9 instance)   
 
+####"updateAction": "APPEND"
+If the entity described through “type” and “id” elements does not exist, the given entity (a NEW contextElement) with the set of attributes (context) specified in the JSON payload will be created, included the values also given in the request.
+If the entity pointed already exists, it will add all the new attributes specified in the JSON payload to the entity context. No checking of any value included in the attribute elements is initially performed, so temperatures like “-10000 ºC” or “hot” could be added as context values.
+
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI10_API/updateContext
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload
+```
+{
+	"contextElements": [{
+		"type": " urn:x-org:sociotal:resource:device ",
+		"isPattern": "false",
+		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+		"attributes": [{
+			"name": "AmbientTemperature",
+				"value": "25.44",
+				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+				"metadatas": [{
+					"name": "DateTimeStamp",
+					"value": "20141030T113343Z",
+					"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+				},
+				{
+					"name": "Unit",
+					"value": "celsius",
+					"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+				},
+				{
+					"name": "accuracy",
+					"value": "0,5",
+					"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+				},
+                                                                     {
+					"name": "DataDescription",
+					"value": "float",
+					"type": "http://sensorml.com/ont/swe/property/DataDescription"
+				}]
+			},
+			{
+				"name": "HumidityValue",
+				"value": "59",
+				"type": "http://sensorml.com/ont/swe/property/HumidityValue",
+				"metadatas": [{
+					"name": "DateTimeStamp",
+					"value": "20141030T113343Z",
+					"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+				},
+				{
+					"name": "Unit",
+					"value": "percentage",
+					"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+				},
+				{
+					"name": "accuracy",
+					"value": "1",
+					"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+				},
+                                                                     {
+					"name": "DataDescription",
+					"value": "integer",
+					"type": "http://sensorml.com/ont/swe/property/DataDescription"
+				}]
+			},
+			{
+				"name": "Location",
+				"value": "43.472057, -3.800156",
+				"type": "http://sensorml.com/ont/swe/property/Location",
+				"metadatas": [{
+					"name": "WorldGeographicReferenceSystem",
+					"value": "WSG84",
+					"type": "http://sensorml.com/ont/swe/property/WorldGeographicReferenceSystem"
+				}]
+			}],
+
+	}],
+	"updateAction": "APPEND"
+}
+```
+#####How to manage attributes with the same name
+It could happen that you may need to add attributes with the same name and type to an entity. In order to differentiate them we will use a metadata named by ID. For example:
+Payload
+```
+{
+	"contextElements": [{
+		"type": "urn:x-org:sociotal:resource:device",
+		"isPattern": "false",
+		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+		"attributes": [{
+			"name": "AmbientTemperature",
+				"value": "25.4",
+				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+				"metadatas": [{
+					"name": "ID",
+					"value": "ground",
+					"type": "TBD" //This type has to be defined
+                                                         	 }]
+			},
+                                                    {"name": "AmbientTemperature",
+				"value": "28.2",
+				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+				"metadatas": [{
+					"name": "ID",
+					"value": "wall",
+					"type": "TBD" //This type has to be defined
+				}]
+			}]
+
+	}],
+	"updateAction": "APPEND"
+}
+```
+#####Structures for attribute values
+Apart from simple strings such as "22.5" or "ground", you can use complex structures as **attribute** values (this is not valid for values within metadata). In particular, an attribute can be set to a vector or to a key-value map (usually referred to as an "object").
+Payload
+```
+{
+	"contextElements": [{
+		"type": "urn:x-org:sociotal:resource:device",
+		"isPattern": "false",
+		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+                                          "attributes": [{
+			"name": "AmbientTemperature",
+				"value": [ "22" , 
+                                                                                       { "x": [ "x1", "x2"], 
+                                                                                         "y": "3" 
+                                                                                       }, 
+                                                                                       [ "z1", "z2" ] 
+                                                                                    ],
+				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature" 
+			},
+                                                    {"name": "Humidity",
+				"value": { "x": { "x1": "a", 
+                                                                                                 "x2": "b"},
+                                                                                      "y": [ "y1", "y2" ]
+                                                                                     },				
+                                                                     "type":  http://sensorml.com/ont/swe/property/HumidityValue" 
+				
+			}]
+
+	}],
+	"updateAction": "APPEND"
+}
+```
+#####"updateAction": "UPDATE"
+The Update Action “UPDATE” will put in the existing context of the pointed entity the last value (removing the previous one) measured for the attribute (or list of attributes) specified in the payload, as well as updates the associated metadata (if proceeds).
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI10_API/updateContext
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload
+```
+{
+	"contextElements": [{
+		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+		"type": "urn:x-org:sociotal:resource:device",
+		"isPattern": "false",
+		"attributes": [{
+			"name": "AmbientTemperature",
+				"value": "25.44",
+				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+				"metadatas": [{
+					"name": "DateTimeStamp",
+					"value": "20141030T113343Z",
+					"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+				},
+				{
+					"name": "Unit",
+					"value": "celsius",
+					"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+				},
+				{
+					"name": "accuracy",
+					"value": "0,5",
+					"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+				},
+                                                                     {
+					"name": "DataDescription",
+					"value": "float",
+					"type": "http://sensorml.com/ont/swe/property/DataDescription"
+				}]
+			}]
+	}],
+	"updateAction": "UPDATE"
+}
+```
+#####"updateAction":"DELETE"
+DELETE value is used to:
+-	Delete and attribute (and its associated metadata) of a given entity, pointing the selected attribute (or list of attributes) in the payload (but not including the attribute value nor the metadata specified).
+-	Delete a whole context entity, by passing no attributes in the payload, only the type, isPattern and id elements.
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI10_API/updateContext
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload
+```
+{
+	"contextElements": [{
+		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+		"type": "urn:x-org:sociotal:resource:device",
+		"isPattern": "false",
+		"attributes": [{
+			"name": "AmbientTemperature",
+			"value": "",
+			"type": "http://sensorml.com/ont/swe/property/AmbientTemperature"
+		}]
+	}],
+	"updateAction": "DELETE"
+}
+```
 
