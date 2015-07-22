@@ -241,5 +241,12 @@ The following fields can be updated:
 *	attributeList
 *	duration
 
+##NGSI10 API
+Oriented to Manage (get, update, discover and subscribe) Context Information. Version 2 of the SocIoTal CM’s NGSI10 API is represented by the URI:
+
+```
+/SocIoTal_CM_REST_V2/NGSI10_API/{method}
+```
+
 
 
