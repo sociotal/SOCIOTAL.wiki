@@ -676,6 +676,9 @@ The following fields can be modified:
 *	restriction
 
 ##Extended methods
+In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of extended functionalities to facilitate the use of its features. Version 2 of the SocIoTal CM’s Extended methods API is represented by the URI:
+
+###queryContext by entityID
 Retrieval of Context Information. This method (not NGSI native) will retrieve the whole current context of the Entity ID passed as an http parameter.
 ```
 SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
@@ -685,6 +688,88 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload 
+Call example 
 ```
+IP:PORT/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/SocIoTal:IoTWeek:WeatherStation:Dev_001
+```
+Response
+```
+{
+	"errorCode": {
+		"details": "Count: 1",
+		"reasonPhrase": "OK",
+		"code": "200"
+	},
+	"contextResponses": [{
+		"statusCode": {
+			"reasonPhrase": "OK",
+			"code": "200"
+		},
+		"contextElement": {
+			"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+			"attributes": [{
+				"name": "AmbientTemperature",
+				"value": "25.44",
+				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+				"metadatas": [{
+					"name": "DateTimeStamp",
+					"value": "20141030T113343Z",
+					"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+				},
+				{
+					"name": "Unit",
+					"value": "celsius",
+					"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+				},
+				{
+					"name": "accuracy",
+					"value": "0,5",
+					"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+				},
+                                                                     {
+					"name": "DataDescription",
+					"value": "float",
+					"type": "http://sensorml.com/ont/swe/property/DataDescription"
+				}]
+			},
+			{
+				"name": "HumidityValue",
+				"value": "59",
+				"type": "http://sensorml.com/ont/swe/property/HumidityValue",
+				"metadatas": [{
+					"name": "DateTimeStamp",
+					"value": "20141030T113343Z",
+					"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+				},
+				{
+					"name": "Unit",
+					"value": "percentage",
+					"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+				},
+				{
+					"name": "accuracy",
+					"value": "1",
+					"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+				},
+                                                                     {
+					"name": "DataDescription",
+					"value": "integer",
+					"type": "http://sensorml.com/ont/swe/property/DataDescription"
+				}]
+			},
+			{
+				"name": "Location",
+				"value": "43.472057, -3.800156",
+				"type": "http://sensorml.com/ont/swe/property/Location",
+				"metadatas": [{
+					"name": "WorldGeographicReferenceSystem",
+					"value": "WSG84",
+					"type": "http://sensorml.com/ont/swe/property/WorldGeographicReferenceSystem"
+				}]
+			}],
+			"type": "urn:x-org:sociotal:resource:device", 
+			"isPattern": "false"
+		}
+	}]
+}
 ```
