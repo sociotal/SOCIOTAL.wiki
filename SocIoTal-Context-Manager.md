@@ -234,7 +234,9 @@ This example will keep the devices, but changes the attributes (this time only d
 Although the payload used by an updateContextAvailabilitySubscription is pretty similar to the one in the subscribeContextAvailability request, not all fields can be updated. In particular, the following fields cannot be updated:
 *	subscriptionId (you must include it in the request but you can’t change it)
 *	reference
+
 The following fields can be updated:
+
 *	entityIdList 
 *	attributeList
 *	duration
