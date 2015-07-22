@@ -101,5 +101,66 @@ OMA NGSI9 does not (currently) provide methods to **DELETE** context registratio
 
 Using ORION Context Broker when implementing SocIoTal Context Manager (centralized), when a query or update operation (NGSI10) is requested and the targeted context element is not stored locally (i.e. in Orion’s internal database) but a Context Provider is registered (“providingApplication” element is defined) for that context element, then this request (NGSI10 context query/update) will be forwarded to the Context Provider URL specified. In this case, Orion acts as a pure "NGSI proxy" (i.e. doesn't cache the result of the query internally) and, from the point of view of the client launching the original request, the process is mostly transparent. In this case, the Context Provider specified is supposed to implement the NGSI10 API (at least partially) to support the query/update operation.
 
+###discoverContextAvailability
+Allows the synchronous discovery of Context Entities previously registered, providing access to their context structure (entities’ ID, set of attributes and providing applications).
 
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+POST                /SocIoTal_CM_REST_V2/NGSI9_API/discoverContextAvailability
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload
+```
+{
+	"entities": [{
+		"type": "",
+		"isPattern": "true",
+		"id": "SocIoTal.*"
+	}]
+}
 
+```
+This example searches for all context provided by SocIoTal entities. The response will include all registered (using NGSI9) entities which id starts with “SocIoTal”: 
+```
+{
+	"contextRegistrationResponses": [{
+		"contextRegistration": {
+			"providingApplication": "http://capella.tlmat.unican.es:3500/SocIoTal_Context_UC_REST/NGSI10_API"
+			"attributes": [{
+				"isDomain": "false",
+				"name": "AmbientTemperature",
+				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature"
+			},
+			{
+				"isDomain": "false",
+				"name": "HumidityValue",
+				"type": "http://sensorml.com/ont/swe/property/HumidityValue"
+			},
+			{
+				"isDomain": "false",
+				"name": "Location",
+				"type": "http://sensorml.com/ont/swe/property/Location"
+			}],
+			"entities": [{
+				"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+				"type": "urn:x-org:sociotal:resource:device",
+				"isPattern": "false"
+			}]
+		}
+	}]
+}
+```
+Using an empty set of attributes (by not providing an “attributes” element, as in the example) in the request, the discovering process searches for any registered entity matching the “entities” element, no matter which attributes have been registered. If a discovering process based on an attribute or a set of attributes is required, the name (or names) of the attribute(s) to search for should be included in the request, within the “attributes” element:
+```
+{
+	"entities": [{
+		"type": "",
+		"isPattern": "true",
+		"id": "SocIoTal.*"
+	}],
+	"attributes": ["AmbientTemperature"]
+}
+```
