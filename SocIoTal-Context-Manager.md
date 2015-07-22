@@ -260,6 +260,7 @@ Update Context NGSI10 method provides 3 main functionalities (specified through 
 
 ####"updateAction": "APPEND"
 If the entity described through “type” and “id” elements does not exist, the given entity (a NEW contextElement) with the set of attributes (context) specified in the JSON payload will be created, included the values also given in the request.
+
 If the entity pointed already exists, it will add all the new attributes specified in the JSON payload to the entity context. No checking of any value included in the attribute elements is initially performed, so temperatures like “-10000 ºC” or “hot” could be added as context values.
 
 ```
