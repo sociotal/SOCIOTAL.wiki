@@ -58,6 +58,11 @@ Error Messages (status codes)
 |-----------:|:-------------------------:|
 |200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
 |400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Broker element of the Context Manager |
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
 
 
 The payload includes a list of **contextRegistration** elements, each one with the following information:
