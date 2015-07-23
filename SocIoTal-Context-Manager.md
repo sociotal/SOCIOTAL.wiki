@@ -59,11 +59,10 @@ Error Messages (status codes)
 |200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
 |400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
 |401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
-|500"INTERNAL SERVER ERROR"|Error accessing Context Broker element of the Context Manager |
+|403"FORBIDDEN|The response payload will include further info if available.|
 |405"METHOD NOT ALLOWED"|Check you’re using POST |
 |415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
 |500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
-
 
 The payload includes a list of **contextRegistration** elements, each one with the following information:
 * **entities**: entities to be registered; the example only shows one entity (SocIoTal:IoTWeek:WeatherStation:Dev_001) but one payload can be used to register several entities (if they share the same set of attributes) by just adding them as a list of entities. For each entity we specify a **type** and an **ID**. The isPattern field is not actually used in registerContext, so it always has a value of "false".
@@ -138,6 +137,19 @@ Payload
 }
 
 ```
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 This example searches for all context provided by SocIoTal entities. The response will include all registered (using NGSI9) entities which id starts with “SocIoTal”: 
 ```
 {
@@ -204,6 +216,18 @@ Payload
 	"duration": "P1M"
 }
 ```
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 This request will return a subscriptionId which will identify the context subscription.
 
 ###unsubscribeContextAvailability
@@ -222,6 +246,19 @@ Payload
     "subscriptionId": "55a51fbad9e4be3111e2a2d1"
 }
 ```
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 ###updateContextAvailabilitySubscription
 This method updates an existing context availability subscription (performed using NGSI9 “subscribeContextAvailability). The request includes, in its payload, the “subscriptionId” element that identifies the subscription to modify and the set of elements to be updated:
 ```
@@ -245,6 +282,19 @@ Payload
 	"subscriptionId": "54b406a01860a3cc3260a7e0"
 }
 ```
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 This example will keep the devices, but changes the attributes (this time only devices providing Humidity values will be targeted) and the duration, set to 1 day. 
 
 ####What can be updated through a Context Availability Subscription?
@@ -356,6 +406,19 @@ Payload
 	"updateAction": "APPEND"
 }
 ```
+
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 #####How to manage attributes with the same name
 It could happen that you may need to add attributes with the same name and type to an entity. In order to differentiate them we will use a metadata named by ID. For example:
 
@@ -469,6 +532,20 @@ Payload
 	"updateAction": "UPDATE"
 }
 ```
+
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 #####"updateAction":"DELETE"
 DELETE value is used to:
 -	Delete and attribute (and its associated metadata) of a given entity, pointing the selected attribute (or list of attributes) in the payload (but not including the attribute value nor the metadata specified).
@@ -497,6 +574,20 @@ Payload
 	"updateAction": "DELETE"
 }
 ```
+
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 ###queryContext
 Retrieval of Context Information. The requestor can specify restrictions on returned Context Information and perform context searching. The standard response includes all the attributes belonging to the given entities with their current values. An empty attributes element in the request will return all the attributes of the entity. If you include an actual list of attributes (e.g. “AmbientTemperature”) only that are retrieved. A powerful feature (based on functionalities provided by Orion Context Broker) is that a regular expression for the entity ID can be used. For example, all SocIoTal Weather Stations context information could be retrieved by using “SocIoTal:IoTWeek:WeatherStation:.*” as “id” and “true” as “isPattern” elements. In the case that a list of context entities are required, a “limit” param can be included, so the response will be limited to the first “n” hits. 
 ```
@@ -518,6 +609,19 @@ Payload
 "attributes":["AmbientTemperature"]
 }
 ```
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 Response
 ```
 {
@@ -564,6 +668,7 @@ Response
 	}]
 }
 ```
+
 ###subscribeContext
 According to NGSI10 specification, this method provides asynchronous retrieval of specified context information. Based on NGSI and the ORION context broker provided by FI-WARE, SocIoTal Context Manager will provide 3 different notification triggers:
 -	ONTIMEINTERVAL: will send a notification when the time interval specified in the “notifyConditions” element is reached.
@@ -611,6 +716,19 @@ Payload [ONTIMEINTERVAL]
 	}]
 }
 ```
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
+
 *	**“entities”** and **“attributes”** define which context elements will be included in the notification message. They work the same way as in the queryContext request, so lists of attributes or patterns in the entity id can be included to specify a set of entities and/or attributes the requestor would like to be subscribed.
 *	**“reference”** element specifies the callback function where the Context Manager is going to send the notifications (when happen). It will POST a JSON object including the context information to the URL pointed here.
 *	**“duration”** gives the subscription duration, specified using the ISO 8601 standard format, for example “P1M” means 1 moth. 
@@ -648,6 +766,20 @@ Payload
 	"subscriptionId" : "51de3b21e7256c1b36dad955"
 }
 ```
+
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 ###updateContextSubscription
 Subscriptions can be updated using this NGSI10 updateContextSubscription method. The request includes a subscriptionId that identifies the subscription to modify, and the actual update payload, including the new values of the subscription the requester would like to change. 
 
@@ -681,6 +813,19 @@ Payload [ONTIMEINTERVAL] **e.g. changes the time interval**
 	}]
 }
 ```
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 ####What can be updated in a Context Subscription?
 Not all the fields can be updated through the updateContextSubscription request. In particular, the following fields can’t be updated:
 *	subscriptionId (you must include it in the request but you can’t change it)
@@ -712,6 +857,18 @@ Call example
 ```
 IP:PORT/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/SocIoTal:IoTWeek:WeatherStation:Dev_001
 ```
+
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
 Response
 ```
 {
