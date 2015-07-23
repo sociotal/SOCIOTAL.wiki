@@ -841,7 +841,11 @@ The following fields can be modified:
 *	restriction
 
 ##Extended methods
-In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of extended functionalities to facilitate the use of its features. Version 2 of the SocIoTal CM’s Extended methods API is represented by the URI:
+In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of extended functionalities to facilitate the use of its features. SocIoTal CM’s Extended methods API is represented by the URI:
+```
+/SocIoTal_CM_REST_V2/EXTENDED/{method}
+```
+
 
 ###queryContext by entityID
 Retrieval of Context Information. This method (not NGSI native) will retrieve the whole current context of the Entity ID passed as an http parameter.
