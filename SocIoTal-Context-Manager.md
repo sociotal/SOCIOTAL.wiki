@@ -52,6 +52,14 @@ Payload
 	"duration": "P1M"
 }
 ```
+Error Messages (status codes)
+```
+|errorCode   | Message/additional info |
+|----------- |-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST" | Any of the fields have been not properly performed. The response payload will include further info if available.|
+```
+
 The payload includes a list of **contextRegistration** elements, each one with the following information:
 * **entities**: entities to be registered; the example only shows one entity (SocIoTal:IoTWeek:WeatherStation:Dev_001) but one payload can be used to register several entities (if they share the same set of attributes) by just adding them as a list of entities. For each entity we specify a **type** and an **ID**. The isPattern field is not actually used in registerContext, so it always has a value of "false".
 * **attributes**: a list of attributes to register for the entities. In our case, they are the “AmbientTemperature”, “HumidityValue” and “Location” attributes, according to what have been discussed within SocIoTal related to Context Model. For each one, we define a name, a type and whether it is a domain attribute or not. Current version of SocIoTal Context Manager does not support domain attributes, so isDomain must always be set to "false". IMPORTANT, this set of attributes will be defined for all entities within the list specified above.
