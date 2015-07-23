@@ -23,7 +23,7 @@ HEADERS
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ```
 
-Payload
+Payload:
 ```
 {
 	"contextRegistrations": [{
@@ -52,7 +52,7 @@ Payload
 	"duration": "P1M"
 }
 ```
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -126,7 +126,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload
+Payload:
 ```
 {
 	"entities": [{
@@ -137,7 +137,7 @@ Payload
 }
 
 ```
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -182,7 +182,7 @@ This example searches for all context provided by SocIoTal entities. The respons
 ```
 Using an empty set of attributes (by not providing an “attributes” element, as in the example) in the request, the discovering process searches for any registered entity matching the “entities” element, no matter which attributes have been registered. If a discovering process based on an attribute or a set of attributes is required, the name (or names) of the attribute(s) to search for should be included in the request, within the “attributes” element:
 
-Payload
+Payload:
 ```
 {
 	"entities": [{
@@ -203,7 +203,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload
+Payload:
 ```
 {
 	"entities": [{
@@ -216,7 +216,7 @@ Payload
 	"duration": "P1M"
 }
 ```
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -240,13 +240,13 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload
+Payload:
 ```
 {
     "subscriptionId": "55a51fbad9e4be3111e2a2d1"
 }
 ```
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -269,7 +269,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload
+Payload:
 ```
 {
 	"entities": [{
@@ -282,7 +282,7 @@ Payload
 	"subscriptionId": "54b406a01860a3cc3260a7e0"
 }
 ```
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -334,7 +334,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload
+Payload:
 ```
 {
 	"contextElements": [{
@@ -407,7 +407,7 @@ Payload
 }
 ```
 
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -422,7 +422,7 @@ Error Messages (status codes)
 #####How to manage attributes with the same name
 It could happen that you may need to add attributes with the same name and type to an entity. In order to differentiate them we will use a metadata named by ID. For example:
 
-Payload
+Payload:
 ```
 {
 	"contextElements": [{
@@ -456,7 +456,7 @@ Payload
 #####Structures for attribute values
 Apart from simple strings such as "22.5" or "ground", you can use complex structures as **attribute** values (this is not valid for values within metadata). In particular, an attribute can be set to a vector or to a key-value map (usually referred to as an "object").
 
-Payload
+Payload:
 ```
 {
 	"contextElements": [{
@@ -496,7 +496,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload
+Payload:
 ```
 {
 	"contextElements": [{
@@ -533,7 +533,7 @@ Payload
 }
 ```
 
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -558,7 +558,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload
+Payload:
 ```
 {
 	"contextElements": [{
@@ -575,7 +575,7 @@ Payload
 }
 ```
 
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -598,7 +598,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload
+Payload:
 ```
 {"entities":[
     {"type":"",
@@ -609,7 +609,7 @@ Payload
 "attributes":["AmbientTemperature"]
 }
 ```
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -622,7 +622,7 @@ Error Messages (status codes)
 |415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
 |500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
 
-Response
+Response:
 ```
 {
 	"errorCode": {
@@ -682,7 +682,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload [ONCHANGE]
+Payload [ONCHANGE]:
 ```
 {
 	"entities": [{
@@ -699,7 +699,7 @@ Payload [ONCHANGE]
 	"throttling": "PT5S"
 }
 ```
-Payload [ONTIMEINTERVAL]
+Payload [ONTIMEINTERVAL]:
 ```
 {
 	"entities": [{
@@ -716,7 +716,7 @@ Payload [ONTIMEINTERVAL]
 	}]
 }
 ```
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -737,7 +737,7 @@ Error Messages (status codes)
 	**ONTIMEINTERVAL** subscription: the time between received notifications.
 *	**“throttling”** specifies a minimum inter-notification arrival time. So, setting throttling to 5 seconds as in the example above makes that a notification will not be sent if a previous notification was sent less than 5 seconds ago, no matter how many actual changes take place in that period.
 
-Response
+Response:
 ```
 {
   "subscribeResponse" : {
@@ -760,14 +760,14 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload 
+Payload:
 ```
 {
 	"subscriptionId" : "51de3b21e7256c1b36dad955"
 }
 ```
 
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -813,7 +813,7 @@ Payload [ONTIMEINTERVAL] **e.g. changes the time interval**
 	}]
 }
 ```
-Error Messages (status codes)
+Error Messages (status codes):
 
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
@@ -857,7 +857,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Call example 
+Call example: 
 ```
 IP:PORT/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/SocIoTal:IoTWeek:WeatherStation:Dev_001
 ```
@@ -873,7 +873,7 @@ Error Messages (status codes)
 |405"METHOD NOT ALLOWED"|Check you’re using POST |
 |500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
 
-Response
+Response:
 ```
 {
 	"errorCode": {
