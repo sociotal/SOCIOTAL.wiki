@@ -682,7 +682,7 @@ HEADERS
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
 ``` 
-Payload [ONCHANGE] (example):
+Payload **ONCHANGE** (example):
 ```
 {
 	"entities": [{
@@ -699,7 +699,7 @@ Payload [ONCHANGE] (example):
 	"throttling": "PT5S"
 }
 ```
-Payload [ONTIMEINTERVAL] (example):
+Payload **ONTIMEINTERVAL** (example):
 ```
 {
 	"entities": [{
