@@ -341,6 +341,64 @@ HEADERS:
 
 ***
 
+### getCompositionsList
+Return all the Compositions for a Channel
 
+```
+GET /channels/:channelId/compositions?access_token=<YOUR_AUTH_TOKEN>
+
+```
+
+
+**RESPONSE PAYLOAD (Example)**
+```
+{
+   "compositions": [
+       {
+           "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')",
+           "_id": "54d8832245d0ed612953fcda",
+           "active": false,
+           "action": {
+               "targetChannelId": "54d38e928ae5cd360fc3ec23",
+               "actionName": "consoleAction",
+               "arg": "you are driving nicely!!!"
+           },
+           "trigger": {
+               "attribute": "Speed",
+               "name": "greaterThan",
+               "check": "56",
+               "negation": false
+           }
+       },
+       {
+           "label": "WHEN Fuel lower than 10 DO mydebug.consoleAction('WARNING: search a gas station!!!')",
+           "_id": "54d895f705bd390136359e3a",
+           "active": false,
+           "action": {
+               "targetChannelId": "54d38e928ae5cd360fc3ec23",
+               "actionName": "consoleAction",
+               "arg": "WARNING: search a gas station!!!"
+           },
+           "trigger": {
+               "attribute": "Fuel",
+               "name": "lowerThan",
+               "check": "10",
+               "negation": false
+           }
+       }
+   ]
+}
+
+
+```
+
+**STATUS CODES and ERROR MESSAGES**
+
+|Status Code   | Message/additional info |
+|-----------:|:-------------------------|
+|200 Ok     | Valid request|
+|401 Unauthorized | AUTH_TOKEN missing or not valid|
+
+***
 
 
