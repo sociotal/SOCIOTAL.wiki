@@ -7,8 +7,10 @@ A channel is an API connector that allows interfacing the UserEnv to a SocIoTal 
 ALL the endpoints **require** authentication through an AUTH_TOKEN.
 AUTH_TOKEN **must** be provided using the `auth_token` URL param in every request.
 
+***
+##Channel Management API
 
-## createChannel
+### createChannel
 Create a new channel inside the User Environment. This channel is created following a set of templates. One of this template is the SocIoTal Channel. 
 
 ```
@@ -58,7 +60,7 @@ HEADERS:
 
 ***
 
-## updateChannel
+### updateChannel
 Update a user's Channel inside the User Environment.
 
 ```
@@ -109,7 +111,7 @@ HEADERS:
 
 ***
 
-## deleteChannel
+### deleteChannel
 Remove a user's Channel from the User Environment.
 
 ```
@@ -127,7 +129,7 @@ DELETE /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
 
 ***
 
-## getChannelList
+### getChannelList
 Return the list of all the channels belonging to a user.
 
 ```
@@ -185,7 +187,7 @@ GET /channels?access_token=<YOUR_AUTH_TOKEN>
 
 ***
 
-## getChannelInformation
+### getChannelInformation
 Return a Channel data representation
 
 ```
