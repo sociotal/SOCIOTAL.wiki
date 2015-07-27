@@ -263,17 +263,17 @@ HEADERS:
 
  `trigger`: JSON, where:
 
-            `attribute`: string, the attribute to trigger;
+           `attribute`: string, the attribute to trigger;
 
-            `name`: string, name of the compare operation;
+           `name`: string, name of the compare operation;
 
-            `arg`: string, the argument to compare;
+           `arg`: string, the argument to compare;
 
  `action`: JSON, where:
 
-            `targetChannelId`: string, Id of the target Channel;
+           `targetChannelId`: string, Id of the target Channel;
 
-            `actionName`: string, name of the action;
+           `actionName`: string, name of the action;
 
 
  `label`: string, the message to send to the trigger Channel;
