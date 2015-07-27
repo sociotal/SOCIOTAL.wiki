@@ -182,7 +182,58 @@ GET /channels?access_token=<YOUR_AUTH_TOKEN>
 |200 Ok     | Valid request|
 |401 Unauthorized | AUTH_TOKEN missing or not valid|
         
-     
+
+***
+
+## getChannelInformation
+Return a Channel data representation
+
+```
+GET /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
+```
+
+**RESPONSE (example)**:
+
+```javascript
+{
+            "_id": "54e4bd424f38c75d3047fe46",
+            "_type": "GenericDeviceChannel",
+            "user": {
+                "_id": "543e77c7814100d1110479e3",
+                "username": "Test",
+                "name": "UserTest"
+            },
+            "context": "12",
+            "unit": "centigrade",
+            "__v": 0,
+            "connections": [],
+            "interval_sec": 60,
+            "createdAt": "2015-02-18T16:26:42.593Z",
+            "image": {
+                "files": []
+            },
+            "isRunning": false,
+            "outbox": [],
+            "inbox": [],
+            "tags": [
+                "bed",
+                " room",
+                " sens"
+            ],
+            "description": "this is my temperature sensor in my bed room",
+            "channel_type": "GenericDeviceChannel",
+            "title": "MyTemperature"
+       
+}
+
+```
+
+**STATUS CODES and ERROR MESSAGES**
+
+|Status Code   | Message/additional info |
+|-----------:|:-------------------------|
+|200 Ok     | Valid request|
+|401 Unauthorized | AUTH_TOKEN missing or not valid|
 
 
 
