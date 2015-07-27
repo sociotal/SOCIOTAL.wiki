@@ -167,7 +167,9 @@ GET /channels?access_token=<YOUR_AUTH_TOKEN>
             "description": "this is my temperature sensor in my bed room",
             "channel_type": "GenericDeviceChannel",
             "title": "MyTemperature"
-        }
+        },
+        ...
+     ]
 }
 
 ```
