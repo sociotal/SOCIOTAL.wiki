@@ -241,6 +241,98 @@ GET /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
 
 
 
+***
+##Process Modelling: Composition API
+These APIs allow a user to create compositions between triggers and actions of different Channels. 
+A trigger, registered in a business logic composition, is a condition to be evaluated on the incoming data on the source entity. An action is the set of operations to be executed on the destination entity when the trigger is valid. 	
+First three methods aim to handle the management of Composition objects. A Composition object is composed by a trigger for the source entity and an action for a destination entity.
+
+
+### addComposition
+To connect a source Channel that produces data, to a target Channel able to receive and read the data. This data is the result of a triggered composition. 
+
+```
+POST /channels/:channelId/compositions?access_token=<YOUR_AUTH_TOKEN>
+
+HEADERS:
+          
+     Content-Type: application/json
+```
+
+**REQUEST PAYLOAD (JSON)**:
+
+ `trigger`: JSON, where:
+            `attribute`: string, the attribute to trigger;
+            `name`: string, name of the compare operation;
+            `arg`: string, the argument to compare;
+ `action`: JSON, where:
+            `targetChannelId`: string, Id of the target Channel;
+            `actionName`: string, name of the action;
+
+ `label`: string, the message to send to the trigger Channel;
+
+
+**REQUEST PAYLOAD (example)**:
+
+```javascript
+{ 
+  "trigger": {
+               "attribute": "Speed", 
+               "name": "greaterThan", 
+               "check": "56" 
+             },
+  "action": 
+             {
+               "targetChannelId": "54d38e928ae5cd360fc3ec23",
+               "actionName": "consoleAction",
+               "arg": "you are driving nicely!!!" 
+              },
+  "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')" 
+          
+}
+
+```
+
+**RESPONSE PAYLOAD (Example)**
+```
+{
+   "compostions": [
+       {
+           "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')",
+           "_id": "54d8832245d0ed612953fcda",
+           "active": false,
+           "action": {
+               "targetChannelId": "54d38e928ae5cd360fc3ec23",
+               "actionName": "consoleAction",
+               "arg": "you are driving nicely!!!"
+           },
+           "trigger": {  "attribute": "Speed",  "name": "greaterThan",  "check": "56",  "negation": false}
+       },
+       {
+           "label": "WHEN Fuel lower than 10 DO mydebug.consoleAction('WARNING: search a gas station!!!')",
+           "_id": "54d8b52805bd390136359e3c",
+           "active": false,
+           "action": {
+               "targetChannelId": "54d38e928ae5cd360fc3ec23",
+               "actionName": "consoleAction",
+               "arg": "WARNING: search a gas station!!!"
+           },
+           "trigger": { "attribute": "Fuel",  "name": "lowerThan",  "check": "10",  "negation": false}
+       }
+   ]
+}	
+
+```
+
+**STATUS CODES and ERROR MESSAGES**
+
+|Status Code   | Message/additional info |
+|-----------:|:-------------------------|
+|201 Created     | New Composition successfully created|
+|401 Unauthorized | AUTH_TOKEN missing or not valid|
+|400 Bad Request | Check JSON payload, the request is malformed|           
+
+***
 
 
 
