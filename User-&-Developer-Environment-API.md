@@ -7,6 +7,8 @@ A channel is an API connector that allows interfacing the UserEnv to a SocIoTal 
 ALL the endpoints **require** authentication through an AUTH_TOKEN.
 AUTH_TOKEN **must** be provided using the `auth_token` URL param in every request.
 
+Supported format is **JSON**.
+
 ***
 ##Channel Management API
 
