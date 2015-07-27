@@ -1,1 +1,0 @@
-This website is the main entry point/hub for all the available APIs. Use the menu on the left to navigate through the several APIs.
