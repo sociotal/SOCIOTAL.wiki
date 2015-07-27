@@ -262,12 +262,19 @@ HEADERS:
 **REQUEST PAYLOAD (JSON)**:
 
  `trigger`: JSON, where:
+
             `attribute`: string, the attribute to trigger;
+
             `name`: string, name of the compare operation;
+
             `arg`: string, the argument to compare;
+
  `action`: JSON, where:
+
             `targetChannelId`: string, Id of the target Channel;
+
             `actionName`: string, name of the action;
+
 
  `label`: string, the message to send to the trigger Channel;
 
@@ -296,7 +303,7 @@ HEADERS:
 **RESPONSE PAYLOAD (Example)**
 ```
 {
-   "compostions": [
+   "compositions": [
        {
            "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')",
            "_id": "54d8832245d0ed612953fcda",
