@@ -5,9 +5,9 @@ A channel is an API connector that allows interfacing the UserEnv to a SocIoTal 
 **SocIoTal UserEnv Server base URL is: http://sociotal.crs4.it/api**
 
 ALL the endpoints **require** authentication through an AUTH_TOKEN.
-AUTH_TOKEN **must** be provided using the `auth_token` URL param in every request.
+AUTH_TOKEN **must** be provided using the `auth_token` URL param in every API call.
 
-Supported format is **JSON**.
+Supported format is **JSON**, only.
 
 ***
 ##Channel Management API
