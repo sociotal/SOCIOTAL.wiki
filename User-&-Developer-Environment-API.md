@@ -401,4 +401,159 @@ GET /channels/:channelId/compositions?access_token=<YOUR_AUTH_TOKEN>
 
 ***
 
+### getComposition
+Return a Composition representation for a Channel
 
+```
+GET /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOKEN>
+
+```
+
+
+**RESPONSE PAYLOAD (Example)**
+```
+{
+  "composition": [
+    {
+      "label": "WHEN AmbientTemperature greater than 24 DO TestDebug.consoleAction(>24)",
+      "_id": "55b77a6296c543151c427078",
+      "active": false,
+      "action": {
+        "targetChannelId": "55b77a4f96c543151c42704d",
+        "actionName": "consoleAction",
+        "arg": ">24"
+      },
+      "trigger": {
+        "attribute": "AmbientTemperature",
+        "name": "greaterThan",
+        "check": "24",
+        "negation": false
+      }
+    }
+  ]
+}
+
+```
+
+**STATUS CODES and ERROR MESSAGES**
+
+|Status Code   | Message/additional info |
+|-----------:|:-------------------------|
+|200 Ok     | Valid request|
+|401 Unauthorized | AUTH_TOKEN missing or not valid|
+|404 Not Found | Composition or Channel not found |
+
+***
+
+### updateComposition
+Update a Composition given its id
+
+```
+GET /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOKEN>
+
+HEADERS:
+          
+     Content-Type: application/json
+```
+
+**REQUEST PAYLOAD (JSON)**:
+
+ `trigger`: JSON, where:
+
+           `attribute`: string, the attribute to trigger;
+
+           `name`: string, name of the compare operation;
+
+           `arg`: string, the argument to compare;
+
+ `action`: JSON, where:
+
+           `targetChannelId`: string, Id of the target Channel;
+
+           `actionName`: string, name of the action;
+
+
+ `label`: string, the message to send to the trigger Channel;
+
+
+**REQUEST PAYLOAD (example)**:
+
+```javascript
+{ 
+  "trigger": {
+               "attribute": "Speed", 
+               "name": "greaterThan", 
+               "check": "56" 
+             },
+  "action": 
+             {
+               "targetChannelId": "54d38e928ae5cd360fc3ec23",
+               "actionName": "consoleAction",
+               "arg": "you are driving nicely!!!" 
+              },
+  "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')" 
+          
+}
+
+```
+
+
+**RESPONSE PAYLOAD (Example)**
+```
+{
+   "compositions": [
+       {
+           "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')",
+           "_id": "54d8832245d0ed612953fcda",
+           "active": false,
+           "action": {
+               "targetChannelId": "54d38e928ae5cd360fc3ec23",
+               "actionName": "consoleAction",
+               "arg": "you are driving nicely!!!"
+           },
+           "trigger": {"attribute": "Speed",  "name": "greaterThan",  "check": "56", "negation": false}
+       },
+       {
+           "label": "WHEN Fuel lower than 10 DO mydebug.consoleAction('WARNING: search a gas station!!!')",
+           "_id": "54d895f705bd390136359e3a",
+           "active": false,
+           "action": {
+               "targetChannelId": "54d38e928ae5cd360fc3ec23",
+               "actionName": "consoleAction",
+               "arg": "WARNING: search a gas station!!!"
+           },
+           "trigger": {"attribute": "Fuel",  "name": "lowerThan",  "check": "10", "negation": false},
+       }
+   ]
+}
+
+```
+
+**STATUS CODES and ERROR MESSAGES**
+
+|Status Code   | Message/additional info |
+|-----------:|:-------------------------|
+|200 Ok     | Valid request|
+|401 Unauthorized | AUTH_TOKEN missing or not valid|
+|404 Not Found | Composition or Channel not found |
+
+
+***
+
+### deleteComposition
+Remove a Channel Composition from the User Environment.
+
+```
+DELETE /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOKEN>
+```
+
+
+**STATUS CODES and ERROR MESSAGES**
+
+|Status Code   | Message/additional info |
+|-----------:|:-------------------------|
+|200 Ok     | Composition successfully deleted|
+|404 Not Found | No Composition or Channel found with specified Ids|
+|401 Unauthorized | AUTH_TOKEN missing or not valid|
+
+***
