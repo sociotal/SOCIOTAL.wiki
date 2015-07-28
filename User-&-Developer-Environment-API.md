@@ -1,7 +1,5 @@
 # SocIoTal User Environment (UserEnv) API
 
-A channel is an API connector that allows interfacing the UserEnv to a SocIoTal API (eg. A SocIoTal Context Manager) or to a 3rd party device API (e.g., Xively), or a social/online service (eg. Facebook). Each category of device or services to be managed in the UserEnv will have a corresponding Channel.
-
 **SocIoTal UserEnv Server base URL is: http://sociotal.crs4.it/api**
 
 ALL the endpoints **require** authentication through an AUTH_TOKEN.
@@ -11,6 +9,7 @@ Supported format by ALL the endpoints is **JSON**, only.
 
 ***
 ##Channel Management API
+A **Channel** is an API connector that allows interfacing the UserEnv to a SocIoTal API (eg. A SocIoTal Context Manager) or to a 3rd party device API (e.g., Xively), or a social/online service (eg. Facebook). Each category of device or services to be managed in the UserEnv will have a corresponding Channel.
 
 ### createChannel
 Create a new Channel inside the User Environment. A Channel is created following a set of templates. One of this template is the SocIoTal Channel. 
