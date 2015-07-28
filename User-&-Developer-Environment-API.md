@@ -13,7 +13,7 @@ Supported format by ALL the endpoints is **JSON**, only.
 ##Channel Management API
 
 ### createChannel
-Create a new channel inside the User Environment. This channel is created following a set of templates. One of this template is the SocIoTal Channel. 
+Create a new Channel inside the User Environment. A Channel is created following a set of templates. One of this template is the SocIoTal Channel. 
 
 ```
 POST /channels?access_token=<YOUR_AUTH_TOKEN>
@@ -25,15 +25,15 @@ HEADERS:
 
 **REQUEST PAYLOAD**:
 
- `channel_type`: string, the channel type;
+ `channel_type`: string, the Channel type;
 
- `title`: string, channel title; 
+ `title`: string, Channel title; 
 
  `context`: string, the name of the context;
 
- `unit`: string, Unit of measure for the sensor data;
+ `unit`: string, unit of measurement for the sensor data;
 
- `tags`: string, comma separated list of tags associated to the channel
+ `tags`: string, comma separated list of tags associated to the Channel
 
 
 
@@ -75,15 +75,15 @@ HEADERS:
 
 **REQUEST PAYLOAD**:
 
- `channel_type`: string, the channel type;
+ `channel_type`: string, the Channel type;
 
- `title`: string, channel title; 
+ `title`: string, Channel title; 
 
  `context`: string, the name of the context;
 
- `unit`: string, Unit of measure for the sensor data;
+ `unit`: string, unit of measurement for the sensor data;
 
- `tags`: string, comma separated list of tags associated to the channel
+ `tags`: string, comma separated list of tags associated to the Channel
 
 
 
@@ -132,7 +132,7 @@ DELETE /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
 ***
 
 ### getChannelList
-Return the list of all the channels belonging to a user.
+Return the list of all the Channels belonging to a user.
 
 ```
 GET /channels?access_token=<YOUR_AUTH_TOKEN>
