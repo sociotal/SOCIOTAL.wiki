@@ -7,7 +7,7 @@ A channel is an API connector that allows interfacing the UserEnv to a SocIoTal 
 ALL the endpoints **require** authentication through an AUTH_TOKEN.
 AUTH_TOKEN **must** be provided using the `auth_token` URL param in every API call.
 
-Supported format is **JSON**, only.
+Supported format by ALL the endpoints is **JSON**, only.
 
 ***
 ##Channel Management API
@@ -23,7 +23,7 @@ HEADERS:
      Content-Type: application/json
 ```
 
-**REQUEST PAYLOAD (JSON)**:
+**REQUEST PAYLOAD**:
 
  `channel_type`: string, the channel type;
 
@@ -73,7 +73,7 @@ HEADERS:
      Content-Type: application/json
 ```
 
-**REQUEST PAYLOAD (JSON)**:
+**REQUEST PAYLOAD**:
 
  `channel_type`: string, the channel type;
 
@@ -259,7 +259,7 @@ HEADERS:
      Content-Type: application/json
 ```
 
-**REQUEST PAYLOAD (JSON)**:
+**REQUEST PAYLOAD**:
 
  `trigger`: JSON, where:
 
@@ -456,7 +456,7 @@ HEADERS:
      Content-Type: application/json
 ```
 
-**REQUEST PAYLOAD (JSON)**:
+**REQUEST PAYLOAD**:
 
  `trigger`: JSON, where:
 
