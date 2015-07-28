@@ -1,4 +1,4 @@
-![](http://sociotal.eu/sites/default/files/web-logo-small_0.png)
+![Logo](http://sociotal.eu/sites/default/files/web-logo-small_0.png)
 
 # SocIoTal API Documentation Hub
 
