@@ -18,7 +18,7 @@ Create a new Channel inside the User Environment. A Channel is created following
 ```
 POST /channels?access_token=<YOUR_AUTH_TOKEN>
 
-**HEADERS**:
+HEADERS:
           
      Content-Type: application/json
 ```
@@ -122,6 +122,10 @@ Remove a user's Channel from the User Environment.
 
 ```
 DELETE /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
+
+URL Params:
+    
+      channelId: the Channel Id
 ```
 
 
@@ -198,6 +202,10 @@ Return a Channel data representation
 
 ```
 GET /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
+
+URL Params:
+    
+      channelId: the Channel Id
 ```
 
 **RESPONSE (example)**:
@@ -257,6 +265,10 @@ To connect a source Channel that produces data, to a target Channel able to rece
 
 ```
 POST /channels/:channelId/compositions?access_token=<YOUR_AUTH_TOKEN>
+
+URL Params:
+    
+      channelId: the Channel Id
 
 HEADERS:
           
@@ -351,6 +363,10 @@ Return all the Compositions for a Channel
 ```
 GET /channels/:channelId/compositions?access_token=<YOUR_AUTH_TOKEN>
 
+URL Params:
+    
+      channelId: the Channel Id
+
 ```
 
 
@@ -406,10 +422,16 @@ GET /channels/:channelId/compositions?access_token=<YOUR_AUTH_TOKEN>
 ***
 
 ### getComposition
-Return a Composition representation for a Channel
+Return a Composition representation given a Channel
 
 ```
 GET /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOKEN>
+
+URL Params:
+    
+      channelId: the Channel Id;
+
+      compositionId: the Composition Id
 
 ```
 
@@ -450,10 +472,16 @@ GET /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOK
 ***
 
 ### updateComposition
-Update a Composition given its id
+Update a Composition for a Channel
 
 ```
 GET /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOKEN>
+
+URL Params:
+    
+      channelId: the Channel Id;
+
+      compositionId: the Composition Id
 
 HEADERS:
           
@@ -549,6 +577,12 @@ Remove a Channel Composition from the User Environment.
 
 ```
 DELETE /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOKEN>
+
+URL Params:
+    
+      channelId: the Channel Id;
+
+      compositionId: the Composition Id
 ```
 
 
