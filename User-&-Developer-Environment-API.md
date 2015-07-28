@@ -18,7 +18,7 @@ Create a new Channel inside the User Environment. A Channel is created following
 ```
 POST /channels?access_token=<YOUR_AUTH_TOKEN>
 
-HEADERS:
+**HEADERS**:
           
      Content-Type: application/json
 ```
@@ -67,6 +67,10 @@ Update a user's Channel inside the User Environment.
 
 ```
 PUT /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
+
+URL Params:
+    
+      channelId: the Channel Id
 
 HEADERS:
           
