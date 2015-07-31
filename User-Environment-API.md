@@ -5,6 +5,8 @@
 ALL the endpoints **require** authentication through an AUTH_TOKEN.
 AUTH_TOKEN **must** be provided using the `auth_token` URL param in every API call.
 
+AUTH_TOKEN is an unique token associated to a UserEnv user and it is contained in the user profile web page.
+
 Supported format by ALL the endpoints is **JSON**, only.
 
 ***
