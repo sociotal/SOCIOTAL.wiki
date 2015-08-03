@@ -1,6 +1,9 @@
 # SocIoTal User Environment (UserEnv) API
 
-**SocIoTal UserEnv Server base URL is: http://sociotal.crs4.it/api**
+
+##Endpoints Base URL
+
+SocIoTal UserEnv base URL is: **`http://sociotal.crs4.it/api`**
 
 
 ##API Authentication
