@@ -2,12 +2,17 @@
 
 **SocIoTal UserEnv Server base URL is: http://sociotal.crs4.it/api**
 
-ALL the endpoints **require** authentication through an AUTH_TOKEN.
-AUTH_TOKEN **must** be provided using the `auth_token` URL param in every API call.
+
+##API Authentication
+ALL the endpoints **require** authentication through an **`AUTH_TOKEN`**.
+
+**AUTH_TOKEN** **must** be provided using the `auth_token` URL param in every API call.
 
 AUTH_TOKEN is an unique token associated to a UserEnv user and it is contained in the user profile web page.
 
-Supported format by ALL the endpoints is **JSON**, only.
+
+##Supported Formats
+ALL the endpoints requests and response bodies are in represented in **JSON**. It is the only supported format.
 
 ***
 ##Channel Management API
