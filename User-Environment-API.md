@@ -15,7 +15,7 @@ AUTH_TOKEN is an unique token associated to a UserEnv user and can be obtained f
 
 
 ##Supported Formats
-ALL the endpoints requests and response bodies are in represented in **JSON**. It is the only supported format.
+ALL the endpoints requests and response bodies are represented in **JSON** format. It is the only supported format.
 
 ***
 ##Channel Management API
