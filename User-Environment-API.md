@@ -17,7 +17,7 @@ A **Channel** is an API connector that allows interfacing the UserEnv to a SocIo
 Create a new Channel inside the User Environment. A Channel is created following a set of templates. One of this template is the SocIoTal Channel. 
 
 ```
-POST /channels?access_token=<YOUR_AUTH_TOKEN>
+POST /channels?access_token=AUTH_TOKEN
 
 HEADERS:
           
@@ -67,7 +67,7 @@ HEADERS:
 Update a user's Channel inside the User Environment.
 
 ```
-PUT /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
+PUT /channels/:channelId?access_token=AUTH_TOKEN
 
 URL Params:
     
@@ -122,7 +122,7 @@ HEADERS:
 Remove a user's Channel from the User Environment.
 
 ```
-DELETE /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
+DELETE /channels/:channelId?access_token=AUTH_TOKEN
 
 URL Params:
     
@@ -144,7 +144,7 @@ URL Params:
 Return the list of all the Channels belonging to a user.
 
 ```
-GET /channels?access_token=<YOUR_AUTH_TOKEN>
+GET /channels?access_token=AUTH_TOKEN
 ```
 
 **RESPONSE (example)**:
@@ -202,7 +202,7 @@ GET /channels?access_token=<YOUR_AUTH_TOKEN>
 Return a Channel data representation
 
 ```
-GET /channels/:channelId?access_token=<YOUR_AUTH_TOKEN>
+GET /channels/:channelId?access_token=AUTH_TOKEN
 
 URL Params:
     
@@ -265,7 +265,7 @@ First three methods aim to handle the management of Composition objects. A Compo
 To connect a source Channel that produces data, to a target Channel able to receive and read the data. This data is the result of a triggered composition. 
 
 ```
-POST /channels/:channelId/compositions?access_token=<YOUR_AUTH_TOKEN>
+POST /channels/:channelId/compositions?access_token=AUTH_TOKEN
 
 URL Params:
     
@@ -362,7 +362,7 @@ HEADERS:
 Return all the Compositions for a Channel
 
 ```
-GET /channels/:channelId/compositions?access_token=<YOUR_AUTH_TOKEN>
+GET /channels/:channelId/compositions?access_token=AUTH_TOKEN
 
 URL Params:
     
@@ -426,7 +426,7 @@ URL Params:
 Return a Composition representation given a Channel
 
 ```
-GET /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOKEN>
+GET /channels/:channelId/compositions/:compositionId?access_token=AUTH_TOKEN
 
 URL Params:
     
@@ -476,7 +476,7 @@ URL Params:
 Update a Composition for a Channel
 
 ```
-GET /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOKEN>
+GET /channels/:channelId/compositions/:compositionId?access_token=AUTH_TOKEN
 
 URL Params:
     
@@ -577,7 +577,7 @@ HEADERS:
 Remove a Channel Composition from the User Environment.
 
 ```
-DELETE /channels/:channelId/compositions/:compositionId?access_token=<YOUR_AUTH_TOKEN>
+DELETE /channels/:channelId/compositions/:compositionId?access_token=AUTH_TOKEN
 
 URL Params:
     
