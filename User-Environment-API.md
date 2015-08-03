@@ -6,12 +6,12 @@
 SocIoTal UserEnv base URL is: **`http://sociotal.crs4.it/api`**
 
 
-##API Authentication
-ALL the endpoints **require** authentication through an **`AUTH_TOKEN`**.
+##API Authorization
+ALL the endpoints **require** authentication & authorization through an **Authorization Token** (AUTH_TOKEN).
 
-**AUTH_TOKEN** **must** be provided using the `auth_token` URL param in every API call.
+**AUTH_TOKEN** **must** be provided using the `auth_token` URL param in **every** API call.
 
-AUTH_TOKEN is an unique token associated to a UserEnv user and it is contained in the user profile web page.
+AUTH_TOKEN is an unique token associated to a UserEnv user and can be obtained from the user profile web page.
 
 
 ##Supported Formats
