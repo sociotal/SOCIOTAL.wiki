@@ -233,15 +233,15 @@ The payload is conformed by the following elements:
 •	reference: is the callback URL to send notifications. Only one reference can be included per subscribeContextAvailability request. However, you can have several subscriptions on the same context availability elements.
 •	duration: specifies the duration of the subscription. Once the duration expires, the subscription is ignored. The format to specify the duration follows the ISO 8601 standard.  
 
-|Response JSON|
-|{
+||
+||
+
+| Response JSON        | 
+| ------------- |
+| {
     "duration": "P1M",
     "subscriptionId": "55c1bac3d9c4edb2597aee69"
-}|
-
-| Tables        | 
-| ------------- |
-| col 3 is      | 
+}     | 
 
 
 This request will return a subscriptionId which will identify the context subscription.
