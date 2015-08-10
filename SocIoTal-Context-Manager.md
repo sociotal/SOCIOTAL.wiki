@@ -236,10 +236,12 @@ The payload is conformed by the following elements:
 This request will return a subscriptionId which will identify the context subscription.
 
 Response example:
+```
 {
     "duration": "P1M",
     "subscriptionId": "55c1bac3d9c4edb2597aee69"
-}     
+}  
+   
 
 ###unsubscribeContextAvailability
 Just deletes an existing subscription to discover Context Information. The payload will only contain the “subscriptionId” returned by the “subscribeContextAvailability” method.
