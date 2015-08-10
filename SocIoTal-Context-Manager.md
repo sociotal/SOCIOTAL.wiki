@@ -239,6 +239,10 @@ The payload is conformed by the following elements:
     "subscriptionId": "55c1bac3d9c4edb2597aee69"
 }|
 
+| Tables        | 
+| ------------- |
+| col 3 is      | 
+
 
 This request will return a subscriptionId which will identify the context subscription.
 
