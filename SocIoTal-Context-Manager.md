@@ -3,7 +3,7 @@
 SocIoTal Context Manager (SCM) will provide a standard REST API OMA compliant, implementing both NGSI9 and NGSI10 to gain access to context information and manage context entities. SCM implements authentication support and PEP (Policy Enforcement Point) functionalities based on the SocIoTal Capability Token developed within SocIoTal project.
 
 ## NGSI9 API
-Oriented to Manage Context Entities: define, register, modify, discover and subscribe context entities and their attributes. It can be seen as a **Context Entities Directory**, (or a resource directory) providing info about the entities registered and their set of attributes but not attribute values.
+Oriented to Manage Context Entities: define, register, modify, discover and subscribe context entities and their attributes. It can be seen as a **Context Entities Directory** (or a resource directory), providing info about the entities registered and their set of attributes but not attribute values.
 
 SocIoTal Context Manager NGSI9 API is represented by the URI:
 
