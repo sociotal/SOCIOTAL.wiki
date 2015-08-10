@@ -109,7 +109,7 @@ The registrationId provides a unique reference to the registration. It is used f
 ```
 This is the way to **MODIFY** existing context registrations. The example above changes de duration of the registered context to 1 hour, but other attributes, types or names could also be modified by including them in the “registerContext” payload.
 
-OMA NGSI9 does not (currently) provide methods to **DELETE** context registrations.
+OMA NGSI9 does not (currently) provide methods to **DELETE** context registrations, but you can change the duration of the registration to a value as small as you want.
 
 **PROVIDING APPLICATION** element: as mentioned above, this element will provide (when discovering request is performed) the URL of the service providing the related Context Information --> The Context Provider. 
 
