@@ -868,7 +868,7 @@ In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of
 Retrieval of Context Information. This method (not NGSI native) will retrieve the whole current context of the Entity ID passed as an http parameter.
 ```
 SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/EXTENDED/queryContext/Entity_ID
+GET                 /SocIoTal_CM_REST_V2/EXTENDED/queryContext/Entity_ID
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
