@@ -438,34 +438,49 @@ It could happen that you may need to add attributes with the same name and type 
 Payload (example):
 ```
 {
-	"contextElements": [{
-		"type": "urn:x-org:sociotal:resource:device",
-		"isPattern": "false",
-		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
-		"attributes": [{
-			"name": "AmbientTemperature",
-				"value": "25.4",
-				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
-				"metadatas": [{
-					"name": "ID",
-					"value": "ground",
-					"type": "TBD" //This type has to be defined
-                                                         	 }]
-			},
-                                                    {"name": "AmbientTemperature",
-				"value": "28.2",
-				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
-				"metadatas": [{
-					"name": "ID",
-					"value": "wall",
-					"type": "TBD" //This type has to be defined
-				}]
-			}]
-
-	}],
-	"updateAction": "APPEND"
+    "contextElements": [
+        {
+            "type": "urn:x-org:sociotal:resource:device",
+            "isPattern": "false",
+            "id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+            "attributes": [
+                {
+                    "name": "AmbientTemperature",
+                    "value": "25.4",
+                    "type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+                    "metadatas": [
+                        {
+                            "name": "ID",
+                            "value": "ground",
+                            "type": "TBD"
+                        }
+                    ]
+                },
+                {
+                    "name": "AmbientTemperature",
+                    "value": "28.2",
+                    "type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+                    "metadatas": [
+                        {
+                            "name": "ID",
+                            "value": "wall",
+                            "type": "TBD"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "updateAction": "APPEND"
 }
 ```
+If we add some equal attributes and we do not use the differentiation by ID name we will receive the error presented below:
+
+Error messages (status codes):
+errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|472"     |"request parameter is invalid/not allowed" - Attributes with same name with ID and not ID at the same time in the same entity are forbidden|
+
 #####Structures for attribute values
 Apart from simple strings such as "22.5" or "ground", you can use complex structures as **attribute** values (this is not valid for values within metadata). In particular, an attribute can be set to a vector or to a key-value map (usually referred to as an "object").
 
@@ -482,16 +497,11 @@ Payload (example):
                     "name": "AmbientTemperature",
                     "value": [
                         "22",
-                        {
-                            "x": [
-                                "x1",
-                                "x2"
-                            ],
-                            "y": "3"
+                        {"x": ["x1","x2"],
+                         "y": "3"
                         },
-                        [
-                            "z1",
-                            "z2"
+                        ["z1",
+                         "z2"
                         ]
                     ],
                     "type": "http://sensorml.com/ont/swe/property/AmbientTemperature"
@@ -503,10 +513,7 @@ Payload (example):
                             "x1": "a",
                             "x2": "b"
                         },
-                        "y": [
-                            "y1",
-                            "y2"
-                        ]
+                        "y": ["y1","y2"]
                     },
                     "type": "http: //sensorml.com/ont/swe/property/HumidityValue"
                 }
@@ -515,6 +522,7 @@ Payload (example):
     ],
     "updateAction": "APPEND"
 }
+
 ```
 #####"updateAction": "UPDATE"
 The Update Action “UPDATE” will put in the existing context of the pointed entity the last value (removing the previous one) measured for the attribute (or list of attributes) specified in the payload, as well as updates the associated metadata (if proceeds).
