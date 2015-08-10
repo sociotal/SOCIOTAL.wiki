@@ -155,7 +155,7 @@ Here you can use the "isPattern" field in "true" and perform slightly more compl
 {
 	"contextRegistrationResponses": [{
 		"contextRegistration": {
-			"providingApplication": "http://a.sociotao.server:3500/SocIoTal_Context_UC_REST/NGSI10_API"
+			"providingApplication": "http://a.sociotal.server:3500/SocIoTal_Context_UC_REST/NGSI10_API"
 			"attributes": [{
 				"isDomain": "false",
 				"name": "AmbientTemperature",
@@ -229,9 +229,9 @@ Error Messages (status codes):
 |500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
 
 The payload is conformed by the following elements:
-•	entityIdList and attributeList: here it is defined the context availability information we are interested in, selecting the context registrations to include in the notifications. In the payload example, as we use regular expressions to define the “id”, the “isPattern” field is set to “true”.
-•	reference: is the callback URL to send notifications. Only one reference can be included per subscribeContextAvailability request. However, you can have several subscriptions on the same context availability elements.
-•	duration: specifies the duration of the subscription. Once the duration expires, the subscription is ignored. The format to specify the duration follows the ISO 8601 standard.  
+* **entityIdList and attributeList**: here it is defined the context availability information we are interested in, selecting the context registrations to include in the notifications. In the payload example, as we use regular expressions to define the “id”, the “isPattern” field is set to “true”.
+* **reference**: is the callback URL to send notifications. Only one reference can be included per subscribeContextAvailability request. However, you can have several subscriptions on the same context availability elements.
+* **duration**: specifies the duration of the subscription. Once the duration expires, the subscription is ignored. The format to specify the duration follows the ISO 8601 standard.  
 
 This request will return a subscriptionId which will identify the context subscription.
 
@@ -241,7 +241,7 @@ Response example:
     "duration": "P1M",
     "subscriptionId": "55c1bac3d9c4edb2597aee69"
 }  
-   
+```   
 
 ###unsubscribeContextAvailability
 Just deletes an existing subscription to discover Context Information. The payload will only contain the “subscriptionId” returned by the “subscribeContextAvailability” method.
