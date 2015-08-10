@@ -759,7 +759,7 @@ Response (example):
 {
   "subscribeResponse" : {
      “duration”: "P1M",
-     “throttling”: "PT5S",  // if “ONCHANGE” type is selected 
+     “throttling”: "PT5S",  //if “ONCHANGE” type is selected 
      “subscriptionId” : "51de3b21e7256c1b36dad955",
   }
 }
