@@ -459,31 +459,48 @@ Apart from simple strings such as "22.5" or "ground", you can use complex struct
 Payload (example):
 ```
 {
-	"contextElements": [{
-		"type": "urn:x-org:sociotal:resource:device",
-		"isPattern": "false",
-		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
-                                          "attributes": [{
-			"name": "AmbientTemperature",
-				"value": [ "22" , 
-                                                                                       { "x": [ "x1", "x2"], 
-                                                                                         "y": "3" 
-                                                                                       }, 
-                                                                                       [ "z1", "z2" ] 
-                                                                                    ],
-				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature" 
-			},
-                                                    {"name": "Humidity",
-				"value": { "x": { "x1": "a", 
-                                                                                                 "x2": "b"},
-                                                                                      "y": [ "y1", "y2" ]
-                                                                                     },				
-                                                                     "type":  http://sensorml.com/ont/swe/property/HumidityValue" 
-				
-			}]
-
-	}],
-	"updateAction": "APPEND"
+    "contextElements": [
+        {
+            "type": "urn:x-org:sociotal:resource:device",
+            "isPattern": "false",
+            "id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+            "attributes": [
+                {
+                    "name": "AmbientTemperature",
+                    "value": [
+                        "22",
+                        {
+                            "x": [
+                                "x1",
+                                "x2"
+                            ],
+                            "y": "3"
+                        },
+                        [
+                            "z1",
+                            "z2"
+                        ]
+                    ],
+                    "type": "http://sensorml.com/ont/swe/property/AmbientTemperature"
+                },
+                {
+                    "name": "Humidity",
+                    "value": {
+                        "x": {
+                            "x1": "a",
+                            "x2": "b"
+                        },
+                        "y": [
+                            "y1",
+                            "y2"
+                        ]
+                    },
+                    "type": "http: //sensorml.com/ont/swe/property/HumidityValue"
+                }
+            ]
+        }
+    ],
+    "updateAction": "APPEND"
 }
 ```
 #####"updateAction": "UPDATE"
