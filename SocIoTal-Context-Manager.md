@@ -477,7 +477,8 @@ Payload (example):
 If we add some equal attributes and we do not use the differentiation by ID name we will receive the error presented below:
 
 Error messages (status codes):
-errorCode   | Message/additional info |
+
+|errorCode   | Message/additional info |
 |-----------:|:-------------------------|
 |472"     |"request parameter is invalid/not allowed" - Attributes with same name with ID and not ID at the same time in the same entity are forbidden|
 
