@@ -65,9 +65,9 @@ Error Messages (status codes):
 |500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
 
 The payload includes a list of **contextRegistration** elements, each one with the following information:
-* **entities**: entities to be registered; the example only shows one entity (SocIoTal:IoTWeek:WeatherStation:Dev_001) but one payload can be used to register several entities (if they share the same set of attributes) by just adding them as a list of entities. For each entity we specify a **type** and an **ID**. The isPattern field is not actually used in registerContext, so it always has a value of "false".
+* **entities**: entities to be registered; the example only shows one entity (SocIoTal:IoTWeek:WeatherStation:Dev_001) but one payload can be used to register several entities (if they share the same set of attributes) by just adding them as a list of entities. For each entity we specify a type and an ID. The isPattern field is mandatory, it will be set as “true” when performing complex searches or subscriptions using regular expressions in the “id” field. However, within the rest of requests, as for example this contextRegistration, this pattern will be set as “false” because it is not actually used. 
 * **attributes**: a list of attributes to register for the entities. In our case, they are the “AmbientTemperature”, “HumidityValue” and “Location” attributes, according to what have been discussed within SocIoTal related to Context Model. For each one, we define a name, a type and whether it is a domain attribute or not. Current version of SocIoTal Context Manager does not support domain attributes, so isDomain must always be set to "false". IMPORTANT, this set of attributes will be defined for all entities within the list specified above.
-* **providing application** (or Context Provider):  the URL that represents the actual context information for the entities and attributes being registered. In the example we are assuming that all the sensors info (attribute values) are provided by [http://capella.tlmat.unican.es:3500/SocIoTal_Context_UC_REST/NGSI10_API] (currently, just an example). IMPORTANT: if we’re defining a list of entities within the same registration request, all will share the same “providing application” value.
+* **providing application** (or Context Provider):  the URL that represents the actual context information for the entities and attributes being registered. In the example we are assuming that all the sensors info (attribute values) are provided by [http://a.sociotal.server:3500/SocIoTal_Context_UC_REST/NGSI10_API] (currently, just an example). IMPORTANT: if we’re defining a list of entities within the same registration request, all will share the same “providing application” value.
 * **duration**: sets the duration of the registration so after that time has passed it can be considered as expired (however, duration can be extended). ISO 8601 standard is used for duration format, for example "P1M" means "one month".
 
 When performing the above example, the response payload will be something similar to:
@@ -101,7 +101,7 @@ The registrationId provides a unique reference to the registration. It is used f
 			"isDomain": "false",
 			"type": "http://sensorml.com/ont/swe/property/Location"
 		}],
-		"providingApplication": "http://capella.tlmat.unican.es:3500/SocIoTal_Context_UC_REST/NGSI10_API"
+		"providingApplication": "http://a.sociotal.server:3500/SocIoTal_Context_UC_REST/NGSI10_API"
 	}],
 	"duration": "PT1H",
 	"registrationId": "549304a81860a3e2039f5ae4"
@@ -150,12 +150,12 @@ Error Messages (status codes):
 |415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
 |500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
 
-This example searches for all context provided by SocIoTal entities. The response will include all registered (using NGSI9) entities which id starts with “SocIoTal”: 
+Here you can use the "isPattern" field in "true" and perform slightly more complex searches using regular expressions within the "id". The payload example below searches for all context provided by SocIoTal entities. The response will include all registered entities (using NGSI9) which id starts with “SocIoTal”: 
 ```
 {
 	"contextRegistrationResponses": [{
 		"contextRegistration": {
-			"providingApplication": "http://capella.tlmat.unican.es:3500/SocIoTal_Context_UC_REST/NGSI10_API"
+			"providingApplication": "http://a.sociotao.server:3500/SocIoTal_Context_UC_REST/NGSI10_API"
 			"attributes": [{
 				"isDomain": "false",
 				"name": "AmbientTemperature",
@@ -212,7 +212,7 @@ Payload (example):
 		"id": "SocIoTal.*"
 	}],
 	"attributes": ["AmbientTemperature", "HumidityValue"],
-	"reference": "http://capela.unican.es:1650/Callback_Apps/Listeners/LogWriterFile",
+	"reference": "http://a.sociotal.ref:1650/Callback_Apps/Listeners/LogWriterFile",
 	"duration": "P1M"
 }
 ```
@@ -227,6 +227,18 @@ Error Messages (status codes):
 |405"METHOD NOT ALLOWED"|Check you’re using POST |
 |415"UNSUPPORTED MEDIA TYPE"|Check “Content-type application/json” header and the payload|
 |500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
+The payload is conformed by the following elements:
+•	entityIdList and attributeList: here it is defined the context availability information we are interested in, selecting the context registrations to include in the notifications. In the payload example, as we use regular expressions to define the “id”, the “isPattern” field is set to “true”.
+•	reference: is the callback URL to send notifications. Only one reference can be included per subscribeContextAvailability request. However, you can have several subscriptions on the same context availability elements.
+•	duration: specifies the duration of the subscription. Once the duration expires, the subscription is ignored. The format to specify the duration follows the ISO 8601 standard.  
+
+|Response JSON|
+|{
+    "duration": "P1M",
+    "subscriptionId": "55c1bac3d9c4edb2597aee69"
+}|
+
 
 This request will return a subscriptionId which will identify the context subscription.
 
