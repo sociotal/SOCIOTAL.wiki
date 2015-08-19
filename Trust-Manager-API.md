@@ -1,0 +1,49 @@
+# Trust Manager API
+Trust Manager (TM) is envisioned as a mixture of a REST webservice and logic with a set of different rules for building a reputation score. Generic model for rules enables mapping between provided JSON format and relational database for mining and extraction of rules previously added over a registration API. The crucial component that Trust Manager utilize to continuously maintain the updated version of score in respect to last attribute value changes is a Context Broker (CB). 
+
+## Rule registration
+Registration is a process that must be done for each application that consumes final reputation score and this is a first operation that initiates the start of the score quantification. THIS should be the first operation that initiates the start of reputation computation. Trust Manager is comparing two attribute values or attribute value against custom value and assigns 5 if condition is true and 1 if not. Final score is a mean of all conditions. 
+
+```
+SERVER              SERVER_IP 
+POST                /TrustManagerSociotal/rest/api/registerRules/
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+```
+Payload (example):
+```
+ [ 
+  { 
+    "applicationId":"application_1",
+    "attribute":{ 
+      "deviceId":"SocIoTal:UNIS:Smartphone:Dev:002",
+      "name":"DiscoveredDevice"
+    },
+    "operandKeyword":"IS",
+    "compareAttribute":{ 
+     "value":"ELSON-THINK",
+      "type":"String"
+    }
+  },
+  { 
+    "applicationId":"application_1",
+    "attribute":{ 
+      "deviceId":"SocIoTal:UNIS:Smartphone:Dev:002",
+      "name":"SocialRelation"
+    },
+
+   "operandKeyword":"IS",
+    "compareAttribute":{ 
+      "value":"PRIVATE",
+     "type":"String"
+    }    
+  }
+]
+
+```
+The payload includes a list of rules elements, each one with the following information:
+●	appicationId: unique ID of the application that starts the reputation computation 
+●	attribute: an attribute with value that is going to be compared 
+●	operandKeyword: keyword used for comparing two attribute, if one attribute value IS, GRATER, LESS or ISNOT equal to another attribute value (or custom provided value). Only IS isimplemented right now 
+●	compareAttr: value used for comparision. If this is not an attribute then its type should be  "type":"String"
