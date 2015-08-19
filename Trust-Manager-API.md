@@ -43,7 +43,7 @@ Payload (example):
 
 ```
 The payload includes a list of rules elements, each one with the following information:
-●	appicationId: unique ID of the application that starts the reputation computation 
-●	attribute: an attribute with value that is going to be compared 
-●	operandKeyword: keyword used for comparing two attribute, if one attribute value IS, GRATER, LESS or ISNOT equal to another attribute value (or custom provided value). Only IS isimplemented right now 
-●	compareAttr: value used for comparision. If this is not an attribute then its type should be  "type":"String"
+* appicationId: unique ID of the application that starts the reputation computation 
+* attribute: an attribute with value that is going to be compared 
+operandKeyword: keyword used for comparing two attribute, if one attribute value IS, GRATER, LESS or ISNOT equal to another attribute value (or custom provided value). Only IS is implemented right now 
+* compareAttr: value used for comparison. If this is not an attribute then its type should be  "type":"String"
