@@ -59,3 +59,16 @@ Error Messages (status codes):
 
 Reputation score can be queried by the application_Id used during rule registration process. Query context is described in [SocIoTal Context Manager API](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager). Example of the final payload that application gets after queryContext is given below.
 
+{
+	"contextElements": [{
+		"id": "applicationID",
+		"type": "SocIoTal_Resource:Reputation",
+		"isPattern": "false",
+		"attributes": [{
+			"name": "Reputation",
+			"value": "4",
+			"type": "float"			
+		}]
+	}],
+	"updateAction": "APPEND"
+}
