@@ -1,5 +1,5 @@
 # Trust Manager API
-Trust Manager (TM) is envisioned as a mixture of a REST webservice and logic with a set of different rules for building a reputation score. Generic model for rules enables mapping between provided JSON format and relational database for mining and extraction of rules previously added over a registration API. The crucial component that Trust Manager utilize to continuously maintain the updated version of score in respect to last attribute value changes is a Context Broker (CB). 
+Trust Manager (TM) is envisioned as a mixture of the REST webservice and logic with a set of different rules for building a reputation score. Generic model for rules enables mapping between provided JSON format and relational database for mining and extraction of rules previously added over a registration API. The crucial component that Trust Manager utilize to continuously maintain the updated version of score in respect to last attribute value changes is the SocIoTal Context Manager. 
 
 ## Rule registration
 Registration is a process that must be done for each application that consumes final reputation score and this is a first operation that initiates the start of the score quantification. THIS should be the first operation that initiates the start of reputation computation. Trust Manager is comparing two attribute values or attribute value against custom value and assigns 5 if condition is true and 1 if not. Final score is a mean of all conditions. 
@@ -58,7 +58,7 @@ Error Messages (status codes):
 ## Reputation query
 
 Reputation score can be queried by the application_Id used during rule registration process. Query context is described in [SocIoTal Context Manager API](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager). Example of the final payload that application gets after queryContext is given below.
-
+```
 {
 	"contextElements": [{
 		"id": "applicationID",
@@ -72,3 +72,4 @@ Reputation score can be queried by the application_Id used during rule registrat
 	}],
 	"updateAction": "APPEND"
 }
+```
