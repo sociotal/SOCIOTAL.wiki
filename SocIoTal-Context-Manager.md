@@ -898,7 +898,7 @@ HEADERS
 ``` 
 Call example: 
 ```
-IP:PORT/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/SocIoTal:IoTWeek:WeatherStation:Dev_001
+IP:PORT/SocIoTal_CM_REST_V2/EXTENDED/queryContext/SocIoTal:IoTWeek:WeatherStation:Dev_001
 ```
 
 Error Messages (status codes)
