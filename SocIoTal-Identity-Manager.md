@@ -2,19 +2,26 @@
 
 The Identity Management (IdM) system follows a claim-based approach with Attribute Based Credentials (ABC). The IdM relies on the Idemix cryptographic library providing additional means to deal with IoT scenarios where consumers and providers’ can be not only traditional computers, but also smart objects (e.g. smartphones). The IdM endows users and smart objects with means to control and manage their private data in their smartphone, defining partial identities over their whole identity, which is derived from the credential obtained from de Issuer. The usage of partial identities ensures a privacy-preserving solution with minimal disclosure of personal information. Unlike in traditional IdMs, the subject smart object is not redirected to its online Identity Provider (IdP) during the transaction, so that the IdP is not involved when the target device verifies the smart object’s attributes.
  
-The IdM is composed of three main components. 
+The IdM is composed of four main components: 
 
-1. SocIoTal-IdM-Android-Client: It is an android application that allows obtaining Idemix credentials from the Issuer server. It also allows interact with the Verifier server which can validate the partial identity derived from the credential.
+1. [SocIoTal-IdM-Android-Client](#client): It is an android application that allows obtaining Idemix credentials from the Issuer server. It also allows interact with the Verifier server which can validate the partial identity derived from the credential.
 
-2. SocIoTal-Issuer-Server: It is a web application implemented with Java servlets and XML-RPC which allows generating Idemix credentials for clients. Communications are done by https. The client must be authenticated against the Issuer using a valid certificate. The Issuer also support the verification functionality.
+2. [SocIoTal-Issuer-Server](#issuer): It is a web application implemented with Java servlets and XML-RPC which allows generating Idemix credentials for clients. Communications are done by https. The client must be authenticated against the Issuer using a valid certificate. The Issuer also support the verification functionality.
 
-3. SocIoTal-Verifier-Server: It is a web application, also implemented with Java servlets and XML-RPC, which is able to validate partial identities presented by the client application.
+3. [SocIoTal-Verifier-Server](#verifier): It is a web application, also implemented with Java servlets and XML-RPC, which is able to validate partial identities presented by the client application.
 
-4. SocIoTal-IdM-Enabled-Capability Manager: The IdM-Enabled-Capability-Manager is a web application that allows users to obtain capability tokens using their partial identities. In other words, it allows authenticating and demonstrating their attributes by means of Idemix proofs of having a valid credential issued by the Issuer.
+4. [SocIoTal-IdM-Enabled-Capability Manager](#capmanager): The IdM-Enabled-Capability-Manager is a web application that allows users to obtain capability tokens using their partial identities. In other words, it allows authenticating and demonstrating their attributes by means of Idemix proofs of having a valid credential issued by the Issuer.
 
-## SocIoTal IdM Android Client
 
-The Android application SocIoTalIdMAndroidClient.apk can be found in the SocIoTal repository.
+
+
+
+
+
+## <a name="client"></a> SocIoTal IdM Android Client
+
+The Android app "SocIoTalIdMAndroidClient.apk" as well as the android library can be found in the SocIoTal repository:
+
 This first proof-of-concept android app provides three main functionalities:
  
 * Obtain an Idemix credential from the Issuer.
@@ -97,7 +104,7 @@ Simple usage example in Android:
 
 
 
-##  SocIoTal-Issuer-Server
+## <a name="issuer"></a>  SocIoTal-Issuer-Server
 
 The Issuer server is a web application implemented with Java servlets and XML-RPC which allows generating Idemix credentials for clients. Communications are done by https. 
 The Issuer requires of a Web container like Apache Tomcat. The Tomcat must be configured to trust the CA.
@@ -162,7 +169,7 @@ Given a credential structure and a set of attributes provided by the client, the
 It receives as input an Idemix cryptographic message which has been computed previously by the client. Such a message is constructed based on the once obtained previously, the credential structure and the attributes values. 
 
 
-## SocIoTal Verifier Server
+## <a name="verifier"></a> SocIoTal Verifier Server
 
 The verifier server is a web application based on XML-RPC that allows validating partial identities, i.e. validate Idemix proofs related to an Idemix credential obtained from the Issuer server.
 Idemix requires agreeing a particular proof specification, between the client and the Verifier. In other words, both entities must agree on a specific structure of the partial identity, with the attributes from the full credential that are going to be shown and verified in the verification process.
@@ -235,7 +242,7 @@ This method allows verifying an Idemix proof of having a credential issued by th
 Notice that this method cannot been invoked unless the initiate verifier method has been already invoked. This is controlled by the Verifier by means of the HTTP Session. Moreover, the nonce is different for each verification. 
 
 
-## SocIoTal IdM-Enabled Capability Manager
+## <a name="capmanager"></a>SocIoTal IdM-Enabled Capability Manager
 
 The IdM-Enabled-Capability-Manager is a web application that allows users to obtain capability tokens using their partial identities. In other words, it allows authenticating and demonstrating their attributes by means of Idemix proofs of having a valid credential issued by the Issuer.
 
