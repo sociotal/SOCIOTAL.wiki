@@ -49,6 +49,106 @@ The CapapabilityManager class provides methods for obtaining a capability token 
 
 
 
+     <code>    
+     <code> //Before making any test be sure you have a proper client keystore containing a certificate signed by a CA (which must be trusted by the Issuer Server). Then set the proper values in the Constants class. Nonetheless, the API provides default values for testing purposes targeting to the provided test certificate
+
+     <code>Constants.CA_CERTIFICATE = "ca.cer";
+
+     <code>Constants.CLIENT_CERTIFICATE = "clientkeystore.p12";
+
+     <code>Constants.CLIENT_KEY_PASSWORD = “password”;
+     
+     <code>//Initialize the system properties, the manager, the client and the service.
+
+     <code>IdemixManager.initialize(getApplicationContext());
+     <code>XMLRPCSecureClient client = new XMLRPCSecureClient(Constants.ISSUER_END_POINT);
+     <code>IdemixSecureXMLRPCService idemixService = new IdemixSecureXMLRPCService(client;
+     <code>IdemixManager.getInstance().setIdemixService(idemixService);
+     
+     <code>//Get Idemix Credential
+
+     <code>Boolean test = IdemixManager.getInstance().issuanceCredential(Constants.USER_CRED_STRUCTURE,CredentialManager.getInstance().etCredentialValues( Constants.USER_CRED_STRUCTURE));
+
+     <code>//Validate Proof of credential
+
+     <code>boolean test = IdemixManager.getInstance().verifyProof( "http://sociotal.inf.um.es/idemix/file/proofspecuser1.xml", "cred_test1a.bin", CredentialManager.getInstance().getCommitmentOpeningUser());
+     
+     <code>//Get Capability Token
+
+     <code>IdemixManager.getInstance().setServiceURL(Constants.CAP_MANAGER_END_POINT);
+     <code>Object test = CapabilityManager.getInstance().getCapabilityToken( "http://sociotal.inf.um.es/idemix/file/proofspecuser1.xml", "cred_test1a.bin", CredentialManager.getInstance().getCommitmentOpeningUser(),"capResource”, “capAction”, “capDevice”
+     <code>
+
+
+
+<syntaxhighlight lang="java">
+//Before making any test be sure you have a proper client keystore containing a certificate signed by a CA (which must be trusted by the Issuer Server). Then set the proper values in the Constants class. Nonetheless, the API provides default values for testing purposes targeting to the provided test certificate
+
+Constants.CA_CERTIFICATE = "ca.cer";
+Constants.CLIENT_CERTIFICATE = "clientkeystore.p12";
+Constants.CLIENT_KEY_PASSWORD = “password”;
+
+
+
+//Initialize the system properties, the manager, the client and the service.
+
+IdemixManager.initialize(getApplicationContext());
+XMLRPCSecureClient client = new XMLRPCSecureClient(Constants.ISSUER_END_POINT);
+IdemixSecureXMLRPCService idemixService = new IdemixSecureXMLRPCService(client);
+IdemixManager.getInstance().setIdemixService(idemixService);
+
+
+//Get Idemix Credential
+
+Boolean test = IdemixManager.getInstance().issuanceCredential( Constants.USER_CRED_STRUCTURE, CredentialManager.getInstance().getCredentialValues( Constants.USER_CRED_STRUCTURE));
+
+
+//Validate Proof of credential
+
+boolean test = IdemixManager.getInstance().verifyProof( "http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "cred_test1a.bin",  CredentialManager.getInstance().getCommitmentOpeningUser());
+
+
+
+//Get Capability Token
+IdemixManager.getInstance().setServiceURL(Constants.CAP_MANAGER_END_POINT);
+
+Object test = CapabilityManager.getInstance().getCapabilityToken( "http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "cred_test1a.bin", CredentialManager.getInstance().getCommitmentOpeningUser(), "capResource”, “capAction”, “capDevice”
+</syntaxhighlight><syntaxhighlight lang="English" line="1">
+//Before making any test be sure you have a proper client keystore containing a certificate signed by a CA (which must be trusted by the Issuer Server). Then set the proper values in the Constants class. Nonetheless, the API provides default values for testing purposes targeting to the provided test certificate
+
+Constants.CA_CERTIFICATE = "ca.cer";
+Constants.CLIENT_CERTIFICATE = "clientkeystore.p12";
+Constants.CLIENT_KEY_PASSWORD = “password”;
+
+
+
+//Initialize the system properties, the manager, the client and the service.
+
+IdemixManager.initialize(getApplicationContext());
+XMLRPCSecureClient client = new XMLRPCSecureClient(Constants.ISSUER_END_POINT);
+IdemixSecureXMLRPCService idemixService = new IdemixSecureXMLRPCService(client);
+IdemixManager.getInstance().setIdemixService(idemixService);
+
+
+//Get Idemix Credential
+
+Boolean test = IdemixManager.getInstance().issuanceCredential( Constants.USER_CRED_STRUCTURE, CredentialManager.getInstance().getCredentialValues( Constants.USER_CRED_STRUCTURE));
+
+
+//Validate Proof of credential
+
+boolean test = IdemixManager.getInstance().verifyProof( "http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "cred_test1a.bin",  CredentialManager.getInstance().getCommitmentOpeningUser());
+
+
+
+//Get Capability Token
+IdemixManager.getInstance().setServiceURL(Constants.CAP_MANAGER_END_POINT);
+
+Object test = CapabilityManager.getInstance().getCapabilityToken( "http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "cred_test1a.bin", CredentialManager.getInstance().getCommitmentOpeningUser(), "capResource”, “capAction”, “capDevice”
+</syntaxhighlight>{{subst:VisualEditor:Test/Text}}
+
+
+
 ##  SocIoTal-Issuer-Server
 
 The Issuer server is a web application implemented with Java servlets and XML-RPC which allows generating Idemix credentials for clients. Communications are done by https. 
