@@ -10,6 +10,8 @@ The IdM is composed of three main components.
 
 3. SocIoTal-Verifier-Server: It is a web application, also implemented with Java servlets and XML-RPC, which is able to validate partial identities presented by the client application.
 
+4. SocIoTal-IdM-Enabled-Capability Manager: The IdM-Enabled-Capability-Manager is a web application that allows users to obtain capability tokens using their partial identities. In other words, it allows authenticating and demonstrating their attributes by means of Idemix proofs of having a valid credential issued by the Issuer.
+
 ## SocIoTal IdM Android Client
 
 The Android application SocIoTalIdMAndroidClient.apk can be found in the SocIoTal repository.
@@ -233,7 +235,7 @@ This method allows verifying an Idemix proof of having a credential issued by th
 Notice that this method cannot been invoked unless the initiate verifier method has been already invoked. This is controlled by the Verifier by means of the HTTP Session. Moreover, the nonce is different for each verification. 
 
 
-## SocIoTal IdM Enabled Capability Manager
+## SocIoTal IdM-Enabled Capability Manager
 
 The IdM-Enabled-Capability-Manager is a web application that allows users to obtain capability tokens using their partial identities. In other words, it allows authenticating and demonstrating their attributes by means of Idemix proofs of having a valid credential issued by the Issuer.
 
