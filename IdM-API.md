@@ -62,10 +62,7 @@ Idemix provides an XML schema to define the structure of the credential to be is
 
 The following snipped of code shows an Idemix credential structure example, with 10 identity attributes:
  
-<CredentialStructure xmlns="http://www.zurich.ibm.com/security/idemix/credentialStructure"
-                     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                     xmlns:xs="http://www.w3.org/2001/XMLSchema"
-                     xsi:schemaLocation="http://www.zurich.ibm.com/security/idemix/credentialStructure ./xsd/CredentialStructure.xsd">
+    <CredentialStructure xmlns="http://www.zurich.ibm.com/security/idemix/credentialStructure" xsi:schemaLocation="http://www.zurich.ibm.com/security/idemix/credentialStructure ./xsd/CredentialStructure.xsd">
     <References>
         <IssuerPublicKey>http://sociotal.inf.um.es/idemix/files/ipk.xml</IssuerPublicKey>
     </References>
@@ -80,11 +77,8 @@ The following snipped of code shows an Idemix credential structure example, with
         <Attribute issuanceMode="known" name="PostalCode" type="int"/>
         <Attribute issuanceMode="known" name="Country" type="string"/>
         <Attribute issuanceMode="known" name="PhoneNumber" type="int"/>
- 
     </Attributes>
-
     <Features/>
-
     <Implementation>
         <AttributeOrder>
             <Attribute name="Id">1</Attribute>
@@ -99,9 +93,10 @@ The following snipped of code shows an Idemix credential structure example, with
             <Attribute name="PhoneNumber">10</Attribute>
         </AttributeOrder>
     </Implementation>
-</CredentialStructure>
+     </CredentialStructure>
 
 
+The values of the user attribute required to be presented against the Issuer are included using the API and must follow the credential structure.
 
 SocIoTal envisages improving the IdM to allow users to get an Idemix credential with identity information defined and stored in an external Identity Provider. In this sense, the Issuer can validate the identity attributes claimed by the client against a trusted Attribute Provider or IdP. Namely, we are considering integrate the SocIoTal IdM Issuer with the Fi-ware IdM. It will allow users registered in the Fi-ware IdM (KeyRock) to obtain credentials with their smartphones, derive partial identities and use them to obtain authorizations tokens used directly against target devices.
 
@@ -128,11 +123,11 @@ Idemix requires agreeing a particular proof specification, between the client an
 The proof specification is described following the Idemix ProofSpec XML schema. The SocIoTal provides a predefined set of credential specifications, which are available at http://sociotal.inf.um.es/idemix/files/. An example of a proof specification for the credential structure defined in Listing 1 is shown in Listing 2. As can be seen the proof specification is linked to a credential structure and contains, among other information, the values of the client attributes which are going to be demonstrated to the Verifier. Proof Specification example for partial structure identity definition:
 
 
-<ProofSpec xmlns="http://www.zurich.ibm.com/security/idemix"
+    <ProofSpec xmlns="http://www.zurich.ibm.com/security/idemix"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://www.zurich.ibm.com/security/idemix ./xsd/ProofSpecification.xsd">
 
-    <Declaration>
+      <Declaration>
         <AttributeId name="id1" proofMode="unrevealed" type="string"/>
         <AttributeId name="id2" proofMode="revealed" type="string"/>
         <AttributeId name="id3" proofMode="revealed" type="string"/>
@@ -143,13 +138,11 @@ The proof specification is described following the Idemix ProofSpec XML schema. 
         <AttributeId name="id8" proofMode="revealed" type="int"/>
         <AttributeId name="id9" proofMode="revealed" type="string"/>
         <AttributeId name="id10" proofMode="revealed" type="int"/>
-        <!--  <AttributeId name="id11" proofMode="revealed" type="int"/> -->
-    </Declaration>
+      </Declaration>
 
-    <Specification>
-        <Credentials>
-            <Credential name="someRandomName" credStruct="http://sociotal.inf.um.es/idemix/files/usercredstruct.xml">
-
+       <Specification>
+          <Credentials>
+             <Credential name="someRandomName" credStruct="http://sociotal.inf.um.es/idemix/file/usercredstruct.xml">
                 <Attribute name="Id">id1</Attribute>
                 <Attribute name="NickName">id2</Attribute>
                 <Attribute name="FirstName">id3</Attribute>
@@ -160,23 +153,23 @@ The proof specification is described following the Idemix ProofSpec XML schema. 
                 <Attribute name="PostalCode">id8</Attribute>
                 <Attribute name="Country">id9</Attribute>
                 <Attribute name="PhoneNumber">id10</Attribute>
-            </Credential>
-        </Credentials>
+             </Credential>
+          </Credentials>
 
-        <EnumAttributes/>
-        <Inequalities/>
-        <Commitments>
-            <Commitment name="commitment1">
+          <EnumAttributes/>
+          <Inequalities/>
+           <Commitments>
+             <Commitment name="commitment1">
                 <Exponent index="0">id3</Exponent>
                 <Exponent index="1">id10</Exponent>
-            </Commitment>
-        </Commitments>
-        <Representations/>
-        <Pseudonyms/>
-        <VerifiableEncryptions/>
-        <Messages/>
-    </Specification>
-</ProofSpec>
+             </Commitment>
+          </Commitments>
+          <Representations/>
+          <Pseudonyms/>
+          <VerifiableEncryptions/>
+          <Messages/>
+          </Specification>
+    </ProofSpec>
 
 Attributes values of the commitment are included using the API.
 
@@ -216,5 +209,3 @@ Notice that the servlet requires that the client performs the verification proto
 The Capability Manager API relies on the  Authorization Manager class which provides a main method for obtaining the capability token: 
 
 - public String getCapabilityToken(PublicKey clientPublicKey, List<String> subject_attributes, String action, String targetResource, String targetDevice) throws AuthorizationException
-
-
