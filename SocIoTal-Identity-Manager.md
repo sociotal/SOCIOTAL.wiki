@@ -2,7 +2,6 @@
 
 The Identity Management (IdM) system follows a claim-based approach with Attribute Based Credentials (ABC). The IdM relies on the Idemix cryptographic library providing additional means to deal with IoT scenarios where consumers and providers’ can be not only traditional computers, but also smart objects (e.g. smartphones). The IdM endows users and smart objects with means to control and manage their private data in their smartphone, defining partial identities over their whole identity, which is derived from the credential obtained from de Issuer. The usage of partial identities ensures a privacy-preserving solution with minimal disclosure of personal information. Unlike in traditional IdMs, the subject smart object is not redirected to its online Identity Provider (IdP) during the transaction, so that the IdP is not involved when the target device verifies the smart object’s attributes.
  
-Figure 4: Authentication process with partial identity
 The IdM is composed of three main components. 
 
 1. SocIoTal-IdM-Android-Client: It is an android application that allows obtaining Idemix credentials from the Issuer server. It also allows interact with the Verifier server which can validate the partial identity derived from the credential.
@@ -11,7 +10,7 @@ The IdM is composed of three main components.
 
 3. SocIoTal-Verifier-Server: It is a web application, also implemented with Java servlets and XML-RPC, which is able to validate partial identities presented by the client application.
 
-## SocIoTal-IdM-Android-Client
+## SocIoTal IdM Android Client
 
 The Android application SocIoTalIdMAndroidClient.apk can be found in the SocIoTal repository.
 This first proof-of-concept android app provides three main functionalities:
@@ -34,7 +33,7 @@ The issuer public key location is available at: ISSUER_PUBLIC_KEY_LOCATION = "ht
 The SocIoTal IdM relies on the Idemix cryptographic library v2.3.0. For further information about Idemix and the library, please, refer to: http://www.zurich.ibm.com/idemix/downloads.html
 
 
-### Client API 
+#### Client API 
 
 Developers can take advantage of the java API to provide to their android applications a way of work with partial identities. The API provides two main classes to deal with the main functionalities. The IdemixManager and the CapabilitiyManger
 
@@ -102,7 +101,7 @@ SocIoTal envisages improving the IdM to allow users to get an Idemix credential 
 
 
 
-### IdM Issuer API
+#### IdM Issuer API
 
 The Issuer functionality is implemented by the IdemixHandler class, which is in charge of handling the incomings calls received by the IdemixIssuerServlet. It provides two main methods:
 
@@ -115,7 +114,7 @@ Given a credential structure and a set of attributes provided by the client, the
 It receives as input an Idemix cryptographic message which has been computed previously by the client. Such a message is constructed based on the once obtained previously, the credential structure and the attributes values. 
 
 
-## SocIoTal-Verifier-Server
+## SocIoTal Verifier Server
 
 The verifier server is a web application based on XML-RPC that allows validating partial identities, i.e. validate Idemix proofs related to an Idemix credential obtained from the Issuer server.
 Idemix requires agreeing a particular proof specification, between the client and the Verifier. In other words, both entities must agree on a specific structure of the partial identity, with the attributes from the full credential that are going to be shown and verified in the verification process.
@@ -173,7 +172,7 @@ The proof specification is described following the Idemix ProofSpec XML schema. 
 
 Attributes values of the commitment are included using the API.
 
-### IdM Verifier API
+#### IdM Verifier API
 
 The Verifier functionality is implemented by the IdemixVerifierHandler class, which is in charge of handling the incomings calls received by the IdemixVerifierServlet. It provides two main methods:
 
@@ -188,7 +187,7 @@ This method allows verifying an Idemix proof of having a credential issued by th
 Notice that this method cannot been invoked unless the initiate verifier method has been already invoked. This is controlled by the Verifier by means of the HTTP Session. Moreover, the nonce is different for each verification. 
 
 
-## SocIoTal-IdM-Enabled-Capability Manager
+## SocIoTal IdM Enabled Capability Manager
 
 The IdM-Enabled-Capability-Manager is a web application that allows users to obtain capability tokens using their partial identities. In other words, it allows authenticating and demonstrating their attributes by means of Idemix proofs of having a valid credential issued by the Issuer.
 
@@ -197,7 +196,7 @@ The IdM-Enabled-Capability Manager server implements the Verifier server functio
 The IdM-Enabled-Capability Manager interacts with the Policy Decision Point in order for it to make an authorization decision about generating a token for a given requested resource and action.
 The application is accessed by HTTPs. It requires a valid certificate for the client, signed by the CA.
 
-### Capability Manager API
+#### Capability Manager API
 In order to generate the token, the IdemixCMServlet requires three parameters in the http request.
  
 -	action 
