@@ -725,7 +725,7 @@ Payload **ONCHANGE** (example):
 ```
 {
 	"entities": [{
-		"type": " urn:x-org:sociotal:resource:device ",
+		"type": "urn:x-org:sociotal:resource:device",
 		"isPattern": "false",
 		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001"
 	}],
