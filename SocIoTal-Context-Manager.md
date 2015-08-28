@@ -47,7 +47,7 @@ Payload (example):
 			"isDomain": "false",
 			"type": "http://sensorml.com/ont/swe/property/Location"
 		}],
-		"providingApplication": "http://SocIoTal_CM_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
+		"providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
 	}],
 	"duration": "P1M"
 }
@@ -101,7 +101,7 @@ The registrationId provides a unique reference to the registration. It is used f
 			"isDomain": "false",
 			"type": "http://sensorml.com/ont/swe/property/Location"
 		}],
-		"providingApplication": "http://a.sociotal.server:3500/SocIoTal_CM_REST_V2/NGSI10_API"
+		"providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
 	}],
 	"duration": "PT1H",
 	"registrationId": "549304a81860a3e2039f5ae4"
@@ -155,7 +155,7 @@ Here you can use the "isPattern" field in "true" and perform slightly more compl
 {
 	"contextRegistrationResponses": [{
 		"contextRegistration": {
-			"providingApplication": "http://a.sociotal.server:3500/SocIoTal_Context_UC_REST/NGSI10_API"
+			"providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
 			"attributes": [{
 				"isDomain": "false",
 				"name": "AmbientTemperature",
@@ -212,7 +212,7 @@ Payload (example):
 		"id": "SocIoTal.*"
 	}],
 	"attributes": ["AmbientTemperature", "HumidityValue"],
-	"reference": "http://a.sociotal.ref:PORT/Callback_Apps/Listeners/LogWriterFile", //Add your listeners
+	"reference": "http://SocIoTal_CM_V2_IP:PORT/Callback_Apps/Listeners/LogWriterFile", //Add your listeners
 	"duration": "P1M"
 }
 ```
@@ -729,7 +729,7 @@ Payload **ONCHANGE** (example):
 		"isPattern": "false",
 		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001"
 	}],
-	"reference": "http://a.SocIoTal.server:PORT/Callback_Apps/Listeners/LogWriterFile", //please write here your reference listener
+	"reference": "http://SocIoTal_CM_V2_IP:PORT/Callback_Apps/Listeners/LogWriterFile", //please write here your reference listener
 	"duration": "P1M",
 	"notifyConditions": [{
 		"type": "ONCHANGE",
@@ -747,7 +747,7 @@ Payload **ONTIMEINTERVAL** (example):
 		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001"
 	}],
 	"attributes": ["HumidityValue"],
-	"reference": "http://a.SocIoTal.server:PORT/Callback_Apps/Listeners/LogWriterFile", //please write here your reference listener
+	"reference": "http://SocIoTal_CM_V2_IP:PORT/Callback_Apps/Listeners/LogWriterFile", //please write here your reference listener
 	"duration": "P1M",
 	"notifyConditions": [{
 		"type": "ONTIMEINTERVAL",
