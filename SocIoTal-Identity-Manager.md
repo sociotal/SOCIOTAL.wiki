@@ -79,10 +79,17 @@ Simple usage example in Android:
      IdemixSecureXMLRPCService idemixService = new IdemixSecureXMLRPCService(client;
      IdemixManager.getInstance().setIdemixService(idemixService);
      
+      //In the near future entity attributes will be managed in the database and synchronized with the KeyRock IdM,
+      //in the meanwhile you can set entity attributes values of a predefined Java Enum, using the UserData class:
+
+      UserData.NICK_NAME.setValue("a name");
+      UserData.EMAIL.setValue("email@email.com");
+      ...
+
 
      //Get Idemix Credential
 
-     Boolean test = IdemixManager.getInstance().issuanceCredential(Constants.USER_CRED_STRUCTURE,CredentialManager.getInstance().etCredentialValues( Constants.USER_CRED_STRUCTURE));
+     Boolean test = IdemixManager.getInstance().issuanceCredential(Constants.USER_CRED_STRUCTURE,CredentialManager.getInstance().getCredentialValues( Constants.USER_CRED_STRUCTURE));
 
 
      //Validate Proof of credential
