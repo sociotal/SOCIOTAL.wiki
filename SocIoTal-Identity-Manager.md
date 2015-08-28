@@ -62,46 +62,50 @@ Simple usage example in Android:
 
     
 
+             //Before making any test be sure you have a proper client keystore containing a certificate signed by a CA (which must be trusted by the Issuer Server).
+             // Then set the proper values in the Constants class.
+             // Nonetheless, the API provides default values for testing purposes targeting to the provided test certificate
+
+
+                    //Initialize the system properties, the manager, the client and the service
+                    IdemixManager.initialize(getApplicationContext());
+
+                    //copy the CA cert and the clientkeystore files from the android raw directory to the sdcard
+                    IdemixManager.getInstance().getConfig().copyResourceFileToSdCard(R.raw.ca);
+                    IdemixManager.getInstance().getConfig().copyResourceFileToSdCard(R.raw.clientkeystore);
+
+
+                    XMLRPCSecureClient client = new XMLRPCSecureClient(Constants.ISSUER_END_POINT);
+                    IdemixSecureXMLRPCService idemixService = new IdemixSecureXMLRPCService(client);
+                    IdemixManager.getInstance().setIdemixService(idemixService);
+
+                    //In the near future entity attributes will be managed in the database and synchronized with the KeyRock IdM,
+                    //in the meanwhile you can set entity attributes values of a predefined Java Enum, using the UserData class
+                    UserData.NICK_NAME.setValue("jorgebernal");
+                    UserData.EMAIL.setValue("email@email.com");
 
 
 
-     //Before making any test be sure you have a proper client keystore containing a certificate signed by a CA (which must be trusted by the Issuer Server). Then set the proper values in the Constants class. Nonetheless, the API provides default values for testing purposes targeting to the provided test certificate
-
-     Constants.CA_CERTIFICATE = "ca.cer";
-     Constants.CLIENT_CERTIFICATE = "clientkeystore.p12";
-     Constants.CLIENT_KEY_PASSWORD = “password”;
-    
-
-    //Initialize the system properties, the manager, the client and the service
-
-     IdemixManager.initialize(getApplicationContext());
-     XMLRPCSecureClient client = new XMLRPCSecureClient(Constants.ISSUER_END_POINT);
-     IdemixSecureXMLRPCService idemixService = new IdemixSecureXMLRPCService(client;
-     IdemixManager.getInstance().setIdemixService(idemixService);
-     
-      //In the near future entity attributes will be managed in the database and synchronized with the KeyRock IdM,
-      //in the meanwhile you can set entity attributes values of a predefined Java Enum, using the UserData class:
-
-      UserData.NICK_NAME.setValue("a name");
-      UserData.EMAIL.setValue("email@email.com");
-      ...
+                    //Get Idemix Credential
+                    CredentialManager.initialize(getApplicationContext(), IdemixManager.getInstance().getConfig());
+                    Values values = CredentialManager.getInstance().getCredentialValues(Constants.USER_CRED_STRUCTURE);
+                    Boolean test = IdemixManager.getInstance().issuanceCredential(Constants.USER_CRED_STRUCTURE, values, "cred_test1a.bin");
+                    System.out.println("Result from Issuer server: " + test);
 
 
-     //Get Idemix Credential
+                    //Validate Proof of having the credential (full credential values verification)
 
-     Boolean test = IdemixManager.getInstance().issuanceCredential(Constants.USER_CRED_STRUCTURE,CredentialManager.getInstance().getCredentialValues( Constants.USER_CRED_STRUCTURE));
+                    test = IdemixManager.getInstance().verifyProof("http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "cred_test1a.bin", "someRandomName");
+                    System.out.println("Is valid the credential? " + test);
 
 
-     //Validate Proof of credential
 
-     boolean test = IdemixManager.getInstance().verifyProof( "http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "cred_test1a.bin", CredentialManager.getInstance().getCommitmentOpeningUser());
-     
+                    //Get Capability Token
+                    CapabilityManager.initialize(getApplicationContext());
+                    IdemixManager.getInstance().setServiceURL(Constants.CAP_MANAGER_END_POINT);
+                    Object token = CapabilityManager.getInstance().getCapabilityToken("http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "someRandomName", "cred_test1a.bin", "humidity", "GET", "device1");
+                    System.out.println("the obtained token" + token);
 
-     //Get Capability Token 
-
-     IdemixManager.getInstance().setServiceURL(Constants.CAP_MANAGER_END_POINT);
-     Object test = CapabilityManager.getInstance().getCapabilityToken( "http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "cred_test1a.bin", CredentialManager.getInstance().getCommitmentOpeningUser(),"capResource”, “capAction”, “capDevice” 
-     
 
 
 
