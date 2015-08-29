@@ -63,23 +63,38 @@ To make use of the Capability Client library, below, a summary of such steps is 
         }
 
 #### Capability Token example
-`    {
+    {
         "id": "cvv96ql9ju6bj6m27u68j32a4n",
         "ii": 1436955119,
         "is": "capabilitymanager@um.es",
         "su": "QKkWEGvhwkn4wubbkASz6DT04ukliJbOXkDGCcqCLdk=TX+91sWv/3eZP5fwjO7wv0x4+FD6uRtOcBRGLwjkWCo=",
         "de": "http://193.144.201.50:3500",
-  "si": "MEUCIQDZGjJoZLY5TIajlSdGmOoxrE6fcJt0oGfUE9YEMSWPLwIgTzgDydsxe52UmX8oON5BSJYsr2Rw2GXVh53lTOqDbTA=",
-  "ar": [
-    {
-      "ac": "GET",
-      "re": "/SocIoTal_CM_REST_V2/NGSI10_API/queryContext/SocIoTal:SAN:WeatherStation:Dev_001"
+        "si": "MEUCIQDZGjJoZLY5TIajlSdGmOoxrE6fcJt0oGfUE9YEMSWPLwIgTzgDydsxe52UmX8oON5BSJYsr2Rw2GXVh53lTOqDbTA=",
+        "ar": [
+            {
+                "ac": "GET",
+                "re": "/SocIoTal_CM_REST_V2/NGSI10_API/queryContext/SocIoTal:SAN:WeatherStation:Dev_001"
+            }
+        ],
+        "nb": 1436955119,
+        "na": 1436955219
     }
-  ],
-  "nb": 1436955119,
-  "na": 1436955219
-}
-`
 
-* **Policy Administration Point (PAP)**. It is the entity responsible for managing the access control policies. It provides the functionality so users can define XACML policies in user-friendly way. The PAP has a GUI to facilitate the generation of XACML policies, and uses the UMU XACML Policy Editor ([http://sourceforge.net/projects/umu-xacmleditor/](http://sourceforge.net/projects/umu-xacmleditor/)). 
-http://155.54.210.166/XACML-WebPAP
+In addition, for the sake of clarity, a brief description of each field is provided:
+* **Identifier** (id). This field is used to unequivocally identify a capability token. A random or pseudorandom technique will be employed by the issuer to ensure this identifier is unique.
+* **Issued-time** (ii). It identifies the time at which the token was issued as the number of seconds from 1970-01-01T0:0:0Z.
+* **Issuer**(is). The entity that issued the token and, therefore, the signer of it.
+* **Subject**(su). It makes reference to the subject’s public key to which the rights from the token are granted. 
+* **Device**(de). It is a URI used to unequivocally identify the device to which the token applies.
+* **Signature**(si). It carries the digital signature (ECDSA) of the token encoded through Base64.
+* **Access Rights** (ar). This field represents the set of rights that the issuer has granted to the subject.
+   * **Action**(ac). Its purpose is to identify a specific granted action. Its value makes reference a CoAP/HTTP method (e.g. GET, POST).
+   * **Resource**(re). It represents the resource in the device for which the action is granted.
+* **Not Before** (nb). The time before which the token must not be accepted. Its value cannot be earlier than the II field and it implies the current time must be after or equal than NB.
+* **Not After** (na). It represents the time after which the token must not be accepted.
+
+## Policy Administration Point (PAP). 
+It is the entity responsible for managing the access control policies. It provides the functionality so users can define XACML policies in user-friendly way. The PAP has a GUI to facilitate the generation of XACML policies, and uses the UMU XACML Policy Editor ([http://sourceforge.net/projects/umu-xacmleditor/](http://sourceforge.net/projects/umu-xacmleditor/)). It can be accessed at [http://155.54.210.166/XACML-WebPAP](http://155.54.210.166/XACML-WebPAP)
+
+The PAP allows to generate Policies specifying subjects, resources and actions. Once the Subjects, the resources and their associated actions are defined, the policies can be defined. Afther that, the policies are saved, to define the policies and then the Apply button is used to generate the policy file. Once the policies are saved, a request can be made to the PDP which has the location of the policies set up, and the request is evaluated. The request sent is in JSON format. This allows a less verbose representation of the information and brings an improvement in terms of processing as well. If successfully resolved the PDP will return a response in the form of {“Result”:”Permit”}. The PDP can be set as web service to access by the Policy Enforcement Point. This is currently the case, as we receive an HTTP request with the XACML Request as payload and receive the response. 
+
