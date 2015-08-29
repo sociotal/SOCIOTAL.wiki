@@ -8,3 +8,42 @@ The Group Manager Server or Attribute Authority (AA) is a CoAP-DTLS server accep
 
 The Group Manager Client is a CoAP-DTLS client based library, which is intended to making request to the Group Manager Server to obtain CP-ABE keys, which are used to share information with a group or bubble of entities in a secure way. 
 
+### Example
+    import org.umu.sociotal.groupmanager.GroupManager;
+    import org.umu.sociotal.groupmanager.GroupSharingKey;
+
+    public class GroupManagerTest {
+	public static void main(String[] args) {
+		GroupManager gm = new GroupManager("GroupManagerClient_config.txt");
+		
+		/************************/
+		/* Getting a CP-ABE key */
+		/************************/
+		//String identity = "other_university";
+		String identity = "umu";
+		String IP_attribute_authority = "sociotal.inf.um.es";
+		GroupSharingKey cpabekey = gm.requestSharingKey(identity, IP_attribute_authority);
+		
+		/************************/
+		/****Encrypting data****/
+		/************************/
+		String pubfile = "pub_key";
+		String policy = "umu sociotal 2of2";
+		String message = "This is a test";
+		String encryptedData = gm.encryptData(pubfile, policy, message);
+		
+		/************************/
+		/****Decrypting data****/
+		/************************/
+		String prvfile = "private_key.txt";
+		String decryptedData = gm.decryptData(pubfile, prvfile, encryptedData);
+		System.out.println(decryptedData);
+		/************************/
+		/****Updating context****/
+		/************************/
+		
+		String contextManagerIP = "193.144.201.50";
+		gm.updateEncryptedContext(contextManagerIP, "entity", "att", pubfile, policy, "attvalue");
+	}
+}
+
