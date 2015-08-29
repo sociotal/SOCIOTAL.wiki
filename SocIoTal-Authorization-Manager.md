@@ -1,7 +1,12 @@
 The SocIoTal access control system is designed as a combination of different authorization technologies and tools in order to enable a suitable solution for IoT environments. Such system is based on the use of XACML access control policies, which are employed to generate authorization credentials in the form of capability tokens. Then, such tokens are used by smart objects to get access to services being provided by other IoT entities. 
 
 The SocIoTal Authorization Manager scenario consists of four main entities:
-    * _Capability Client_. It is a CoAP-DTLS client y, which is intended to making request to the Capability Manager to obtain capability tokens, which are used to get access to resources hosted by other devices.
+
+* **Capability Client**. It is a CoAP-DTLS client y, which is intended to making request to the Capability Manager to obtain capability tokens, which are used to get access to resources hosted by other devices.
+* **Capability Verifier**. It is a CoAP-DTLS server library receiving access requests from Capability Clients. Such access requests contain a capability token, which is evaluated by the Capability Verifier in order to deny or grant the requesting action. 
+* **Capability Manager**. It is a CoAP-DTLS server accepting requests for capability tokens  generation. It will be accesible at 155.54.210.166:5684 Additionally, this entity acts as a HTTP client requesting authorization decisions to the Policy Decision Point.
+* **Policy Decision Point (PDP)**. It is a HTTP server (listening at http://155.54.210.166:8080) based on XACML and node.js. It accepts JSON-encoded XACML requests, which are attached into HTTP requests within the body. 
+The PDP is contacted by the Capability Manager before generating a capability token for the Capability Client.
 
 ## Interactions description
 Taking into account the core entities of the process, the basic flow of the SocIoTal Authorization Manager is as follows:
@@ -22,10 +27,9 @@ It should be noticed the previous stage is only required in case the Capability 
 1. The Capability Client issues a CoAP request over DTLS to the Capability Verifier. The CoAP request from the Capability Client contains the resource and action, as well as the capability token previously obtained.
 1. Then, the Capability Verifier carries out the evaluation process, previously describe and generates a CoAP response accordingly
 
-
 ### Capability Client
   
-To make use of the library, in the SocIoTal repository there is a README file  with the different steps that are required. Below, a summary of such steps is also provided:
+To make use of the library, in the SocIoTal repository ([http://ccsrsvn.ee.surrey.ac.uk/svn/SOCIOTAL/Project/Documents/WP2/developments/CapabilityManager/sociotalCapabilityClientV3/](http://ccsrsvn.ee.surrey.ac.uk/svn/SOCIOTAL/Project/Documents/WP2/developments/CapabilityManager/sociotalCapabilityClientV3/)) there is a README file  with the different steps that are required. Below, a summary of such steps is also provided:
 •	Firstly, it is necessary to put the CapabilityClient_config.txt file accessible to your application. This file contains two configuration parameters:
 •	capability_tokens_folder. The path to the folder where the capability tokens will be stored
 •	certs  . It contains the cryptographic material required for secure communications through CoAPS (and HTTPS), containing certificates that are currently used as examples. 
