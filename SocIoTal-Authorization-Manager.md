@@ -35,8 +35,21 @@ To make use of the Capability Client library, below, a summary of such steps is 
 
 * To use the library in your application, it is required to import the libs folder that is provided in the repository
 
-### Examples
-#### Capability Client example
+Below, a summary of the Capability Client API is provided. 
+* CapabilityToken **ownToken**(String coap_http_method, String resource_uri). This method checks if the capability client already has a capability token for the action and resource being specified.
+
+* CapabilityToken **requestCapabilityToken**(File keystore, String coap_http_method, String resource_uri, String ipCapabilityManager). It requests a capability token for a specific action and resource to the Capability Manager.
+
+* CapabilityToken **requestCapabilityToken**(String keystore, String coap_http_method, String resource_uri, String ipCapabilityManager). It requests a capability token for a specific action and resource to the Capability Manager.
+
+* boolean **tokenIsValid**(CapabilityToken capability_token). This method checks if a capability token is valid (if it is no expired)
+
+* String **getAccess**(CapabilityToken token, File keystore, String coap_http_method, String resource_uri, String payload). It makes a CoAP request to perform a specific action on a particular resource, by making use of capability token. It returns the payload of the response received from the Capability Verifier component.
+
+* String **getAccess**(CapabilityToken token, String keystore, String coap_http_method, String resource_uri, String payload). It makes a CoAPS request to perform a specific action on a particular resource, by making use of capability token t returns the payload of the response received from the Capability Verifier component.
+
+#### Examples
+##### Capability Client example
 	File sdcard = Environment.getExternalStorageDirectory();
 	File file = new File(sdcard,"CapabilityClient_config.txt");
 
@@ -63,7 +76,7 @@ To make use of the Capability Client library, below, a summary of such steps is 
         }
 
 
-#### Capability Token example
+##### Capability Token example
     {
         "id": "cvv96ql9ju6bj6m27u68j32a4n",
         "ii": 1436955119,
@@ -94,13 +107,26 @@ In addition, for the sake of clarity, a brief description of each field is provi
 * **Not Before** (nb). The time before which the token must not be accepted. Its value cannot be earlier than the II field and it implies the current time must be after or equal than NB.
 * **Not After** (na). It represents the time after which the token must not be accepted.
 
-### Capability Client library
+### Capability Verifier library
 The library of the Capability Verifier also provides support for Android devices. It should be noticed that this library contains the functionality of the Capability Verifier entity and Capability Evaluator (see below). That is, on the one hand, it can be used as a Capability Server which receives access requests  with capability tokens, and evaluates this credential. On the other hand, it can be employed for evaluating capability tokens, by making use of the CapabilityEvaluator class.
 To make use of the library, below the basic steps are described by making use of the material that have been uploaded to the repository. 
 
 * You have to put the CapabilityServer_config.txt file accessible for the application. This file contains one configuration parameter:
     * certs. It contains the cryptographic material required for secure communications, containing certificates examples.
 * To use the library in your application, it is required to import the lib folder  that is provided in the repository
+
+Below, a summary of the Capability Verifier API is provided:
+
+* String **actionInCaseActionNotPermitted**(String action, String resource). Abstract method to specify the process in case the token evaluation result was CapabilityVerifierCode.ACTION_NOT_PERMITTED
+
+* String **actionInCaseAuthorized**(String action, String resource). Abstract method to specify the process in case the token evaluation was successful.
+
+* String **actionInCaseNotValidSignature**(String action, String resource). Abstract method to specify the process in case the token evaluation result was CapabilityVerifierCode.SIGNATURE_NOT_VALID
+
+* String **actionInCaseNotValidToken**(String action, String resource). Abstract method to specify the process in case the token evaluation result was CapabilityVerifierCode.TOKEN_NOT_VALID
+
+* void **initialize**(String[] resources). It initializes the CoAPS Capability Server with a set of resurces
+
 
 ### Capability Evaluator
 This class is used by the Capability Verifier to evaluate a capability token. In case you are using your own HTTPS or CoAPS server you can use this library independently. For a description of the API: 
