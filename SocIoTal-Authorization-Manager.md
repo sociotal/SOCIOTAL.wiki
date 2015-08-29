@@ -26,7 +26,7 @@ It should be noticed the previous stage is only required in case the Capability 
 1. The Capability Client issues a CoAP request over DTLS to the Capability Verifier. The CoAP request from the Capability Client contains the resource and action, as well as the capability token previously obtained.
 1. Then, the Capability Verifier carries out the evaluation process, previously describe and generates a CoAP response accordingly
 
-### Capability Client
+### Capability Client library
   
 To make use of the Capability Client library, below, a summary of such steps is also provided:
 * Firstly, it is necessary to put the CapabilityClient_config.txt file accessible to your application. This file contains two configuration parameters:
@@ -62,7 +62,50 @@ To make use of the Capability Client library, below, a summary of such steps is 
                         null);
         }
 
-#### Capability Verifier example
+
+#### Capability Token example
+    {
+        "id": "cvv96ql9ju6bj6m27u68j32a4n",
+        "ii": 1436955119,
+        "is": "capabilitymanager@um.es",
+        "su": "QKkWEGvhwkn4wubbkASz6DT04ukliJbOXkDGCcqCLdk=TX+91sWv/3eZP5fwjO7wv0x4+FD6uRtOcBRGLwjkWCo=",
+        "de": "http://193.144.201.50:3500",
+        "si": "MEUCIQDZGjJoZLY5TIajlSdGmOoxrE6fcJt0oGfUE9YEMSWPLwIgTzgDydsxe52UmX8oON5BSJYsr2Rw2GXVh53lTOqDbTA=",
+        "ar": [
+            {
+                "ac": "GET",
+                "re": "/SocIoTal_CM_REST_V2/NGSI10_API/queryContext/SocIoTal:SAN:WeatherStation:Dev_001"
+            }
+        ],
+        "nb": 1436955119,
+        "na": 1436955219
+    }
+
+In addition, for the sake of clarity, a brief description of each field is provided:
+* **Identifier** (id). This field is used to unequivocally identify a capability token. A random or pseudorandom technique will be employed by the issuer to ensure this identifier is unique.
+* **Issued-time** (ii). It identifies the time at which the token was issued as the number of seconds from 1970-01-01T0:0:0Z.
+* **Issuer**(is). The entity that issued the token and, therefore, the signer of it.
+* **Subject**(su). It makes reference to the subject’s public key to which the rights from the token are granted. 
+* **Device**(de). It is a URI used to unequivocally identify the device to which the token applies.
+* **Signature**(si). It carries the digital signature (ECDSA) of the token encoded through Base64.
+* **Access Rights** (ar). This field represents the set of rights that the issuer has granted to the subject.
+   * **Action**(ac). Its purpose is to identify a specific granted action. Its value makes reference a CoAP/HTTP method (e.g. GET, POST).
+   * **Resource**(re). It represents the resource in the device for which the action is granted.
+* **Not Before** (nb). The time before which the token must not be accepted. Its value cannot be earlier than the II field and it implies the current time must be after or equal than NB.
+* **Not After** (na). It represents the time after which the token must not be accepted.
+
+### Capability Client library
+The library of the Capability Verifier also provides support for Android devices. It should be noticed that this library contains the functionality of the Capability Verifier entity and Capability Evaluator (see below). That is, on the one hand, it can be used as a Capability Server which receives access requests  with capability tokens, and evaluates this credential. On the other hand, it can be employed for evaluating capability tokens, by making use of the CapabilityEvaluator class.
+To make use of the library, below the basic steps are described by making use of the material that have been uploaded to the repository. 
+
+* You have to put the CapabilityServer_config.txt file accessible for the application. This file contains one configuration parameter:
+    * certs. It contains the cryptographic material required for secure communications, containing certificates examples.
+* To use the library in your application, it is required to import the lib folder  that is provided in the repository
+
+### Capability Evaluator
+This class is used by the Capability Verifier to evaluate a capability token. In case you are using your own HTTPS or CoAPS server you can use this library independently. For a description of the API: 
+
+#### Example
 `    package org.umu.dcapbac.evaluator;
 
 
@@ -125,36 +168,6 @@ To make use of the Capability Client library, below, a summary of such steps is 
 	}	
     }
 `
-#### Capability Token example
-    {
-        "id": "cvv96ql9ju6bj6m27u68j32a4n",
-        "ii": 1436955119,
-        "is": "capabilitymanager@um.es",
-        "su": "QKkWEGvhwkn4wubbkASz6DT04ukliJbOXkDGCcqCLdk=TX+91sWv/3eZP5fwjO7wv0x4+FD6uRtOcBRGLwjkWCo=",
-        "de": "http://193.144.201.50:3500",
-        "si": "MEUCIQDZGjJoZLY5TIajlSdGmOoxrE6fcJt0oGfUE9YEMSWPLwIgTzgDydsxe52UmX8oON5BSJYsr2Rw2GXVh53lTOqDbTA=",
-        "ar": [
-            {
-                "ac": "GET",
-                "re": "/SocIoTal_CM_REST_V2/NGSI10_API/queryContext/SocIoTal:SAN:WeatherStation:Dev_001"
-            }
-        ],
-        "nb": 1436955119,
-        "na": 1436955219
-    }
-
-In addition, for the sake of clarity, a brief description of each field is provided:
-* **Identifier** (id). This field is used to unequivocally identify a capability token. A random or pseudorandom technique will be employed by the issuer to ensure this identifier is unique.
-* **Issued-time** (ii). It identifies the time at which the token was issued as the number of seconds from 1970-01-01T0:0:0Z.
-* **Issuer**(is). The entity that issued the token and, therefore, the signer of it.
-* **Subject**(su). It makes reference to the subject’s public key to which the rights from the token are granted. 
-* **Device**(de). It is a URI used to unequivocally identify the device to which the token applies.
-* **Signature**(si). It carries the digital signature (ECDSA) of the token encoded through Base64.
-* **Access Rights** (ar). This field represents the set of rights that the issuer has granted to the subject.
-   * **Action**(ac). Its purpose is to identify a specific granted action. Its value makes reference a CoAP/HTTP method (e.g. GET, POST).
-   * **Resource**(re). It represents the resource in the device for which the action is granted.
-* **Not Before** (nb). The time before which the token must not be accepted. Its value cannot be earlier than the II field and it implies the current time must be after or equal than NB.
-* **Not After** (na). It represents the time after which the token must not be accepted.
 
 ## Policy Administration Point (PAP). 
 It is the entity responsible for managing the access control policies. It provides the functionality so users can define XACML policies in user-friendly way. The PAP has a GUI to facilitate the generation of XACML policies, and uses the UMU XACML Policy Editor ([http://sourceforge.net/projects/umu-xacmleditor/](http://sourceforge.net/projects/umu-xacmleditor/)). It can be accessed at [http://155.54.210.166/XACML-WebPAP](http://155.54.210.166/XACML-WebPAP)
