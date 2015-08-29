@@ -36,7 +36,7 @@ To make use of the Capability Client library, below, a summary of such steps is 
 * To use the library in your application, it is required to import the libs folder that is provided in the repository
 
 ### Examples
-#### Example of use
+#### Capability Client example
 	File sdcard = Environment.getExternalStorageDirectory();
 	File file = new File(sdcard,"CapabilityClient_config.txt");
 
@@ -62,6 +62,69 @@ To make use of the Capability Client library, below, a summary of such steps is 
                         null);
         }
 
+#### Capability Verifier example
+`    package org.umu.dcapbac.evaluator;
+
+
+    import java.io.File;
+    import org.umu.capabilityverifier.CoAPSCapabilityServer;
+    import android.app.Activity;
+    import android.os.AsyncTask;
+    import android.os.Environment;
+    import android.widget.TextView;
+
+    public class Test extends AsyncTask<String, Void, String>{	
+	
+	private Activity activity;
+	private TextView dataField;
+	CoAPSCapabilityServer cv;   
+	
+	public EnviarMensajes(Activity activity,TextView dataField){
+		this.activity = activity;
+		this.dataField = dataField;
+	}
+
+	protected void onPreExecute(){
+	}
+
+	@Override
+	protected String doInBackground(String... arg0) {
+		try{
+			
+			File sdcard = Environment.getExternalStorageDirectory();
+			File file = new File(sdcard,"CapabilityServer_config.txt");
+			cv = new CoAPSCapabilityServer(file.getAbsolutePath()) {
+				@Override
+				public String actionInCaseNotValidToken(String action, String resource) {
+					// TODO Auto-generated method stub
+					return "Token is not valid";
+				}
+
+				@Override
+				public String actionInCaseNotValidSignature(String action, String resource) {
+					// TODO Auto-generated method stub
+					return "Signature is not valid";
+				}
+
+				@Override
+				public String actionInCaseAuthorized(String action, String resource) {
+					return "You are authorized";
+				}
+
+				@Override
+				public String actionInCaseActionNotPermitted(String action, String resource) {
+					return "Action is not permitted";
+				}
+			};
+			String [] resources = {arg0[0]};
+			cv.initialize(resources);
+			return "CoAPS Capability server listening requests for service: " + arg0[0];
+		}catch(Exception e){
+			return new String("Exception: " + e.getMessage());
+		}
+	}	
+    }
+`
 #### Capability Token example
     {
         "id": "cvv96ql9ju6bj6m27u68j32a4n",
