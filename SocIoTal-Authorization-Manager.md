@@ -6,6 +6,10 @@ The SocIoTal Authorization Manager scenario consists of four main entities:
 * **Capability Verifier**. It is a CoAP-DTLS server library receiving access requests from Capability Clients. Such access requests contain a capability token, which is evaluated by the Capability Verifier in order to deny or grant the requesting action. 
 * **Capability Manager**. It is a CoAP-DTLS server accepting requests for capability tokens  generation. It will be accesible at 155.54.210.166:5684 Additionally, this entity acts as a HTTP client requesting authorization decisions to the Policy Decision Point.
 * **Policy Decision Point (PDP)**. It is a HTTP server (listening at http://155.54.210.166:8080) based on XACML and node.js. It accepts JSON-encoded XACML requests, which are attached into HTTP requests within the body. The PDP is contacted by the Capability Manager before generating a capability token for the Capability Client.
+* **Policy Administration Point (PAP)**.
+It is the entity responsible for managing the access control policies. It provides the functionality so users can define XACML policies in user-friendly way. The PAP has a GUI to facilitate the generation of XACML policies. It can be accessed at [http://sociotal.inf.um.es/XACML-WebPAP](http://sociotal.inf.um.es/XACML-WebPAP)
+
+The PAP allows to generate Policies specifying subjects, resources and actions. Once the Subjects, the resources and their associated actions are defined, the policies can be defined. Afther that, the policies are saved, to define the policies and then the Apply button is used to generate the policy file. Once the policies are saved, a request can be made to the PDP which has the location of the policies set up, and the request is evaluated. The request sent is in JSON format. This allows a less verbose representation of the information and brings an improvement in terms of processing as well. If successfully resolved the PDP will return a response in the form of {“Result”:”Permit”}. The PDP can be set as web service to access by the Policy Enforcement Point. This is currently the case, as we receive an HTTP request with the XACML Request as payload and receive the response. 
 
 ## Interactions description
 Taking into account the core entities of the process, the basic flow of the SocIoTal Authorization Manager is as follows:
@@ -195,8 +199,4 @@ This class is used by the Capability Verifier to evaluate a capability token. In
     }
 `
 
-## Policy Administration Point (PAP). 
-It is the entity responsible for managing the access control policies. It provides the functionality so users can define XACML policies in user-friendly way. The PAP has a GUI to facilitate the generation of XACML policies. It can be accessed at [http://155.54.210.166/XACML-WebPAP](http://155.54.210.166/XACML-WebPAP)
-
-The PAP allows to generate Policies specifying subjects, resources and actions. Once the Subjects, the resources and their associated actions are defined, the policies can be defined. Afther that, the policies are saved, to define the policies and then the Apply button is used to generate the policy file. Once the policies are saved, a request can be made to the PDP which has the location of the policies set up, and the request is evaluated. The request sent is in JSON format. This allows a less verbose representation of the information and brings an improvement in terms of processing as well. If successfully resolved the PDP will return a response in the form of {“Result”:”Permit”}. The PDP can be set as web service to access by the Policy Enforcement Point. This is currently the case, as we receive an HTTP request with the XACML Request as payload and receive the response. 
 
