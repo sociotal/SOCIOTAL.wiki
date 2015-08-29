@@ -5,8 +5,7 @@ The SocIoTal Authorization Manager scenario consists of four main entities:
 * **Capability Client**. It is a CoAP-DTLS client y, which is intended to making request to the Capability Manager to obtain capability tokens, which are used to get access to resources hosted by other devices.
 * **Capability Verifier**. It is a CoAP-DTLS server library receiving access requests from Capability Clients. Such access requests contain a capability token, which is evaluated by the Capability Verifier in order to deny or grant the requesting action. 
 * **Capability Manager**. It is a CoAP-DTLS server accepting requests for capability tokens  generation. It will be accesible at 155.54.210.166:5684 Additionally, this entity acts as a HTTP client requesting authorization decisions to the Policy Decision Point.
-* **Policy Decision Point (PDP)**. It is a HTTP server (listening at http://155.54.210.166:8080) based on XACML and node.js. It accepts JSON-encoded XACML requests, which are attached into HTTP requests within the body. 
-The PDP is contacted by the Capability Manager before generating a capability token for the Capability Client.
+* **Policy Decision Point (PDP)**. It is a HTTP server (listening at http://155.54.210.166:8080) based on XACML and node.js. It accepts JSON-encoded XACML requests, which are attached into HTTP requests within the body. The PDP is contacted by the Capability Manager before generating a capability token for the Capability Client.
 
 ## Interactions description
 Taking into account the core entities of the process, the basic flow of the SocIoTal Authorization Manager is as follows:
@@ -29,11 +28,58 @@ It should be noticed the previous stage is only required in case the Capability 
 
 ### Capability Client
   
-To make use of the library, in the SocIoTal repository ([http://ccsrsvn.ee.surrey.ac.uk/svn/SOCIOTAL/Project/Documents/WP2/developments/CapabilityManager/sociotalCapabilityClientV3/](http://ccsrsvn.ee.surrey.ac.uk/svn/SOCIOTAL/Project/Documents/WP2/developments/CapabilityManager/sociotalCapabilityClientV3/)) there is a README file  with the different steps that are required. Below, a summary of such steps is also provided:
-•	Firstly, it is necessary to put the CapabilityClient_config.txt file accessible to your application. This file contains two configuration parameters:
-•	capability_tokens_folder. The path to the folder where the capability tokens will be stored
-•	certs  . It contains the cryptographic material required for secure communications through CoAPS (and HTTPS), containing certificates that are currently used as examples. 
+To make use of the Capability Client library, below, a summary of such steps is also provided:
+* Firstly, it is necessary to put the CapabilityClient_config.txt file accessible to your application. This file contains two configuration parameters:
+    * capability_tokens_folder. The path to the folder where the capability tokens will be stored.
+    * certs. It contains the cryptographic material required for secure communications through CoAPS (and HTTPS), containing certificates that are currently used as examples. 
 
-•	To use the library in your application, it is required to import the libs folder  that is provided in the repository
+* To use the library in your application, it is required to import the libs folder that is provided in the repository
 
-•	Two examples of Capability Clients are also provided in the repository for tests
+### Examples
+#### Example of use
+	File sdcard = Environment.getExternalStorageDirectory();
+	File file = new File(sdcard,"CapabilityClient_config.txt");
+
+	CoAPSCapabilityClient cc = new CoAPSCapabilityClient(file.getAbsolutePath());
+
+	CapabilityToken ct = cc.ownToken("GET", "coap://localhost:5684/bubbleA");
+
+	File keystore = new File ("resources/umu.bks");
+
+	if (ct == null || !cc.tokenIsValid(ct))
+		ct = cc.requestCapabilityToken(
+                        keystore, 
+                        "GET",
+                        “coap://localhost:5684/bubbleA”,
+                        "155.54.210.166");
+
+        else{
+                cc.getAccess(
+                        ct, 
+                        keystore, 
+                        "GET",
+                        "coap://localhost:5684/bubbleA", 
+                        null);
+        }
+
+#### Capability Token example
+`    {
+        "id": "cvv96ql9ju6bj6m27u68j32a4n",
+        "ii": 1436955119,
+        "is": "capabilitymanager@um.es",
+        "su": "QKkWEGvhwkn4wubbkASz6DT04ukliJbOXkDGCcqCLdk=TX+91sWv/3eZP5fwjO7wv0x4+FD6uRtOcBRGLwjkWCo=",
+        "de": "http://193.144.201.50:3500",
+  "si": "MEUCIQDZGjJoZLY5TIajlSdGmOoxrE6fcJt0oGfUE9YEMSWPLwIgTzgDydsxe52UmX8oON5BSJYsr2Rw2GXVh53lTOqDbTA=",
+  "ar": [
+    {
+      "ac": "GET",
+      "re": "/SocIoTal_CM_REST_V2/NGSI10_API/queryContext/SocIoTal:SAN:WeatherStation:Dev_001"
+    }
+  ],
+  "nb": 1436955119,
+  "na": 1436955219
+}
+`
+
+* **Policy Administration Point (PAP)**. It is the entity responsible for managing the access control policies. It provides the functionality so users can define XACML policies in user-friendly way. The PAP has a GUI to facilitate the generation of XACML policies, and uses the UMU XACML Policy Editor ([http://sourceforge.net/projects/umu-xacmleditor/](http://sourceforge.net/projects/umu-xacmleditor/)). 
+http://155.54.210.166/XACML-WebPAP
