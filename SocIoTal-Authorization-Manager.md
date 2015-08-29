@@ -4,8 +4,8 @@ The SocIoTal Authorization Manager scenario consists of four main entities:
 
 * **Capability Client**. It is a CoAP-DTLS client y, which is intended to making request to the Capability Manager to obtain capability tokens, which are used to get access to resources hosted by other devices.
 * **Capability Verifier**. It is a CoAP-DTLS server library receiving access requests from Capability Clients. Such access requests contain a capability token, which is evaluated by the Capability Verifier in order to deny or grant the requesting action. 
-* **Capability Manager**. It is a CoAP-DTLS server accepting requests for capability tokens  generation. It will be accesible at 155.54.210.166:5684 Additionally, this entity acts as a HTTP client requesting authorization decisions to the Policy Decision Point.
-* **Policy Decision Point (PDP)**. It is a HTTP server (listening at http://155.54.210.166:8080) based on XACML and node.js. It accepts JSON-encoded XACML requests, which are attached into HTTP requests within the body. The PDP is contacted by the Capability Manager before generating a capability token for the Capability Client.
+* **Capability Manager**. It is a CoAP-DTLS server accepting requests for capability tokens  generation. It will be accesible at sociotal.inf.um.es:5684 Additionally, this entity acts as a HTTP client requesting authorization decisions to the Policy Decision Point.
+* **Policy Decision Point (PDP)**. It is a HTTP server (listening at [http://sociotal.inf.um.es:8080/](http://sociotal.inf.um.es:8080/)) based on XACML and node.js. It accepts JSON-encoded XACML requests, which are attached into HTTP requests within the body. The PDP is contacted by the Capability Manager before generating a capability token for the Capability Client.
 * **Policy Administration Point (PAP)**.
 It is the entity responsible for managing the access control policies. It provides the functionality so users can define XACML policies in user-friendly way. The PAP has a GUI to facilitate the generation of XACML policies. It can be accessed at [http://sociotal.inf.um.es/XACML-WebPAP](http://sociotal.inf.um.es/XACML-WebPAP)
 
