@@ -13,31 +13,76 @@ HEADERS
 ```
 Payload (example):
 ```
- [ 
+ 
+[ 
   { 
-    "applicationId":"application_1",
+    "applicationId":"iot_week",
     "attribute":{ 
-      "deviceId":"SocIoTal:UNIS:Smartphone:Dev:002",
-      "name":"DiscoveredDevice"
-    },
-    "operandKeyword":"IS",
-    "compareAttribute":{ 
-     "value":"ELSON-THINK",
-      "type":"String"
-    }
-  },
-  { 
-    "applicationId":"application_1",
-    "attribute":{ 
-      "deviceId":"SocIoTal:UNIS:Smartphone:Dev:002",
+      "deviceId":"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
       "name":"SocialRelation"
     },
 
-   "operandKeyword":"IS",
+    "operandKeyword":"IS",
+
     "compareAttribute":{ 
-      "value":"PRIVATE",
+         
+      "value":"SOCIAL",
+      "type":"String"
+    }
+    
+   
+  },
+
+  { 
+    "applicationId":"iot_week",
+    "attribute":{ 
+      "deviceId":"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
+      "name":"SocialRelation"
+    },
+   
+   "operandKeyword":"IS",
+
+    "compareAttribute":{ 
+      "value":"PERSONAL",
      "type":"String"
+
     }    
+
+  },
+  
+  { 
+    "applicationId":"iot_week",
+    "attribute":{ 
+      "deviceId":"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_001",
+      "name":"SocialRelation"
+    },
+
+    "operandKeyword":"IS",
+
+    "compareAttribute":{ 
+         
+      "value":"SOCIAL",
+      "type":"String"
+    }
+    
+   
+  },
+
+  { 
+    "applicationId":"iot_week",
+    "attribute":{ 
+      "deviceId":"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_001",
+      "name":"SocialRelation"
+    },
+   
+   "operandKeyword":"IS",
+
+    "compareAttribute":{ 
+      "value":"PERSONAL",
+     "type":"String"
+
+    }    
+
   }
 ]
 
