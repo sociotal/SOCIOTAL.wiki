@@ -484,7 +484,7 @@ URL Params:
 Update a Composition for a Channel
 
 ```
-GET /channels/:channelId/compositions/:compositionId?access_token=AUTH_TOKEN
+PUT /channels/:channelId/compositions/:compositionId?access_token=AUTH_TOKEN
 
 URL Params:
     
