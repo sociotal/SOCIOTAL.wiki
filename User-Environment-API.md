@@ -258,6 +258,7 @@ URL Params:
 |Status Code   | Message/additional info |
 |-----------:|:-------------------------|
 |200 Ok     | Valid request|
+|404 Not Found | No Channel found with specified `channelId`|
 |401 Unauthorized | AUTH_TOKEN missing or not valid|
 
 
