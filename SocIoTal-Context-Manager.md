@@ -413,7 +413,7 @@ Payload (example):
 					"value": "WSG84",
 					"type": "http://sensorml.com/ont/swe/property/WorldGeographicReferenceSystem"
 				}]
-			}],
+			}]
 
 	}],
 	"updateAction": "APPEND"
