@@ -982,12 +982,65 @@ Error Messages (status codes)
 Response (example):
 ```
 {
-  "id": "SocIoTal:IoTWeek:WeatherStation:Dev_test",
+  "id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
   "duration": "PT1H",
   "registrationId": "561e8609d92469c5e54bd1af"
 }
 ```
+###deleteContextEntity
+This method deletes an entity in NGSI9 an NGSI10. The registrationId can be obtained from the response when registering the entity through NGSI9 or using the extended method "createContextEntity"
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+DELETE              /SocIoTal_CM_REST_V2/EXTENDED/deleteContextEntity
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
 
+Payload (example)
+```
+{
+  "id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+  "registrationId": "561e8609d92469c5e54bd1af"
+}
+```
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST"|The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN"|The response payload will include further info if available.|
+|404"NOT FOUND"|No context elements found (Check the discovering parameters/set of attributes)|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
+Response (example)
+```
+{
+  "NGSI9Resp": {
+    "duration": "PT1S",
+    "registrationId": "561e8609d92469c5e54bd1af"
+  },
+  "NGSI10Resp": {
+    "contextResponses": [
+      {
+        "statusCode": {
+          "reasonPhrase": "OK",
+          "code": "200"
+        },
+        "contextElement": {
+          "id": "SocIoTal:IoTWeek:WeatherStation:Dev_test",
+          "type": "urn:x-org:sociotal:resource:device",
+          "isPattern": "false"
+        }
+      }
+    ]
+  }
+}
+```
 ###queryContext by entityID
 Retrieval of Context Information. This method (not NGSI native) will retrieve the whole current context of the Entity ID passed as an http parameter.
 ```
