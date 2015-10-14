@@ -885,6 +885,108 @@ In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of
 /SocIoTal_CM_REST_V2/EXTENDED/{method}
 ```
 
+###createContextEntity
+This method creates an entity and registers it through both NGSI9 and NGSI10.
+```
+SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
+GET                 /SocIoTal_CM_REST_V2/EXTENDED/createContextEntity
+HEADERS             
+                    Content-type       application/json
+                    Accept             application/json
+                    Capability-token   [JSON file/text including SocIoTal Capability token]
+``` 
+Payload (example):
+```
+{
+	"entity": {
+		"type": "urn:x-org:sociotal:resource:device",
+		"isPattern": "false",
+		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_094"
+	},
+	"attributes": [{
+		"name": "AmbientTemperature",
+		"value": "25.44",
+		"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+		"metadatas": [{
+			"name": "DateTimeStamp",
+			"value": "20141030T113343Z",
+			"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+		},
+		{
+			"name": "Unit",
+			"value": "celsius",
+			"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+		},
+		{
+			"name": "accuracy",
+			"value": "0,5",
+			"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+		},
+		{
+			"name": "DataDescription",
+			"value": "float",
+			"type": "http://sensorml.com/ont/swe/property/DataDescription"
+		}]
+	},
+	{
+		"name": "HumidityValue",
+		"value": "59",
+		"type": "http://sensorml.com/ont/swe/property/HumidityValue",
+		"metadatas": [{
+			"name": "DateTimeStamp",
+			"value": "20141030T113343Z",
+			"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+		},
+		{
+			"name": "Unit",
+			"value": "percentage",
+			"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+		},
+		{
+			"name": "accuracy",
+			"value": "1",
+			"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+		},
+		{
+			"name": "DataDescription",
+			"value": "integer",
+			"type": "http://sensorml.com/ont/swe/property/DataDescription"
+		}]
+	},
+	{
+		"name": "Location",
+		"value": "43.472057, -3.800156",
+		"type": "http://sensorml.com/ont/swe/property/Location",
+		"metadatas": [{
+			"name": "WorldGeographicReferenceSystem",
+			"value": "WSG84",
+			"type": "http://sensorml.com/ont/swe/property/WorldGeographicReferenceSystem"
+		}]
+	}],
+	"duration": "PT1H",
+        "providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
+}
+```
+Error Messages (status codes)
+
+|errorCode   | Message/additional info |
+|-----------:|:-------------------------|
+|200"OK"     |The request has been properly executed and the result has been included in the response payload. (Initial versions won’t show error code in this case)|
+|400"BAD REQUEST"|The response payload will include further info if available.|
+|401"UNAUTHORIZED"|The Capability-token is either corrupted, not valid or does not contain the appropriated credentials|
+|403"FORBIDDEN"|The response payload will include further info if available.|
+|405"METHOD NOT ALLOWED"|Check you’re using POST |
+|409"CONFLICT"| device_ID already exists within NGSI9 and/or NGSI10 |
+|500"INTERNAL SERVER ERROR"|Error accessing Context Manager server/service|
+
+Response (example):
+```
+{
+  "id": "SocIoTal:IoTWeek:WeatherStation:Dev_test",
+  "duration": "PT1H",
+  "registrationId": "561e8609d92469c5e54bd1af"
+}
+```
 
 ###queryContext by entityID
 Retrieval of Context Information. This method (not NGSI native) will retrieve the whole current context of the Entity ID passed as an http parameter.
