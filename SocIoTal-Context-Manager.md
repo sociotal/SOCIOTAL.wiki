@@ -1032,7 +1032,7 @@ Response (example)
           "code": "200"
         },
         "contextElement": {
-          "id": "SocIoTal:IoTWeek:WeatherStation:Dev_test",
+          "id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
           "type": "urn:x-org:sociotal:resource:device",
           "isPattern": "false"
         }
