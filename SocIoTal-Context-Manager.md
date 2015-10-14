@@ -901,7 +901,7 @@ Payload (example):
 	"entity": {
 		"type": "urn:x-org:sociotal:resource:device",
 		"isPattern": "false",
-		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_094"
+		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001"
 	},
 	"attributes": [{
 		"name": "AmbientTemperature",
