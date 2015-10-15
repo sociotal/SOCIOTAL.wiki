@@ -889,7 +889,7 @@ In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of
 This method creates an entity and registers it through both NGSI9 and NGSI10.
 ```
 SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-GET                 /SocIoTal_CM_REST_V2/EXTENDED/createContextEntity
+POST                /SocIoTal_CM_REST_V2/EXTENDED/createContextEntity
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
