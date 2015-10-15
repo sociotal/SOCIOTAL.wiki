@@ -886,7 +886,7 @@ In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of
 ```
 
 ###createContextEntity
-This method creates an entity and registers it through both NGSI9 and NGSI10.The entity element describes the entity for both NGSI0 and NGSI10. The attributes element describes the information about entity's attributes needed to perform the registration in NGSI9 (name and type) and NGSI10 (name, type and value). Finally, the duration and the providing application are provided in order to serve this info to NGSI10. If the duration is not provided a default value of PT24H is set. 
+This method creates an entity and registers it through both NGSI9 and NGSI10.The entity element describes the entity for both NGSI0 and NGSI10. The attributes element describes the information about entity's attributes needed to perform the registration in NGSI9 (name and type) and NGSI10 (name, type and value). Finally, the duration and the providing application are provided in order to serve this info to NGSI9. If the duration is not provided a default value of PT24H is set. 
 ```
 SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
 POST                /SocIoTal_CM_REST_V2/EXTENDED/createContextEntity
@@ -988,7 +988,7 @@ Response (example):
 }
 ```
 ###deleteContextEntity
-This method deletes an entity in NGSI9 and/or NGSI10. The registrationId can be obtained from the response when registering the entity through NGSI9 or using the extended method "createContextEntity"
+This method deletes an entity in NGSI9 and/or NGSI10. The "id" will be the responsible to identify the entity to be deleted in NGSI10. On the other hand, the registrationId will point the entity to be deleted in NGSI9 and it can be obtained from the response when registering the entity through NGSI9 or using the extended method "createContextEntity". 
 ```
 SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
 DELETE              /SocIoTal_CM_REST_V2/EXTENDED/deleteContextEntity
