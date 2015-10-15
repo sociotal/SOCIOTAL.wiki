@@ -964,7 +964,7 @@ Payload (example):
 		}]
 	}],
 	"duration": "PT1H",
-        "providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
+  "providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
 }
 ```
 Error Messages (status codes)
