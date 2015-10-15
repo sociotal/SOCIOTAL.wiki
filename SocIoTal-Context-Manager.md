@@ -988,7 +988,7 @@ Response (example):
 }
 ```
 ###deleteContextEntity
-This method deletes an entity in NGSI9 an NGSI10. The registrationId can be obtained from the response when registering the entity through NGSI9 or using the extended method "createContextEntity"
+This method deletes an entity in NGSI9 and/or NGSI10. The registrationId can be obtained from the response when registering the entity through NGSI9 or using the extended method "createContextEntity"
 ```
 SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
 DELETE              /SocIoTal_CM_REST_V2/EXTENDED/deleteContextEntity
