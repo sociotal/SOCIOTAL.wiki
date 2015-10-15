@@ -886,7 +886,7 @@ In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of
 ```
 
 ###createContextEntity
-This method creates an entity and registers it through both NGSI9 and NGSI10.
+This method creates an entity and registers it through both NGSI9 and NGSI10.The entity element describes the entity for both NGSI0 and NGSI10. The attributes element describes the information about entity's attributes needed to perform the registration in NGSI9 (name and type) and NGSI10 (name, type and value). Finally, the duration and the providing application are provided in order to serve this info to NGSI10. If the duration is not provided a default value of PT24H is set. 
 ```
 SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
 POST                /SocIoTal_CM_REST_V2/EXTENDED/createContextEntity
