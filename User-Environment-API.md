@@ -34,9 +34,9 @@ HEADERS:
 
 **REQUEST PAYLOAD**:
 
- `channel_type`: string, the Channel type;
+ `channel_type`: string, the Channel type (required);
 
- `title`: string, Channel title; 
+ `title`: string, Channel title (required); 
 
  `context`: string, the name of the context;
 
@@ -88,9 +88,9 @@ HEADERS:
 
 **REQUEST PAYLOAD**:
 
- `channel_type`: string, the Channel type;
+ `channel_type`: string, the Channel type (required);
 
- `title`: string, Channel title; 
+ `title`: string, Channel title (required); 
 
  `context`: string, the name of the context;
 
@@ -161,7 +161,7 @@ GET /channels?access_token=AUTH_TOKEN
 {
     "channels": [
         {
-            "_id": "54e4bd424f38c75d3047fe46",
+            "id": "54e4bd424f38c75d3047fe46",
             "_type": "GenericDeviceChannel",
             "user": {
                 "_id": "543e77c7814100d1110479e3",
@@ -221,7 +221,7 @@ URL Params:
 
 ```javascript
 {
-            "_id": "54e4bd424f38c75d3047fe46",
+            "id": "54e4bd424f38c75d3047fe46",
             "_type": "GenericDeviceChannel",
             "user": {
                 "_id": "543e77c7814100d1110479e3",
@@ -287,7 +287,7 @@ HEADERS:
 
 **REQUEST PAYLOAD**:
 
- `trigger`: JSON, where:
+ `trigger`: JSON, where (required):
 
            `attribute`: string, the attribute to trigger;
 
@@ -295,14 +295,14 @@ HEADERS:
 
            `arg`: string, the argument to compare;
 
- `action`: JSON, where:
+ `action`: JSON, where (required):
 
            `targetChannelId`: string, Id of the target Channel;
 
            `actionName`: string, name of the action;
 
 
- `label`: string, the message to send to the trigger Channel;
+ `label`: string, the message to send to the trigger Channel (required);
 
 
 **REQUEST PAYLOAD (example)**:
@@ -332,7 +332,7 @@ HEADERS:
    "compositions": [
        {
            "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')",
-           "_id": "54d8832245d0ed612953fcda",
+           "id": "54d8832245d0ed612953fcda",
            "active": false,
            "action": {
                "targetChannelId": "54d38e928ae5cd360fc3ec23",
@@ -386,7 +386,7 @@ URL Params:
    "compositions": [
        {
            "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')",
-           "_id": "54d8832245d0ed612953fcda",
+           "id": "54d8832245d0ed612953fcda",
            "active": false,
            "action": {
                "targetChannelId": "54d38e928ae5cd360fc3ec23",
@@ -402,7 +402,7 @@ URL Params:
        },
        {
            "label": "WHEN Fuel lower than 10 DO mydebug.consoleAction('WARNING: search a gas station!!!')",
-           "_id": "54d895f705bd390136359e3a",
+           "id": "54d895f705bd390136359e3a",
            "active": false,
            "action": {
                "targetChannelId": "54d38e928ae5cd360fc3ec23",
@@ -452,7 +452,7 @@ URL Params:
   "composition": [
     {
       "label": "WHEN AmbientTemperature greater than 24 DO TestDebug.consoleAction(>24)",
-      "_id": "55b77a6296c543151c427078",
+      "id": "55b77a6296c543151c427078",
       "active": false,
       "action": {
         "targetChannelId": "55b77a4f96c543151c42704d",
@@ -500,7 +500,7 @@ HEADERS:
 
 **REQUEST PAYLOAD**:
 
- `trigger`: JSON, where:
+ `trigger`: JSON, where (required):
 
            `attribute`: string, the attribute to trigger;
 
@@ -508,14 +508,14 @@ HEADERS:
 
            `arg`: string, the argument to compare;
 
- `action`: JSON, where:
+ `action`: JSON, where (required):
 
            `targetChannelId`: string, Id of the target Channel;
 
            `actionName`: string, name of the action;
 
 
- `label`: string, the message to send to the trigger Channel;
+ `label`: string, the message to send to the trigger Channel (required);
 
 
 **REQUEST PAYLOAD (example)**:
@@ -546,7 +546,7 @@ HEADERS:
    "compositions": [
        {
            "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')",
-           "_id": "54d8832245d0ed612953fcda",
+           "id": "54d8832245d0ed612953fcda",
            "active": false,
            "action": {
                "targetChannelId": "54d38e928ae5cd360fc3ec23",
@@ -557,7 +557,7 @@ HEADERS:
        },
        {
            "label": "WHEN Fuel lower than 10 DO mydebug.consoleAction('WARNING: search a gas station!!!')",
-           "_id": "54d895f705bd390136359e3a",
+           "id": "54d895f705bd390136359e3a",
            "active": false,
            "action": {
                "targetChannelId": "54d38e928ae5cd360fc3ec23",
