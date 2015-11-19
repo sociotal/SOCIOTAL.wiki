@@ -3,7 +3,9 @@
 SocIoTal Context Manager (SCM) will provide a standard REST API OMA compliant, implementing both NGSI9 and NGSI10 to gain access to context information and manage context entities. SCM implements authentication support and PEP (Policy Enforcement Point) functionalities based on the SocIoTal Capability Token developed within SocIoTal project.
 
 The following @IP and PORT will be available for testing purposes:
+
 SocIoTal_CM_V2_IP =  193.144.201.50
+
 PORT = 3500
 
 ## NGSI9 API
