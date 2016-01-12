@@ -615,14 +615,15 @@ Register an Android smartphone device giving the GCM (Google Cloud Messaging) to
 ```
 POST /users/devices/register?access_token=AUTH_TOKEN
 
-```
+
 HEADERS:
           
      Content-Type: application/json
 ```
 
 **REQUEST PAYLOAD**:
-    
+
+```    
       title: the title of the smartphone;
 
       channel_type: the channel type, always PhoneChannel
