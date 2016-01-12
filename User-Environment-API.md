@@ -607,10 +607,11 @@ URL Params:
 ***
 
 ##Phone Management API
-This API allow users to add to the own workspace in UserEnv a virtual entity representing the smartphone and send push notifications.
+This API allows users to add a new virtual entity representing a smartphone and to send to it push notifications.
+Currently, only Android platform is supported.
 
 ### registerDevice
-Register an Android smartphone device giving the GCM (Google Cloud Messaging) token useful to send push notification from UserEnv.
+Register an Android smartphone device giving a GCM (Google Cloud Messaging) token. It is useful to send push notification from the User Environment.
 
 ```
 POST /users/devices/register?access_token=AUTH_TOKEN
@@ -621,18 +622,18 @@ HEADERS:
 
 REQUEST FIELDS:
     
-      title: the title of the smartphone;
+      title: the name of the smartphone;
 
-      channel_type: the channel type, always PhoneChannel
+      channel_type: must be always PhoneChannel
 
-      registration_id: GCM token
+      registration_id: the GCM token
 
 ```
 **REQUEST PAYLOAD (Example)**
 ```
 {
   "title": "PHONE_NAME",
-  "registration_id": "APA91bHLHmeaprOqFZRh93A2EaPV0zZCaMsrY9xNb1I5AX_9b18geATDvE7WWFBxlGoTri0Ad4f378nwb9pzwnD-_meL26H3aASUJO6w3DLYxRmOJa4Cujc",
+  "registration_id": "APA91bHLHmeaprOqFZRh93A2EaAAAzZCaMsrY9xNb1I5AX_9b18geATDvE7WWFBxlGoTri0Ad4f378nwb9pzwnD-_meL26H3aASUJO6w3DLYxRmOJa4Cujc",
   "channel_type": "PhoneChannel"            
 }
 
