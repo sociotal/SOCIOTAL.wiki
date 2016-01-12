@@ -605,3 +605,28 @@ URL Params:
 |401 Unauthorized | AUTH_TOKEN missing or not valid|
 
 ***
+
+##Phone Management API
+This API allows users to add to his workspace a virtual entity for the smartphone to send push notifications.
+
+### registerDevice
+Register an Android smartphone device giving the GCM (Google Cloud Messaging) token useful to send push notification from UserEnv.
+
+```
+POST /users/devices/register?access_token=AUTH_TOKEN
+
+```
+HEADERS:
+          
+     Content-Type: application/json
+```
+
+**REQUEST PAYLOAD**:
+    
+      title: the title of the smartphone;
+
+      channel_type: the channel type, always PhoneChannel
+
+      registration_id: GCM token
+
+```
