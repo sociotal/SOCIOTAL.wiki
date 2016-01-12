@@ -632,7 +632,7 @@ REQUEST FIELDS:
 ```
 {
   "title": "PHONE_NAME",
-  "registration_id": "APA91bE4hBb6etVam3-M8o04zewWDhn0eq04tIYpUNUtGsF5eEVyWsrFWD1QrRc2sn_qXRdl0lsBRc8FTyKUDekAqraUqkmCriMkMLGYSFlCdJMl9KQKu1Q",
+  "registration_id": "APA91bHLHmeaprOqFZRh93A2EaPV0zZCaMsrY9xNb1I5AX_9b18geATDvE7WWFBxlGoTri0Ad4f378nwb9pzwnD-_meL26H3aASUJO6w3DLYxRmOJa4Cujc",
   "channel_type": "PhoneChannel"            
 }
 
