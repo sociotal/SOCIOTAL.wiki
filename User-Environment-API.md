@@ -619,11 +619,11 @@ POST /users/devices/register?access_token=AUTH_TOKEN
 HEADERS:
           
      Content-Type: application/json
-```
+
 
 **REQUEST PAYLOAD**:
 
-```    
+    
       title: the title of the smartphone;
 
       channel_type: the channel type, always PhoneChannel
@@ -631,3 +631,20 @@ HEADERS:
       registration_id: GCM token
 
 ```
+**REQUEST PAYLOAD (Example)**
+```
+{
+  "title": "PHONE_NAME",
+  "registration_id": "APA91bE4hBb6etVam3-M8o04zewWDhn0eq04tIYpUNUtGsF5eEVyWsrFWD1QrRc2sn_qXRdl0lsBRc8FTyKUDekAqraUqkmCriMkMLGYSFlCdJMl9KQKu1Q",
+  "channel_type": "PhoneChannel"            
+}
+
+```
+
+**STATUS CODES and ERROR MESSAGES**
+
+|Status Code   | Message/additional info |
+|-----------:|:-------------------------|
+|201 Ok     | Created|
+|401 Unauthorized | AUTH_TOKEN missing or not valid|
+
