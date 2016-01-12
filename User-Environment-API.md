@@ -607,7 +607,7 @@ URL Params:
 ***
 
 ##Phone Management API
-This API allows users to add to the own workspace in UserEnv a virtual entity representing the smartphone and send push notifications.
+This API allow users to add to the own workspace in UserEnv a virtual entity representing the smartphone and send push notifications.
 
 ### registerDevice
 Register an Android smartphone device giving the GCM (Google Cloud Messaging) token useful to send push notification from UserEnv.
