@@ -5,7 +5,7 @@
 
 SocIoTal UserEnv base URL is: **`https://sociotal.crs4.it/api`**
 
-Although the API endpoints can be reached also using http protocol, **using https protocol is recommended*.
+Although the API endpoints can be reached also using http protocol, **using https protocol is highly recommended**.
 
 Next versions of API could deprecate http.
 
