@@ -2,7 +2,7 @@
 
 SocIoTal Communities Manager will provide a standard REST API to create and manage communities within the SocIoTal framework. Through this tool, users will be able to create and manage communities to share selected information with other community members without leaking of information.
 
-IMAGE
+![Communities SocIoTal](images/communitiesSocIoTal.png)
 
 Following, there are described the most important concepts to manage SocIoTal communities:
 -	User: represents a user identity within the SocIoTal IdM. Communities Manager provides methods to register, modify and delete a user on the SocIoTal IdM. A user registration is mandatory to create/manage SocIoTal Communities.
