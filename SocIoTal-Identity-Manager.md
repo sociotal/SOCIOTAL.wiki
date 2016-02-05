@@ -1,8 +1,10 @@
 # SocIoTal Identity Manager
 
 The Identity Management (IdM) system follows a claim-based approach with Attribute Based Credentials (ABC). The IdM relies on the Idemix cryptographic library providing additional means to deal with IoT scenarios where consumers and providers’ can be not only traditional computers, but also smart objects (e.g. smartphones). The IdM endows users and smart objects with means to control and manage their private data in their smartphone, defining partial identities over their whole identity, which is derived from the credential obtained from de Issuer. The usage of partial identities ensures a privacy-preserving solution with minimal disclosure of personal information. Unlike in traditional IdMs, the subject smart object is not redirected to its online Identity Provider (IdP) during the transaction, so that the IdP is not involved when the target device verifies the smart object’s attributes.
+
+SocIoTal IdM has integrated with Fi-Ware IdM (Keyrock) to support traditional and basic, but necessary, Identity management operations in scenarios where claim-based accesses are not needed. Keyrock IdM provides mechanisms such as secure and private authentication from users to devices, networks and services, authorization & trust management, user profile management, privacy-preserving disposition of personal data, Single Sign-On (SSO) to service domains and Identity Federation towards applications.
  
-The IdM is composed of four main components: 
+The SocIoTal IdM is composed of five main components: 
 
 1. [SocIoTal-IdM-Android-Client](#client): It is an android application that allows obtaining Idemix credentials from the Issuer server. It also allows interact with the Verifier server which can validate the partial identity derived from the credential.
 
@@ -11,6 +13,8 @@ The IdM is composed of four main components:
 3. [SocIoTal-Verifier-Server](#verifier): It is a web application, also implemented with Java servlets and XML-RPC, which is able to validate partial identities presented by the client application.
 
 4. [SocIoTal-IdM-Enabled-Capability Manager](#capmanager): The IdM-Enabled-Capability-Manager is a web application that allows users to obtain capability tokens using their partial identities. In other words, it allows authenticating and demonstrating their attributes by means of Idemix proofs of having a valid credential issued by the Issuer.
+
+5. [SocIoTal IdM KeyRock Client](#keyrockclient): The SocIoTal IdM KeyRock Client Java library provides a basic API for identity management by implementing a client to interact with the FIWARE KeyRock server. To carry out such communication, the SCIM 2.0 and Identity API v3 interfaces provided by this IdM are used.
 
 
 
@@ -274,3 +278,183 @@ Notice that the servlet requires that the client performs the verification proto
 The Capability Manager API relies on the  Authorization Manager class which provides a main method for obtaining the capability token: 
 
 - public String getCapabilityToken(PublicKey clientPublicKey, List<String> subject_attributes, String action, String targetResource, String targetDevice) throws AuthorizationException
+
+
+## <a name="keyrockclient"></a>SocIoTal IdM KeyRock Client
+
+
+#### Introduction
+This Java library provides a basic API for identity management by implementing a client to interact with the FIWARE KeyRock server. To carry out such communication, the SCIM 2.0 and Identity API v3 interfaces provided by this IdM are used.
+The library offers the following functionality:
+* Add a new entity (user or smart object) to IdM (SCIM 2.0 interface)
+* Delete a registered entity in the IdM (SCIM 2.0 interface)
+* Update the attributes of a registered entity in the IdM (SCIM 2.0 interface)
+* See the attributes of a registered entity in the IdM (SCIM 2.0 interface)
+* Authenticate a registered entity in the IdM (Identity API v3 interface)
+Next, the implementation details and some aspects of interest on the deployed KeyRock instance are shown.
+
+#### Client library data model
+The library defines classes to model basic identity management concepts. These classes are described below:
+
+**Active** 
+
+This class models “the user’s administrative status” of an entity. Its attributes are:
+o	boolean value. The user’s administrative status
+
+**Address** 
+
+This class models “a physical mailing address” of an entity user. Its attributes are:
+* String type. The address type (“home”, “work” or others)
+* String streetAddress. The full street address
+* String locality. The city or locality
+* String postalCode. The zip code or postal code
+* String country. The country name
+
+
+**Department**
+
+This class models “a department” of an entity user. Its attributes are:
+* String value. The name of a department
+
+**Domain**
+
+This class models “the domain” of an entity. Its attributes are:
+* String domain_id. The unique domain identifier
+
+**Email**
+
+This class models “an e-mail address” of an entity user. Its attributes are:
+* String value. The email address
+
+**Id** 
+
+This class models “a unique identifier” for an entity. Its attributes are:
+* String value. The entity’s unique identifier
+
+**ManufacturerName**
+
+This class models “the manufacturer’s name” of an entity smart object. Its attributes are:
+* String value. The manufacturer’s name
+
+**Model**
+
+This class models “the model” of an entity smart object. Its attributes are:
+* String value. The model
+
+**Name**
+
+This class models “the name” of an entity user. Its attributes are:
+* String formatted. The full name (middle names, titles, etc.)
+
+**NickName**
+
+This class models “the casual way” to address an entity user in real life. Its attributes are:
+* String value. The nickname
+
+**Organization**
+
+This class models “an organization” of an entity user. Its attributes are:
+* String value. The name of an organization
+
+
+**Password**
+This class models “the password” of an entity. Its attributes are:
+* String value. The password
+
+**UserName**
+
+This class models “the service provider’s unique identifier” of an entity user. Its attributes are:
+* String value. The service provider’s unique identifier
+
+**X509Certificate**
+
+This class models “a X.509 certificate” of an entity. Its attributes are:
+* String value. The X.509 certificate
+
+**Attribute**
+
+This class models “an attribute” of an entity. Its attributes are:
+* String name. The attribute name
+* T value. The parameterized attribute’s value
+* boolean readOnly. It indicates if the attribute can be modified
+
+**Entity**
+
+This class models “an entity” in an IoT context. All attributes of this class comply with SCIM standard (RFC 7643 SCIM Core Schema) and they are:
+
+* Attribute<Id> id. The unique identifier for an entity
+* Attribute<Domain> domain. The entity’s domain
+* Set<Attribute<? extends Serializable>> attributes. The set of optional attributes of the entity. Some of these attributes are:
+* NickName nickName. The casual way to address an entity user in real life
+* Name name. The components of the user’s name
+* ArrayList<Address> addresses. The physical mailing addresses of an entity user
+* ArrayList<Email> emails. The e-mail addresses of an entity user
+* Organization organization. It identifies the name of an organization
+* Department department.  It identifies the name of a department
+* ArrayList< X509Certificate> x509Certificates. The X.509 certificates associated with the entity
+* String password. The entity's clear text password
+* boolean active. A value indicating the entity's administrative status
+
+**User**
+
+This class models “a user” in an IoT context and it extends the Entity class. Its attributes are:
+* Attribute<UserName> userName. The unique identifier for the user, typically used to directly authenticate to the service provider. This attribute is mandatory.
+
+**SmartObject**
+
+This class models “a smart object” in an IoT context and it extends the Entity class. SmartObject class is not modelled yet. Some of its attributes can be these (they do not appear in RFC 7643 SCIM Core Schema). Both attributes would be mandatory:
+* Attribute<ManufacturerName> manufacturerName. The manufacturer’s name of the smart object
+* Attribute<Model> model. The smart object model
+
+#### API description
+
+The java client implements the described API functionality in the previous section by KeyRockIdentityManager class. The implemented methods are:
+
+* void **addEntity** (Entity entity) throws IdentityManagementException;
+This method allows registering a new entity (user or smart object) in the IdM KeyRock. If the entity was already registered, an IdentityManagementException type exception is thrown.
+
+* void **removeEntity** (Entity entity) throws IdentityManagementException;
+This method allows removing a registered entity (user or smart object) in the IdM KeyRock. If the entity was not registered, an IdentityManagementException type exception is thrown.
+
+* void **removeEntity** (String id) throws IdentityManagementException;
+This method allows removing a registered entity (user or smart object) in the IdM KeyRock using its unique id. If the entity was not registered, an IdentityManagementException type exception is thrown.
+
+* void **updateEntity** (Entity entity) throws IdentityManagementException;
+This method allows modifying registered entity’s attributes in the IdM KeyRock. If the entity was not registered, an IdentityManagementException type exception is thrown.
+
+* Entity **getEntityById** (String id) throws IdentityManagementException;
+This method allows consulting registered entity’s attributes in the IdM KeyRock using its unique id. If the entity was not registered, an IdentityManagementException type exception is thrown.
+
+* Entity **getEntityByName** (String name) throws IdentityManagementException;
+This method allows consulting registered entity’s attributes in the IdM KeyRock using its name. If the entity was not registered, an IdentityManagementException type exception is thrown.
+
+* String **authenticate** (Entity entity) throws IdentityManagementException;
+This method allows authenticating a registered entity in the IdM KeyRock and generating an associated token to it. If the entity was not registered or the authentication process is wrong, the token is not generated.
+
+* String **authenticate** (String id, String password, String domain) throws IdentityManagementException;
+This method allows authenticating a registered entity in the IdM KeyRock and generating a token associated to it using its unique id, its password and its domain. If the entity was not registered or the authentication process is wrong, the token is not generated.
+
+Finally, the TestKeyRockIdentityManagerClient class which shows the code for a basic usage example is provided.
+
+#### KeyRock instance deployment
+The library makes use of the SCIM interface provided by Keyrock. However, the current version of this IdM does not support many of the defined attributes in the SCIM standard (RFC 7643 SCIM Core Schema). Because of this, to register all attributes of the User class (described in the previous section) in the KeyRock, it was necessary to extend the User schema defined in the configuration of this IdM. Thus, it has deployed a KeyRock instance which, currently, supports the following attributes:
+id, userName, domain, nickName, name, addresses, emails, organization, department, x509Certificates, password, active.
+These attributes could be extended.
+
+Three important aspects of this instance are:
+
+* It is deployed at the http://sociotalkeyrock.inf.um.es and the port is 35357. Both parameters could be changed.
+* It is required the usage of the admin account to make use of the SCIM interface provided by this IdM. Thus, to obtain the password-token for the admin user, contact with Jorge Bernal (UMU) jorgebernal at um.es. This token will be included in the headers of the requests to KeyRock (X-Auth-Token header).
+* The SCIM interface is compatible with the current Identity API v3, i.e., entities created by the former can be consulted by the latter and vice versa.
+
+#### Change log of versions 0.3, 0.3.1 and 0.3.2
+
+* Added two new methods to authenticate a registered entity in the IdM (authenticate (Entity entity) and authenticate (String id, String password, String domain)). Both methods return a string with the authentication token value. If the authentication is wrong, they will return a null value - v0.3
+* Added a method to remove a registered entity in the IdM from its id attribute (removeEntity (String id)) - v0.3
+* Added three attributes related to the user class (name, organization and department) - v0.3
+* Modified the method which is used to register an entity (addEntity (Entity entity)). Now, if the entity id is null, the IdM automatically generates this identifier for such entity from its userName attribute, which is mandatory- v0.3
+* Modified the entity constructor. Now, if a new entity is created without the id attribute or its value is “null”, the constructor automatically generates a UUID for that entity - v0.3.1
+* Changed the Java compiler version for the Java project (1.8 to 1.7) – v0.3.2
+
+
+
