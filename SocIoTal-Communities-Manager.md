@@ -18,7 +18,7 @@ SocIoTal_CoMM_IP = 193.144.201.50
 
 PORT = 3500 
 
-###registerUser
+###Register a user
 
 This functionality creates a user and adds it to the SocIoTal IdM (Identity Manager). At the same time, a private community (for this new user purposes) is set up and the role “owner” for this community will be provided. When a user registers a new resource, it will be added by default to their private community and nobody will have access to the private community but the creator (and those who the creator provides access).
 The users and the private communities will be defined by names and ids. The users will provide the name they want (if it does not exist), and the private community name will correspond with the “userId” value returned in the registration response. 
@@ -154,7 +154,7 @@ HEADERS
 
 Above is presented an example to request a token for the private community of the user. The “name” field corresponds with the “nickname” of the user during the registration or, which amounts to the same, the “name” returned in the registering response. The “communityName”, which represents the name of the private community of the user, corresponds with the UserId (obtained from the response of the registering request). 
 
-Payload (example)
+Payload (example):
 ```
 {
 "name":"user1",  
@@ -163,7 +163,7 @@ Payload (example)
 }
 ```
 
-Response (example)
+Response (example):
 ```
 fff4ac1b24024ff181a391c835738a6f
 ```
@@ -180,7 +180,7 @@ HEADERS
                     Community-token    admin-token 
 ```
 
-Payload:
+Payload (example):
 
 ```
 No payload
@@ -228,7 +228,7 @@ Response (example using User1 private community-token):
 
 The response is a json which provides information related with the community-token. At the example it can be identified the method with which the token has been requested (the user password). Also it is indicated the date when the token was requested (“issued_at”) and when it will expired (“expires_at”). Also it is provided information about the user (“id”, “name” and “domain”), the community which is called “project” (“id”, “name” and “domain”), and the role the user plays within the community (“id” and “name”). 
 
-###getUserInfo by ID
+###Get User Info by ID
 
 This functionality will allow the requester to get information about a user by providing their User-id. Only users from the same community can get information about other users. The community will be pointed by the Community-Token provided in the request, so they will use the community-token of the same community they are requesting info. 
 
@@ -242,7 +242,7 @@ HEADERS
 
 For the following example the user provides the community-token of his private community of the user, so he will receive information about himself. 
 
-Payload:
+Payload (example):
 ```
 No Body
 ```
@@ -285,7 +285,7 @@ Response (example):
 ```
 The response provides information about the user among which you can find the the UserID, the UserName, the domain and the ID of the private community of the user. 
 
-###getUserInfo by Name
+###Get User Info by Name
 
 This functionality will allow the requester to get information about a user by providing the user name (the nick name). Only users from the same community can get information about other users. The community will be pointed by the Community-Token provided in the request, so they will use the community-token of the same community they’re requesting info. The user nick name will be added at the end of the URL.
 
@@ -299,7 +299,7 @@ HEADERS
 
 For the following example the user provides the community-token of his private community of the user, so he will receive information about himself. 
 
-Payload:
+Payload (example):
 ```
 No Payload
 ```
@@ -346,7 +346,8 @@ Response (example):
 
 The response provides information about the user among which you can find the the UserID, the UserName, the domain and the ID of the private community of the user. 
 
-###listMyCommunities
+###List My Communities
+
 List the communities to which the users belongs to. The user will be identified by one of its Community-Token.
 
 ```
@@ -357,12 +358,12 @@ HEADERS
                     Community-token    community-token
 ```
 
-Payload:
+Payload (example):
 ```
 No payload
 ```
 
-Response:
+Response (example):
 ```
 {
   "communities": [
@@ -430,12 +431,12 @@ HEADERS
                     Community-token    community-token
 ```
 
-Payload:
+Payload (example):
 ```
 No Body
 ```
 
-Response:
+Response (example):
 ```
 {
   "Communities": [
@@ -494,12 +495,12 @@ HEADERS
                     Community-token    community-token
 ```
 
-Payload:
+Payload (example):
 ```
 No payload
 ```
 
-Response:
+Response (example):
 ```
 {
   "roles": [
@@ -598,7 +599,7 @@ HEADERS
                     Community-token    community-token
 ```
 
-Payload:
+Payload (example):
 ```
 No payload
 ```
