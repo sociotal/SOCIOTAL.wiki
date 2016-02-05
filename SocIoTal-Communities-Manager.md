@@ -74,7 +74,7 @@ The response returns a subset of the information provided by the user and the id
 
 The “address” parameter MUST be provided with all of its components (shown in the example). If one of them is missing, the whole address element will be ignored.
 
-###Token Request
+###Token request
 In order to perform the different actions related to the SocIoTal communities, each user will need the key that give them the correspondent rights and identifies them as member of a given community. This key is the Community-Token that connects the user, with the community and the role the user has within the community.
  
 The user will need a community-token for each community that they belong (including the private one). Every token request including a “communityName” will provide a token valid (if the user belongs to the community and it is properly authenticated) ONLY for the community pointed. A “communityName” is unique ONLY for a given domain, pointed here by the “domainName” element. If this is not specified, the domain “SocIoTal” is assumed. If the user belongs to several communities, a different token, for each community should be requested. If no “communityName” is provided, the Community-Token retrieved will only authenticates the user and won’t be valid to access any community. 
@@ -228,7 +228,7 @@ Response (example using User1 private community-token):
 
 The response is a json which provides information related with the community-token. At the example it can be identified the method with which the token has been requested (the user password). Also it is indicated the date when the token was requested (“issued_at”) and when it will expired (“expires_at”). Also it is provided information about the user (“id”, “name” and “domain”), the community which is called “project” (“id”, “name” and “domain”), and the role the user plays within the community (“id” and “name”). 
 
-###Get User Info by ID
+###Get user info by ID
 
 This functionality will allow the requester to get information about a user by providing their User-id. Only users from the same community can get information about other users. The community will be pointed by the Community-Token provided in the request, so they will use the community-token of the same community they are requesting info. 
 
@@ -285,7 +285,7 @@ Response (example):
 ```
 The response provides information about the user among which you can find the the UserID, the UserName, the domain and the ID of the private community of the user. 
 
-###Get User Info by Name
+###Get user info by name
 
 This functionality will allow the requester to get information about a user by providing the user name (the nick name). Only users from the same community can get information about other users. The community will be pointed by the Community-Token provided in the request, so they will use the community-token of the same community they’re requesting info. The user nick name will be added at the end of the URL.
 
@@ -346,7 +346,7 @@ Response (example):
 
 The response provides information about the user among which you can find the the UserID, the UserName, the domain and the ID of the private community of the user. 
 
-###List My Communities
+###List my communities
 
 List the communities to which the users belongs to. The user will be identified by one of its Community-Token.
 
@@ -419,7 +419,7 @@ Response (example):
 
 Within the response, information (“id” and “name”) about the new community, the domain and the owner is provided.
 
-###List Communities
+###List communities
 
 Provides a list of the communities of a domain (by default the SocIoTal domain). The user will be identified only with a community-token provided by the platform (it doesn’t need to be related to a concrete community). 
 
@@ -656,7 +656,7 @@ Response (example):
 204 No Content
 ```
 
-###autoRemove from a Community
+###autoRemove from a community
 
 The revoke role function allows the owner of a community to remove a user from the community, but if users want to remove themselves from a community they will be able to autoremove themselves from the community through this function. You must have in mind that if the user to be removed is the owner of the community, the community will remain without an owner, so most of the actions will not be performed by other users (unless the community had more than one owner). The request doesn’t require a body and the user and the community is obtained by the community-token of the user within the correspondent community.
 
