@@ -677,5 +677,46 @@ Response (example):
 204 No Content
 ```
 
+###Delete a user
 
+This functionality deletes a user from the User Directory plus their private community. Only the correspondent user can remove itself. You must have in mind that if the user to be deleted is the owner of other communities, they will remain without an owner, so most of the actions will not be performed by other users (unless the community had more than one owner). 
 
+```
+SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
+DELETE                 /SocIoTal_COMM_V1/USERS/deleteUser/userID
+HEADERS             
+                    Content-type       application/json
+                    Community-token    private_community_token
+```
+
+Payload (example):
+```
+No payload
+```
+
+Response (example):
+```
+204 No content
+```
+
+###Delete a community
+
+This functionality deletes a community. Only an owner of the community is able to delete de community. The community to be deleted is pointed by adding the communityId to the URL.
+
+```
+SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
+DELETE              /SocIoTal_COMM_V1/COMMUNITIES/deleteCommunity/communityId
+HEADERS             
+                    Content-type       application/json
+                    Community-token    community_token
+```
+
+Payload (example):
+```
+No payload
+```
+
+Response (example):
+```
+204 No Content
+```
