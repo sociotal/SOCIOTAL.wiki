@@ -284,13 +284,15 @@ The Capability Manager API relies on the  Authorization Manager class which prov
 
 
 #### Introduction
-This Java library provides a basic API for identity management by implementing a client to interact with the FIWARE KeyRock server. To carry out such communication, the SCIM 2.0 and Identity API v3 interfaces provided by this IdM are used.
+This Java library provides a basic API for identity management by implementing a Admin client to interact with the FIWARE KeyRock server. To carry out such communication, the SCIM 2.0 and Identity API v3 interfaces provided by this IdM are used.
 The library offers the following functionality:
 * Add a new entity (user or smart object) to IdM (SCIM 2.0 interface)
 * Delete a registered entity in the IdM (SCIM 2.0 interface)
 * Update the attributes of a registered entity in the IdM (SCIM 2.0 interface)
 * See the attributes of a registered entity in the IdM (SCIM 2.0 interface)
-* Authenticate a registered entity in the IdM (Identity API v3 interface)
+* Authenticate a registered entity in the IdM (SCIM 2.0 and Identity API v3 interfaces)
+* Validate a authentication of registered entity in the IdM (Identity API v3 interface)
+
 Next, the implementation details and some aspects of interest on the deployed KeyRock instance are shown.
 
 #### Client library data model
@@ -467,5 +469,8 @@ v0.3.1
 v0.3.2
 * Changed the Java compiler version for the Java project (1.8 to 1.7) – v0.3.2
 
+v0.4
+* Modified the methods to authenticate an entity. Now, the authentication by the id and by the userName is possible.
+* Added a method to check an entity’s authentication from its token, as well as to retrieve the associated information with it (getInfoToken (String token_id)).
 
 
