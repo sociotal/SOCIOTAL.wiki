@@ -454,23 +454,3 @@ Three important aspects of this instance are:
 * It is deployed at the http://sociotalkeyrock.inf.um.es and the port is 35357. Both parameters could be changed.
 * It is required the usage of the admin account to make use of the SCIM interface provided by this IdM. Thus, to obtain the password-token for the admin user, contact with Jorge Bernal (UMU) jorgebernal at um.es. This token will be included in the headers of the requests to KeyRock (X-Auth-Token header).
 * The SCIM interface is compatible with the current Identity API v3, i.e., entities created by the former can be consulted by the latter and vice versa.
-
-#### Change log of versions 0.3, 0.3.1 and 0.3.2
-
-v0.3
-* Added two new methods to authenticate a registered entity in the IdM (authenticate (Entity entity) and authenticate (String id, String password, String domain)). Both methods return a string with the authentication token value. If the authentication is wrong, they will return a null value - v0.3
-* Added a method to remove a registered entity in the IdM from its id attribute (removeEntity (String id)) - v0.3
-* Added three attributes related to the user class (name, organization and department) - v0.3
-* Modified the method which is used to register an entity (addEntity (Entity entity)). Now, if the entity id is null, the IdM automatically generates this identifier for such entity from its userName attribute, which is mandatory- v0.3
-
-v0.3.1
-* Modified the entity constructor. Now, if a new entity is created without the id attribute or its value is “null”, the constructor automatically generates a UUID for that entity - v0.3.1
-
-v0.3.2
-* Changed the Java compiler version for the Java project (1.8 to 1.7) – v0.3.2
-
-v0.4
-* Modified the methods to authenticate an entity. Now, the authentication by the id and by the userName is possible.
-* Added a method to check an entity’s authentication from its token, as well as to retrieve the associated information with it (getInfoToken (String token_id)).
-
-
