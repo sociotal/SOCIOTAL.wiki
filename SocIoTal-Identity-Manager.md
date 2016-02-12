@@ -428,11 +428,17 @@ This method allows consulting registered entity’s attributes in the IdM KeyRoc
 * Entity **getEntityByName** (String name) throws IdentityManagementException;
 This method allows consulting registered entity’s attributes in the IdM KeyRock using its name. If the entity was not registered, an IdentityManagementException type exception is thrown.
 
-* String **authenticate** (Entity entity) throws IdentityManagementException;
-This method allows authenticating a registered entity in the IdM KeyRock and generating an associated token to it. If the entity was not registered or the authentication process is wrong, the token is not generated.
+* Token **authenticateById** (String id, String password) throws IdMAdminException;
+This method allows authenticating a registered entity in the IdM KeyRock and generating an associated token to it using its unique id and its password. If the entity was not registered or the authentication process is wrong, the token is not generated.
 
-* String **authenticate** (String id, String password, String domain) throws IdentityManagementException;
-This method allows authenticating a registered entity in the IdM KeyRock and generating a token associated to it using its unique id, its password and its domain. If the entity was not registered or the authentication process is wrong, the token is not generated.
+* Token **authenticateByName** (String name, String password) throws IdMAdminException;
+This method allows authenticating a registered entity in the IdM KeyRock and generating an associated token to it using its unique userName and its password. If the entity was not registered or the authentication process is wrong, the token is not generated.
+
+* Token **getInfoToken** (String token_id) throws IdMAdminException;
+This method allows validating the entity’s authentication using an associated token to it. If the token was not created through an above authentication process, the associated information to the token is not retrieved.
+
+
+
 
 Finally, the TestKeyRockIdentityManagerClient class which shows the code for a basic usage example is provided.
 
