@@ -186,7 +186,7 @@ Payload (example):
 No payload
 ```
 
-Response (example using User1 private community-token):
+Response (example using User1 private Community-Token):
 
 ```
 {
@@ -237,7 +237,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 GET                 /SocIoTal_COMM_V1/USERS/getUserInfo/IdUser
 HEADERS             
                     Content-type       application/json
-                    Community-token    community-token
+                    Community-Token    community-token
 ```
 
 For the following example the user provides the community-token of his private community of the user, so he will receive information about himself. 
@@ -294,7 +294,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 GET                 /SocIoTal_COMM_V1/USERS/getUserInfobyName/UserNickName
 HEADERS             
                     Content-type       application/json
-                    Community-token    community-token
+                    Community-Token    community-token
 ```
 
 For the following example the user provides the community-token of his private community of the user, so he will receive information about himself. 
@@ -355,7 +355,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 GET                 /SocIoTal_COMM_V1/COMMUNITIES/listMyCommunities
 HEADERS             
                     Content-type       application/json
-                    Community-token    community-token
+                    Community-Token    community-token
 ```
 
 Payload (example):
@@ -386,7 +386,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 PUT                 /SocIoTal_COMM_V1/COMMUNITIES/create
 HEADERS             
                     Content-type       application/json
-                    Community-token    community-token
+                    Community-Token    community-token
 ```
 
 Payload (example):
@@ -428,7 +428,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 GET                 /SocIoTal_COMM_V1/COMMUNITIES/list
 HEADERS             
                     Content-type       application/json
-                    Community-token    community-token
+                    Community-Token    community-token
 ```
 
 Payload (example):
@@ -492,7 +492,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 GET                 /SocIoTal_COMM_V1/COMMUNITIES/listRoles
 HEADERS             
                     Content-type       application/json
-                    Community-token    community-token
+                    Community-Token    community-token
 ```
 
 Payload (example):
@@ -547,7 +547,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 PUT                 /SocIoTal_COMM_V1/COMMUNITIES/assignRole
 HEADERS             
                     Content-type       application/json
-                    Community-token    community-token
+                    Community-Token    community-token
 ```
 
 Payload (example):
@@ -596,7 +596,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 GET                 /SocIoTal_COMM_V1/COMMUNITIES/listUsers
 HEADERS             
                     Content-type       application/json
-                    Community-token    community-token
+                    Community-Token    community-token
 ```
 
 Payload (example):
@@ -638,7 +638,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 DELETE              /SocIoTal_COMM_V1/COMMUNITIES/revokeRole
 HEADERS             
                     Content-type       application/json
-                    Community-token    community_token
+                    Community-Token    community_token
 ```
 
 Payload (example):
@@ -665,7 +665,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 DELETE              /SocIoTal_COMM_V1/COMMUNITIES/autoRemove
 HEADERS             
                     Content-type       application/json
-                    Community-token    community_token
+                    Community-Token    community_token
 ```
 
 Payload (example):
@@ -687,7 +687,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 DELETE                 /SocIoTal_COMM_V1/USERS/deleteUser/userID
 HEADERS             
                     Content-type       application/json
-                    Community-token    private_community_token
+                    Community-Token    private_community_token
 ```
 
 Payload (example):
@@ -709,7 +709,7 @@ SocIoTal SERVER     SocIoTal_CoMM_IP:PORT
 DELETE              /SocIoTal_COMM_V1/COMMUNITIES/deleteCommunity/communityId
 HEADERS             
                     Content-type       application/json
-                    Community-token    community_token
+                    Community-Token    community_token
 ```
 
 Payload (example):
