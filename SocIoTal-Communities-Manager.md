@@ -9,7 +9,7 @@ Following, there are described the most important concepts to manage SocIoTal co
 -	**Domain**: represents a collection of communities. By the time, there exists only one domain called SocIoTal. The domain is defined by the “domain name” and the “domain id”. There cannot exist domains with the same name withn the same instance of SocIoTal Platform. New domains can be created (and published) by the SocIoTal Platform administrator.
 -	**Community**: represents a collection of users and entities. The community is defined by the “community name” and the “community id”. There cannot exist communities with the same name within the same domain. Neither can exist users with the same name within the same domain.
 -	**Role**: specifies the role a user assumes within a community and allows them to perform a concrete set of operations. By the time, two roles are used: owner and member. The role “owner” will allow the user to perform all operations within the community (but validate a token). On the other hand, the role “member” will only allow the operations: register a new user, get user info (by ID and name), create a community, request a token (also simple request), list available roles, auto-remove from a community, list communities and list users. New roles (and functionalities) can be defined by the SocIoTal Platform administrator.
--	**Community-Token**: the Community-Token is an alphanumeric key that will be associated to a specified user (identity) and scoped to a pointed community and domain. This way, the token will identify the requestor user, the community involved, the domain it belongs to and their corresponding role. The requestor user will be able to ask for a token to the Communities Manager by providing the corresponding authentication credentials (user/password) and specifying the selected community (not required if only authentication purposes are needed). If the user is part of that community, a token containing its role within the community (among other info) will be retrieved.  Also, it can be request a community-token without indicating the community parameter, that token will allow the user to perform concrete actions that does not require to be related to a concrete community but required an authorization token. An end point (the corresponding SocIoTal component) can check, against the Communities Manager, the different token parameters and validate the user through this Community-Token.
+-	**Community-Token**: the Community-Token is an alphanumeric key that will be associated to a specified user (identity) and scoped to a pointed community and domain. This way, the token will identify the requestor user, the community involved, the domain it belongs to and their corresponding role. The requestor user will be able to ask for a token to the Communities Manager by providing the corresponding authentication credentials (user/password) and specifying the selected community (not required if only authentication purposes are needed). If the user is part of that community, a token containing its role within the community (among other info) will be retrieved.  Also, it can be request a Community-Token without indicating the community parameter, that token will allow the user to perform concrete actions that does not require to be related to a concrete community but required an authorization token. An end point (the corresponding SocIoTal component) can check, against the Communities Manager, the different token parameters and validate the user through this Community-Token.
 
 
 The following @IP and PORT will be available for testing purposes:  
@@ -77,7 +77,7 @@ The “address” parameter MUST be provided with all of its components (shown i
 ###Token request
 In order to perform the different actions related to the SocIoTal communities, each user will need the key that give them the correspondent rights and identifies them as member of a given community. This key is the Community-Token that connects the user, with the community and the role the user has within the community.
  
-The user will need a community-token for each community that they belong (including the private one). Every token request including a “communityName” will provide a token valid (if the user belongs to the community and it is properly authenticated) ONLY for the community pointed. A “communityName” is unique ONLY for a given domain, pointed here by the “domainName” element. If this is not specified, the domain “SocIoTal” is assumed. If the user belongs to several communities, a different token, for each community should be requested. If no “communityName” is provided, the Community-Token retrieved will only authenticates the user and won’t be valid to access any community. 
+The user will need a Community-Token for each community that they belong (including the private one). Every token request including a “communityName” will provide a token valid (if the user belongs to the community and it is properly authenticated) ONLY for the community pointed. A “communityName” is unique ONLY for a given domain, pointed here by the “domainName” element. If this is not specified, the domain “SocIoTal” is assumed. If the user belongs to several communities, a different token, for each community should be requested. If no “communityName” is provided, the Community-Token retrieved will only authenticates the user and won’t be valid to access any community. 
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -143,7 +143,7 @@ The response is a json with two main fields: the token information and the commu
 
 ###Simple token request
 
-This call is a short version of the call presented before and it has been designed for devices that wants to avoid processing the response. The required payload is the same than the call presented before, but the response will return only the “community-token” as plain text. 
+This call is a short version of the call presented before and it has been designed for devices that wants to avoid processing the response. The required payload is the same than the call presented before, but the response will return only the “Community-Token” as plain text. 
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -170,14 +170,14 @@ fff4ac1b24024ff181a391c835738a6f
 
 ###Validate a token
 
-This functionality returns the information of the token provided as part of the URL. This action is performed by those architectural components that needs to validate if a user has the proper right to perform an action. The components will check and get the given Community-Token information (perform the validation of a token) whenever a user wants to perform and action in the architecture. The “community-token” parameter represents the UUID of the token (what we call Community-Token itself e.g. fff4ac1b24024ff181a391c835738a6f) and, in order to perform this call, the platform admin-token is required. This method is restricted to the SocIoTal Components that need to validate a Community-Token. In future releases, a special token for “apps” and developers will be included in order this Community-Token can be used by other components/apps outside of SocIoTal Integrated Platform.
+This functionality returns the information of the token provided as part of the URL. This action is performed by those architectural components that needs to validate if a user has the proper right to perform an action. The components will check and get the given Community-Token information (perform the validation of a token) whenever a user wants to perform and action in the architecture. The “Community-Token” parameter represents the UUID of the token (what we call Community-Token itself e.g. fff4ac1b24024ff181a391c835738a6f) and, in order to perform this call, the platform admin-token is required. This method is restricted to the SocIoTal Components that need to validate a Community-Token. In future releases, a special token for “apps” and developers will be included in order this Community-Token can be used by other components/apps outside of SocIoTal Integrated Platform.
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
 GET                 /SocIoTal_COMM_V1/TOKEN/validate/community-token
 HEADERS             
                     Content-type       application/json
-                    Community-token    admin-token 
+                    Community-Token    admin-token 
 ```
 
 Payload (example):
@@ -226,11 +226,11 @@ Response (example using User1 private Community-Token):
 }
 ```
 
-The response is a json which provides information related with the community-token. At the example it can be identified the method with which the token has been requested (the user password). Also it is indicated the date when the token was requested (“issued_at”) and when it will expired (“expires_at”). Also it is provided information about the user (“id”, “name” and “domain”), the community which is called “project” (“id”, “name” and “domain”), and the role the user plays within the community (“id” and “name”). 
+The response is a json which provides information related with the Community-Token. At the example it can be identified the method with which the token has been requested (the user password). Also it is indicated the date when the token was requested (“issued_at”) and when it will expired (“expires_at”). Also it is provided information about the user (“id”, “name” and “domain”), the community which is called “project” (“id”, “name” and “domain”), and the role the user plays within the community (“id” and “name”). 
 
 ###Get user info by ID
 
-This functionality will allow the requester to get information about a user by providing their User-id. Only users from the same community can get information about other users. The community will be pointed by the Community-Token provided in the request, so they will use the community-token of the same community they are requesting info. 
+This functionality will allow the requester to get information about a user by providing their User-id. Only users from the same community can get information about other users. The community will be pointed by the Community-Token provided in the request, so they will use the Community-Token of the same community they are requesting info. 
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -240,7 +240,7 @@ HEADERS
                     Community-Token    community-token
 ```
 
-For the following example the user provides the community-token of his private community of the user, so he will receive information about himself. 
+For the following example the user provides the Community-Token of his private community of the user, so he will receive information about himself. 
 
 Payload (example):
 ```
@@ -287,7 +287,7 @@ The response provides information about the user among which you can find the th
 
 ###Get user info by name
 
-This functionality will allow the requester to get information about a user by providing the user name (the nick name). Only users from the same community can get information about other users. The community will be pointed by the Community-Token provided in the request, so they will use the community-token of the same community they’re requesting info. The user nick name will be added at the end of the URL.
+This functionality will allow the requester to get information about a user by providing the user name (the nick name). Only users from the same community can get information about other users. The community will be pointed by the Community-Token provided in the request, so they will use the Community-Token of the same community they’re requesting info. The user nick name will be added at the end of the URL.
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -297,7 +297,7 @@ HEADERS
                     Community-Token    community-token
 ```
 
-For the following example the user provides the community-token of his private community of the user, so he will receive information about himself. 
+For the following example the user provides the Community-Token of his private community of the user, so he will receive information about himself. 
 
 Payload (example):
 ```
@@ -379,7 +379,7 @@ The response will be an array with items that identify the communities which the
 
 ###Create a community
 
-Creates a community and assigns the “owner” role to the user which has request the petition. The tool will extract the information about who has made the request from the community-token attached in the headers. The required Community-Token should be only linked to the same domain the new community wants to be created. No community scoped nor specific role are required.
+Creates a community and assigns the “owner” role to the user which has request the petition. The tool will extract the information about who has made the request from the Community-Token attached in the headers. The required Community-Token should be only linked to the same domain the new community wants to be created. No community scoped nor specific role are required.
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -421,7 +421,7 @@ Within the response, information (“id” and “name”) about the new communi
 
 ###List communities
 
-Provides a list of the communities of a domain (by default the SocIoTal domain). The user will be identified only with a community-token provided by the platform (it doesn’t need to be related to a concrete community). 
+Provides a list of the communities of a domain (by default the SocIoTal domain). The user will be identified only with a Community-Token provided by the platform (it doesn’t need to be related to a concrete community). 
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -485,7 +485,7 @@ The response provides a list of the available communities in the domain. It is p
 
 ###List available roles
 
-List a set of roles to be applied to users when adding them to a community. The user will be identified only with a community-token provided by the platform (it doesn’t need to be related to a concrete community). 
+List a set of roles to be applied to users when adding them to a community. The user will be identified only with a Community-Token provided by the platform (it doesn’t need to be related to a concrete community). 
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -540,7 +540,7 @@ Currently, only “member” and “owner” roles are being interpreted by the 
 
 ###Assign a role
 
-This functionality adds a user to a community by assigning them the role to play within the community. Only an owner of the community is able to add a user to the community, and they will use their community-token of the community as a header of the request. 
+This functionality adds a user to a community by assigning them the role to play within the community. Only an owner of the community is able to add a user to the community, and they will use their Community-Token of the community as a header of the request. 
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -589,7 +589,7 @@ The response provides information about the community, the domain, the user and 
 
 ###List users
 
-Lists users within a community and their corresponding roles. The community will be specified by the Community-token heading the request, since this operation only can be done by a user belonging to the community. 
+Lists users within a community and their corresponding roles. The community will be specified by the Community-Token heading the request, since this operation only can be done by a user belonging to the community. 
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -631,7 +631,7 @@ The response is a json containing an array of objects presenting the users (“i
 
 ###Revoke a role 
 
-Removes a user from a community. This is an action that can be only performed by the owner of the community (a role “owner” belonging to the referenced community is required), so the community-token for the heading will be the one from the owner (or an owner)  of the community.
+Removes a user from a community. This is an action that can be only performed by the owner of the community (a role “owner” belonging to the referenced community is required), so the Community-Token for the heading will be the one from the owner (or an owner)  of the community.
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
@@ -658,7 +658,7 @@ Response (example):
 
 ###autoRemove from a community
 
-The revoke role function allows the owner of a community to remove a user from the community, but if users want to remove themselves from a community they will be able to autoremove themselves from the community through this function. You must have in mind that if the user to be removed is the owner of the community, the community will remain without an owner, so most of the actions will not be performed by other users (unless the community had more than one owner). The request doesn’t require a body and the user and the community is obtained by the community-token of the user within the correspondent community.
+The revoke role function allows the owner of a community to remove a user from the community, but if users want to remove themselves from a community they will be able to autoremove themselves from the community through this function. You must have in mind that if the user to be removed is the owner of the community, the community will remain without an owner, so most of the actions will not be performed by other users (unless the community had more than one owner). The request doesn’t require a body and the user and the community is obtained by the Community-Token of the user within the correspondent community.
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
