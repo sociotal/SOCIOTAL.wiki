@@ -1,4 +1,4 @@
-The Group Manager functional component of the SocIoTal security framework is based on the use of the Ciphertext-Policy Attribute-Based Encryption (CP-ABE) cryptographic scheme, in order to enable a secure data sharing mechanism with groups of entities (i.e. communities or bubbles of smart objects).
+The Group Manager functional component of the SocIoTal security framework is based on the use of the Ciphertext-Policy Attribute-Based Encryption (CP-ABE) cryptographic scheme, in order to enable a secure data sharing mechanism with groups of entities (i.e. communities or bubbles of smart objects). The CP-ABE library is based on X and jpbc.
 
 ##  Group Manager Server (Attribute Authority)
 
