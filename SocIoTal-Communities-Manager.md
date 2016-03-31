@@ -205,6 +205,25 @@ Response (example):
 ```
 The response is a json with two main fields: the token information and the community token itself. At the example it can be identified the method with which the token has been requested (user’s password). Also it is provided the date when the token has been requested (“issued_at”) and when it will expired (“expires_at”). Also it is provided information about the user (“id”, “name” and “domain”), the community (“id”, “name” and “domain”), and the role the user plays within the community (“id” and “name”). 
 
+###Request a token (by tokenUUID)
+This call allows to obtain a token by using the tokenUUID. The response will provide a new token that will not extend the duration of the token provided in the request, but it will expand the scope of the token. For example, with this method it can be obtained a token which is valid for more than one community.  
+```
+SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
+POST                /SocIoTal_COMM_V1/TOKEN/request
+HEADERS             
+                    Content-type       application/json
+```
+
+Payload (example):
+```
+{
+"tokenUUID":"1f9a7a27bac7462f83c2684d025da1ff",
+"domainName":"SocIoTal",
+"communityName":"88a99ccd-be0a-4db7-af79-d35adcb9650b"
+}
+```
+
+
 ###Simple token request (by userName)
 
 This call is a short version of the calls presented before and it has been designed for devices that wants to avoid processing the response. The required payload is the same than the call presented before, but the response will return only the “Community-Token” as plain text. 
