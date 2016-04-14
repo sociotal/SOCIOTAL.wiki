@@ -36,11 +36,11 @@ The application requires a proper certificate signed by the CA. The certificate 
 
 Idemix cryptographic library requires the recipient (the client user) to share the same Idemix system parameters and group parameters with the Issuer Server. These parameters are public and accessible by two configuration files. The android client is already configured to read from these two files to perform the cryptographic operations required in the issuance and proving Idemix operations.
 
-SYSTEM_PARAM_LOCATION = "http://sociotal.inf.um.es/idemix/files/sp.xml";
+SYSTEM_PARAM_LOCATION = "http://host:port/idemix/files/sp.xml";
 
-GROUP_PARAM_LOCATION = "http://sociotal.inf.um.es/idemix/files/gp.xml";
+GROUP_PARAM_LOCATION = "http://host:port/idemix/files/gp.xml";
 
-The issuer public key location is available at: ISSUER_PUBLIC_KEY_LOCATION = "http://sociotal.inf.um.es/idemix/files/ipk.xml";
+The issuer public key location is available at: ISSUER_PUBLIC_KEY_LOCATION = "http://host:port/idemix/files/ipk.xml";
 
 
 The SocIoTal IdM relies on the Idemix cryptographic library v2.3.0. For further information about Idemix and the library, please, refer to: http://www.zurich.ibm.com/idemix/downloads.html
@@ -99,7 +99,7 @@ Simple usage example in Android:
 
                     //Validate Proof of having the credential (full credential values verification)
 
-                    test = IdemixManager.getInstance().verifyProof("http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "cred_test1a.bin", "someRandomName");
+                    test = IdemixManager.getInstance().verifyProof("http://host:port/idemix/files/proofspecuser1.xml", "cred_test1a.bin", "someRandomName");
                     System.out.println("Is valid the credential? " + test);
 
 
@@ -107,7 +107,7 @@ Simple usage example in Android:
                     //Get Capability Token
                     CapabilityManager.initialize(getApplicationContext());
                     IdemixManager.getInstance().setServiceURL(Constants.CAP_MANAGER_END_POINT);
-                    Object token = CapabilityManager.getInstance().getCapabilityToken("http://sociotal.inf.um.es/idemix/files/proofspecuser1.xml", "someRandomName", "cred_test1a.bin", "humidity", "GET", "device1");
+                    Object token = CapabilityManager.getInstance().getCapabilityToken("http://host:port/idemix/files/proofspecuser1.xml", "someRandomName", "cred_test1a.bin", "humidity", "GET", "device1");
                     System.out.println("the obtained token" + token);
 
 
@@ -125,15 +125,15 @@ The Issuer server is a web application implemented with Java servlets and XML-RP
 The Issuer requires of a Web container like Apache Tomcat. The Tomcat must be configured to trust the CA.
 The Issuer server is release as a java war application that has to be deployed in the /webapps folder of the Tomcat server for its installation.
 
-The Issuer is deployed in the University of Murcia http://sociotal.inf.um.es/idemix. It implements an XML-RPC server accessible by HTTPs that can be invoked at https://socital.inf.um.es:8443/idemix/xmlrpc.
+The Issuer is deployed in the University of Murcia http://host:port/idemix. It implements an XML-RPC server accessible by HTTPs that can be invoked at https://host:8443/idemix/xmlrpc.
 The Issuer requires client authentication with a valid certificate signed by the CA.
-Idemix provides an XML schema to define the structure of the credential to be issued by the Issuer. During the issuance protocol, the client must specify the particular credential specification that wants to obtain from the Issuer. That is, the identity attributes that are going to be included in the credential issued by the Issuer. The SocIoTal Issuer provides a predefined set of credential specifications, which are available at http://sociotal.inf.um.es/idemix/files/.
+Idemix provides an XML schema to define the structure of the credential to be issued by the Issuer. During the issuance protocol, the client must specify the particular credential specification that wants to obtain from the Issuer. That is, the identity attributes that are going to be included in the credential issued by the Issuer. The SocIoTal Issuer provides a predefined set of credential specifications, which are available at http://host:port/idemix/files/.
 
 The following snipped of code shows an Idemix credential structure example, with 10 identity attributes:
  
     <CredentialStructure xmlns="http://www.zurich.ibm.com/security/idemix/credentialStructure" xsi:schemaLocation="http://www.zurich.ibm.com/security/idemix/credentialStructure ./xsd/CredentialStructure.xsd">
     <References>
-        <IssuerPublicKey>http://sociotal.inf.um.es/idemix/files/ipk.xml</IssuerPublicKey>
+        <IssuerPublicKey>http://host:port/idemix/files/ipk.xml</IssuerPublicKey>
     </References>
     <Attributes>
         <Attribute issuanceMode="known" name="Id" type="string"/>
@@ -189,7 +189,7 @@ It receives as input an Idemix cryptographic message which has been computed pre
 The verifier server is a web application based on XML-RPC that allows validating partial identities, i.e. validate Idemix proofs related to an Idemix credential obtained from the Issuer server.
 Idemix requires agreeing a particular proof specification, between the client and the Verifier. In other words, both entities must agree on a specific structure of the partial identity, with the attributes from the full credential that are going to be shown and verified in the verification process.
  
-The proof specification is described following the Idemix ProofSpec XML schema. The SocIoTal provides a predefined set of credential specifications, which are available at http://sociotal.inf.um.es/idemix/files/. An example of a proof specification for the credential structure defined in Listing 1 is shown in Listing 2. As can be seen the proof specification is linked to a credential structure and contains, among other information, the values of the client attributes which are going to be demonstrated to the Verifier. Proof Specification example for partial structure identity definition:
+The proof specification is described following the Idemix ProofSpec XML schema. The SocIoTal provides a predefined set of credential specifications, which are available at http://host:port/idemix/files/. An example of a proof specification for the credential structure defined in Listing 1 is shown in Listing 2. As can be seen the proof specification is linked to a credential structure and contains, among other information, the values of the client attributes which are going to be demonstrated to the Verifier. Proof Specification example for partial structure identity definition:
 
 
     <ProofSpec xmlns="http://www.zurich.ibm.com/security/idemix"
@@ -211,7 +211,7 @@ The proof specification is described following the Idemix ProofSpec XML schema. 
 
        <Specification>
           <Credentials>
-             <Credential name="someRandomName" credStruct="http://sociotal.inf.um.es/idemix/file/usercredstruct.xml">
+             <Credential name="someRandomName" credStruct="http://host:port/idemix/file/usercredstruct.xml">
                 <Attribute name="Id">id1</Attribute>
                 <Attribute name="NickName">id2</Attribute>
                 <Attribute name="FirstName">id3</Attribute>
@@ -451,6 +451,6 @@ These attributes could be extended.
 
 Three important aspects of this instance are:
 
-* It is deployed at the http://sociotalkeyrock.inf.um.es and the port is 35357. Both parameters could be changed.
+* It is deployed at the host and the port could be changed.
 * It is required the usage of the admin account to make use of the SCIM interface provided by this IdM. Thus, to obtain the password-token for the admin user, contact with Jorge Bernal (UMU) jorgebernal at um.es. This token will be included in the headers of the requests to KeyRock (X-Auth-Token header).
 * The SCIM interface is compatible with the current Identity API v3, i.e., entities created by the former can be consulted by the latter and vice versa.
