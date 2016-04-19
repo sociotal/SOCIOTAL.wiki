@@ -466,7 +466,13 @@ Payload (example):
 ```
 {
 "description":"Alice neighborhoud",
-"communityName": "AliceNeighborhoud"
+"communityName": "AliceNeighborhoud",
+"contact":{
+   "email01":"alice@test.com"
+   },
+"extraData":{
+   "extradesc":"Extra description of Alice neighborhoud"
+   }
 }
 ```
 
@@ -546,6 +552,45 @@ Response (example):
 }
 ```
 The response provides a list of the available communities in the domain. It is provided the id, description and name of each community, with the domain and domain_id. 
+
+###Get Community Info
+Once you have checked the communities list, if you need more information about a concrete community you can use the getCommunity function. Within the body you have to include the community name or the communityID, and within the headers you will have to include a Community-Token from a community within the same domain.
+
+```
+SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
+GET                 /SocIoTal_COMM_V1/COMMUNITIES/getCommunity
+HEADERS             
+                    Content-type       application/json
+                    Community-Token    community-token
+```
+
+Payload (example):
+```
+{
+    "communityID" : "fd0949c52a9042fe839e665898f98080"
+}
+```
+Response (example):
+
+{
+  "Community": {
+    "id": "fd0949c52a9042fe839e665898f98080",
+    "enabled": true,
+    "description": "Alice neighborhoud",
+    "name": "AliceNeighborhoud",
+    "domain_id": "c43a3df1e0f74480b38158b09ebf0b56",
+    "owner": {
+      "id": "88a99ccd-be0a-4db7-af79-d35adcb9650b",
+      "userName": "Alice"
+    },
+    "extraData": {
+      "extradesc": "Extra description of Alice neighborhoud"
+    },
+    "contact": {
+      "email01": "alice@test.com"
+    }
+  }
+}
 
 ###List available roles
 
