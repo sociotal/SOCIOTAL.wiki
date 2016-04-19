@@ -571,7 +571,7 @@ Payload (example):
 }
 ```
 Response (example):
-
+```
 {
   "Community": {
     "id": "fd0949c52a9042fe839e665898f98080",
@@ -591,7 +591,7 @@ Response (example):
     }
   }
 }
-
+```
 ###List available roles
 
 List a set of roles to be applied to users when adding them to a community. The user will be identified only with a Community-Token provided by the platform (it doesn’t need to be related to a concrete community). In the following example, Alice request a list of the available roles and she uses the Community-Token e515bb7ba9724270bec11a8b68de0fbf.
