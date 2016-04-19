@@ -6,7 +6,7 @@ The following @IP and PORT will be available for testing purposes:
 
 SocIoTal_CM_V2_IP =  193.144.201.50
 
-PORT = 3500
+PORT = 3570
 
 ## NGSI9 API
 Oriented to Manage Context Entities: define, register, modify, discover and subscribe context entities and their attributes. It can be seen as a **Context Entities Directory** (or a resource directory), providing info about the entities registered and their set of attributes but not attribute values.
