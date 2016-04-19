@@ -16,7 +16,7 @@ The following @IP and PORT will be available for testing purposes:
 
 SocIoTal_CoMM_IP = 193.144.201.50  
 
-PORT = 3500 
+PORT = 3570 
 
 ###Register a user
 
@@ -554,7 +554,8 @@ Response (example):
 The response provides a list of the available communities in the domain. It is provided the id, description and name of each community, with the domain and domain_id. 
 
 ###Get Community Info
-Once you have checked the communities list, if you need more information about a concrete community you can use the getCommunity function. Within the body you have to include the community name or the communityID, and within the headers you will have to include a Community-Token from a community within the same domain.
+This function allows to obtain further information about a concrete community by the community Name or the community ID.
+Within the body it will be defined the community name or the communityID, and within the headers there will be included a Community-Token from a community within the same domain of the requested community.
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
