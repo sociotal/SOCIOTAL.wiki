@@ -43,7 +43,7 @@ The library of the Group Manager Client can be used on Android devices, and the 
 		/************************/
 		//String identity = "other_university";
 		String identity = "umu";
-		String IP_attribute_authority = "sociotal.inf.um.es";
+		String IP_attribute_authority = "aa_ip";
 		GroupSharingKey cpabekey = gm.requestSharingKey(identity, IP_attribute_authority);
 		
 		/************************/
