@@ -443,7 +443,7 @@ Response (example):
       "code": "200"
     },
     "contextElement": {
-      "id": "7f040755d6de465ea5d15f6795e48cea:SocIoTal:IoTWeek:WeatherStation:Dev_001",
+      "id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
       "attributes": [{
         "name": "AmbientTemperature",
         "value": "",
