@@ -1171,81 +1171,82 @@ Error Messages (status codes)
 Response (example):
 ```
 {
-	"errorCode": {
-		"details": "Count: 1",
-		"reasonPhrase": "OK",
-		"code": "200"
-	},
-	"contextResponses": [{
-		"statusCode": {
-			"reasonPhrase": "OK",
-			"code": "200"
-		},
-		"contextElement": {
-			"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
-			"attributes": [{
-				"name": "AmbientTemperature",
-				"value": "25.44",
-				"type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
-				"metadatas": [{
-					"name": "DateTimeStamp",
-					"value": "20141030T113343Z",
-					"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
-				},
-				{
-					"name": "Unit",
-					"value": "celsius",
-					"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
-				},
-				{
-					"name": "accuracy",
-					"value": "0,5",
-					"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
-				},
-                                                                     {
-					"name": "DataDescription",
-					"value": "float",
-					"type": "http://sensorml.com/ont/swe/property/DataDescription"
-				}]
-			},
-			{
-				"name": "HumidityValue",
-				"value": "59",
-				"type": "http://sensorml.com/ont/swe/property/HumidityValue",
-				"metadatas": [{
-					"name": "DateTimeStamp",
-					"value": "20141030T113343Z",
-					"type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
-				},
-				{
-					"name": "Unit",
-					"value": "percentage",
-					"type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
-				},
-				{
-					"name": "accuracy",
-					"value": "1",
-					"type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
-				},
-                                                                     {
-					"name": "DataDescription",
-					"value": "integer",
-					"type": "http://sensorml.com/ont/swe/property/DataDescription"
-				}]
-			},
-			{
-				"name": "Location",
-				"value": "43.472057, -3.800156",
-				"type": "http://sensorml.com/ont/swe/property/Location",
-				"metadatas": [{
-					"name": "WorldGeographicReferenceSystem",
-					"value": "WSG84",
-					"type": "http://sensorml.com/ont/swe/property/WorldGeographicReferenceSystem"
-				}]
-			}],
-			"type": "urn:x-org:sociotal:resource:device", 
-			"isPattern": "false"
-		}
-	}]
+  "errorCode": {
+    "details": "Count: 1",
+    "reasonPhrase": "OK",
+    "code": "200"
+  },
+  "contextResponses": [{
+    "statusCode": {
+      "reasonPhrase": "OK",
+      "code": "200"
+    },
+    "contextElement": {
+      "id": "SocIoTal:IoTWeek:WeatherStation:Dev_001",
+      "attributes": [{
+        "name": "AmbientTemperature",
+        "value": "25.44",
+        "type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+        "metadatas": [{
+          "name": "DateTimeStamp",
+          "value": "20141030T113343Z",
+          "type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+        }, {
+          "name": "Unit",
+          "value": "celsius",
+          "type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+        }, {
+          "name": "accuracy",
+          "value": "0,5",
+          "type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+        }, {
+          "name": "DataDescription",
+          "value": "float",
+          "type": "http://sensorml.com/ont/swe/property/DataDescription"
+        }]
+      }, {
+        "name": "HumidityValue",
+        "value": "59",
+        "type": "http://sensorml.com/ont/swe/property/HumidityValue",
+        "metadatas": [{
+          "name": "DateTimeStamp",
+          "value": "20141030T113343Z",
+          "type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+        }, {
+          "name": "Unit",
+          "value": "percentage",
+          "type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+        }, {
+          "name": "accuracy",
+          "value": "1",
+          "type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+        }, {
+          "name": "DataDescription",
+          "value": "integer",
+          "type": "http://sensorml.com/ont/swe/property/DataDescription"
+        }]
+      }, {
+        "name": "Location",
+        "value": "43.472057, -3.800156",
+        "type": "http://sensorml.com/ont/swe/property/Location",
+        "metadatas": [{
+          "name": "WorldGeographicReferenceSystem",
+          "value": "WSG84",
+          "type": "http://sensorml.com/ont/swe/property/WorldGeographicReferenceSystem"
+        }]
+      }, {
+        "name": "owner",
+        "value": "be54ac16-5a6f-413f-9e73-6c29b236924a",
+        "type": "identitier:UUID"
+      }, {
+        "name": "update",
+        "value": "restricted",
+        "type": "text"
+      }],
+      "type": "urn:x-org:sociotal:resource:device",
+      "isPattern": "false"
+    }
+  }]
 }
+
 ```
