@@ -29,7 +29,7 @@ HEADERS
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
-                    Community-Token    *community-token*                  
+                    Community-Token    **community-token**                  
 ```
 
 Payload (example):
