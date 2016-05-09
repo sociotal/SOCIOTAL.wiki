@@ -29,7 +29,7 @@ HEADERS
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
-                    Community-Token    community-token key                  
+                    Community-Token    community-token value                  
 ```
 
 Payload (example):
@@ -128,12 +128,13 @@ Using ORION Context Broker when implementing SocIoTal Context Manager (centraliz
 Allows the synchronous discovery of Context Entities previously registered, providing access to their context structure (entities’ ID, set of attributes and providing applications).
 
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI9_API/discoverContextAvailability
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI9_API/discoverContextAvailability
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -164,7 +165,7 @@ Here you can use the "isPattern" field in "true" and perform slightly more compl
 {
 	"contextRegistrationResponses": [{
 		"contextRegistration": {
-			"providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
+			"providingApplication": "http://SocIoTal_CM_V3_IP:PORT/SocIoTal_CM_REST_V3/NGSI10_API"
 			"attributes": [{
 				"isDomain": "false",
 				"name": "AmbientTemperature",
@@ -205,12 +206,13 @@ Payload (example):
 ###subscribeContextAvailability
 Allows the asynchronous discovery of the potential set of context entities belonging to an identified type and/or providing desired attributes. This is, by using this method, we will could receive (by POST method) an asynchronous notification (to the “reference” registered callback function) when a new entity is added to SocIoTal group (or an existing one changes), when a new device appears or when a new “AmbientTemperature” attribute is added (by a new entity or an existing one). Also, different options can be combined, in order to subscribe e.g. to devices registered within SocIoTal and providing “AmbientTemperature” information.
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI9_API/subscribeContextAvailability
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI9_API/subscribeContextAvailability
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -221,7 +223,7 @@ Payload (example):
 		"id": "SocIoTal.*"
 	}],
 	"attributes": ["AmbientTemperature", "HumidityValue"],
-	"reference": "http://SocIoTal_CM_V2_IP:PORT/Callback_Apps/Listeners/LogWriterFile", //Add your listeners
+	"reference": "http://SocIoTal_CM_V3_IP:PORT/Callback_Apps/Listeners/LogWriterFile", //Add your listeners
 	"duration": "P1M"
 }
 ```
@@ -255,12 +257,13 @@ Response example:
 ###unsubscribeContextAvailability
 Just deletes an existing subscription to discover Context Information. The payload will only contain the “subscriptionId” returned by the “subscribeContextAvailability” method.
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI9_API/unsubscribeContextAvailability
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI9_API/unsubscribeContextAvailability
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -284,12 +287,13 @@ Error Messages (status codes):
 ###updateContextAvailabilitySubscription
 This method updates an existing context availability subscription (performed using NGSI9 “subscribeContextAvailability). The request includes, in its payload, the “subscriptionId” element that identifies the subscription to modify and the set of elements to be updated:
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI9_API/updateContextAvailabilitySubscription
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI9_API/updateContextAvailabilitySubscription
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -349,12 +353,13 @@ If the entity described through “type” and “id” elements does not exist,
 If the entity pointed already exists, it will add all the new attributes specified in the JSON payload to the entity context. No checking of any value included in the attribute elements is initially performed, so temperatures like “-10000 ºC” or “hot” could be added as context values.
 
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI10_API/updateContext
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/updateContext
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -427,6 +432,84 @@ Payload (example):
 	}],
 	"updateAction": "APPEND"
 }
+```
+Response (example):
+
+```
+{
+  "contextResponses": [{
+    "statusCode": {
+      "reasonPhrase": "OK",
+      "code": "200"
+    },
+    "contextElement": {
+      "id": "7f040755d6de465ea5d15f6795e48cea:SocIoTal:IoTWeek:WeatherStation:Dev_001",
+      "attributes": [{
+        "name": "AmbientTemperature",
+        "value": "",
+        "type": "http://sensorml.com/ont/swe/property/AmbientTemperature",
+        "metadatas": [{
+          "name": "DateTimeStamp",
+          "value": "20141030T113343Z",
+          "type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+        }, {
+          "name": "Unit",
+          "value": "celsius",
+          "type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+        }, {
+          "name": "accuracy",
+          "value": "0,5",
+          "type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+        }, {
+          "name": "DataDescription",
+          "value": "float",
+          "type": "http://sensorml.com/ont/swe/property/DataDescription"
+        }]
+      }, {
+        "name": "HumidityValue",
+        "value": "",
+        "type": "http://sensorml.com/ont/swe/property/HumidityValue",
+        "metadatas": [{
+          "name": "DateTimeStamp",
+          "value": "20141030T113343Z",
+          "type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+        }, {
+          "name": "Unit",
+          "value": "percentage",
+          "type": "http://purl.oclc.org/NET/ssnx/qu/qu#Unit"
+        }, {
+          "name": "accuracy",
+          "value": "1",
+          "type": "http://sensorml.com/ont/swe/property/QuantitativeAttributeAccuracy"
+        }, {
+          "name": "DataDescription",
+          "value": "integer",
+          "type": "http://sensorml.com/ont/swe/property/DataDescription"
+        }]
+      }, {
+        "name": "Location",
+        "value": "",
+        "type": "http://sensorml.com/ont/swe/property/Location",
+        "metadatas": [{
+          "name": "WorldGeographicReferenceSystem",
+          "value": "WSG84",
+          "type": "http://sensorml.com/ont/swe/property/WorldGeographicReferenceSystem"
+        }]
+      }, {
+        "name": "owner",
+        "value": "",
+        "type": "identitier:UUID"
+      }, {
+        "name": "update",
+        "value": "",
+        "type": "text"
+      }],
+      "type": "urn:x-org:sociotal:resource:device",
+      "isPattern": "false"
+    }
+  }]
+}
+
 ```
 
 Error Messages (status codes):
