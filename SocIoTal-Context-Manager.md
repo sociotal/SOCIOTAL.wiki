@@ -620,12 +620,13 @@ Payload (example):
 #####"updateAction": "UPDATE"
 The Update Action “UPDATE” will put in the existing context of the pointed entity the last value (removing the previous one) measured for the attribute (or list of attributes) specified in the payload, as well as updates the associated metadata (if proceeds).
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI10_API/updateContext
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/updateContext
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -682,12 +683,13 @@ DELETE value is used to:
 -	Delete and attribute (and its associated metadata) of a given entity, pointing the selected attribute (or list of attributes) in the payload (but not including the attribute value nor the metadata specified).
 -	Delete a whole context entity, by passing no attributes in the payload, only the type, isPattern and id elements.
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI10_API/updateContext
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/updateContext
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -722,12 +724,13 @@ Error Messages (status codes):
 ###queryContext
 Retrieval of Context Information. The requestor can specify restrictions on returned Context Information and perform context searching. The standard response includes all the attributes belonging to the given entities with their current values. An empty attributes element in the request will return all the attributes of the entity. If you include an actual list of attributes (e.g. “AmbientTemperature”) only that are retrieved. A powerful feature (based on functionalities provided by Orion Context Broker) is that a regular expression for the entity ID can be used. For example, all SocIoTal Weather Stations context information could be retrieved by using “SocIoTal:IoTWeek:WeatherStation:.*” as “id” and “true” as “isPattern” elements. In the case that a list of context entities are required, a “limit” param can be included, so the response will be limited to the first “n” hits. 
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI10_API/queryContext?limit=1
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/queryContext?limit=1
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -806,12 +809,13 @@ According to NGSI10 specification, this method provides asynchronous retrieval o
 -	ONCHANGE: provides a notification every time a change in the specified context attributes happens
 -	ONVALUE (currently not implemented)
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI10_API/subscribeContext
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/subscribeContext
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload **ONCHANGE** (example):
 ```
@@ -821,7 +825,7 @@ Payload **ONCHANGE** (example):
 		"isPattern": "false",
 		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001"
 	}],
-	"reference": "http://SocIoTal_CM_V2_IP:PORT/Callback_Apps/Listeners/LogWriterFile", //please write here your reference listener
+	"reference": "http://SocIoTal_CM_V3_IP:PORT/Callback_Apps/Listeners/LogWriterFile", //please write here your reference listener
 	"duration": "P1M",
 	"notifyConditions": [{
 		"type": "ONCHANGE",
@@ -839,7 +843,7 @@ Payload **ONTIMEINTERVAL** (example):
 		"id": "SocIoTal:IoTWeek:WeatherStation:Dev_001"
 	}],
 	"attributes": ["HumidityValue"],
-	"reference": "http://SocIoTal_CM_V2_IP:PORT/Callback_Apps/Listeners/LogWriterFile", //please write here your reference listener
+	"reference": "http://SocIoTal_CM_V3_IP:PORT/Callback_Apps/Listeners/LogWriterFile", //please write here your reference listener
 	"duration": "P1M",
 	"notifyConditions": [{
 		"type": "ONTIMEINTERVAL",
@@ -884,12 +888,13 @@ The response given by the SocIoTal context manager will include the subscription
 This method deletes the context subscription pointed by the “subscriptionId” element of the payload.
 
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI10_API/unsubscribeContext
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/unsubscribeContext
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -915,12 +920,13 @@ Error Messages (status codes):
 Subscriptions can be updated using this NGSI10 updateContextSubscription method. The request includes a subscriptionId that identifies the subscription to modify, and the actual update payload, including the new values of the subscription the requester would like to change. 
 
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI10_API/updateContextSubscription
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/updateContextSubscription
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload [ONCHANGE] **e.g. changes the duration, the attribute triggering the notification and the throttling**
 ```
@@ -980,12 +986,13 @@ In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of
 ###createContextEntity
 This method creates an entity and registers it through both NGSI9 and NGSI10.The "entity" element describes the entity for both NGSI0 and NGSI10. The "attributes" element describes the information about entity's attributes needed to perform the registration in NGSI9 (name and type) and NGSI10 (name, type and value). Finally, the "duration" and the "providingApplication" are provided in order to serve this info to NGSI9. If the duration is not provided a default value of PT24H is set. 
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/EXTENDED/createContextEntity
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+POST                /SocIoTal_CM_REST_V3/EXTENDED/createContextEntity
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Payload (example):
 ```
@@ -1056,7 +1063,7 @@ Payload (example):
 		}]
 	}],
 	"duration": "PT1H",
-    "providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
+    "providingApplication": "http://SocIoTal_CM_V3_IP:PORT/SocIoTal_CM_REST_V3/NGSI10_API"
 }
 ```
 Error Messages (status codes)
@@ -1082,12 +1089,13 @@ Response (example):
 ###deleteContextEntity
 This method deletes an entity in NGSI9 and/or NGSI10. The "id" will be the responsible to identify the entity to be deleted in NGSI10. On the other hand, the "registrationId" will point the entity to be deleted in NGSI9 and it can be obtained from the response when registering the entity through NGSI9 or using the extended method "createContextEntity". 
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-DELETE              /SocIoTal_CM_REST_V2/EXTENDED/deleteContextEntity
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+DELETE              /SocIoTal_CM_REST_V3/EXTENDED/deleteContextEntity
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 
 Payload (example)
@@ -1136,16 +1144,17 @@ Response (example)
 ###queryContext by entityID
 Retrieval of Context Information. This method (not NGSI native) will retrieve the whole current context of the Entity ID passed as an http parameter.
 ```
-SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-GET                 /SocIoTal_CM_REST_V2/EXTENDED/queryContext/Entity_ID
+SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
+GET                 /SocIoTal_CM_REST_V3/EXTENDED/queryContext/Entity_ID
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    community-token value 
 ``` 
 Call example: 
 ```
-IP:PORT/SocIoTal_CM_REST_V2/EXTENDED/queryContext/SocIoTal:IoTWeek:WeatherStation:Dev_001
+IP:PORT/SocIoTal_CM_REST_V3/EXTENDED/queryContext/SocIoTal:IoTWeek:WeatherStation:Dev_001
 ```
 
 Error Messages (status codes)
