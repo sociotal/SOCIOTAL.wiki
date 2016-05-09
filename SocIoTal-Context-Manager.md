@@ -980,7 +980,7 @@ The following fields can be modified:
 ##Extended methods
 In addition to the pure NGSI9 and 10 interfaces, SocIoTal CM implements a set of extended functionalities to facilitate the use of its features. SocIoTal CM’s Extended methods API is represented by the URI:
 ```
-/SocIoTal_CM_REST_V2/EXTENDED/{method}
+/SocIoTal_CM_REST_V3/EXTENDED/{method}
 ```
 
 ###createContextEntity
