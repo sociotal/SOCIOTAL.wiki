@@ -6,7 +6,7 @@ SocIoTal Context Manager (SCM) will provide a standard REST API OMA compliant, i
 
 The following @IP and PORT will be available for testing purposes:
 
-SocIoTal_CM_V2_IP =  193.144.201.50
+SocIoTal_CM_V3_IP =  193.144.201.50
 
 PORT = 3570
 
