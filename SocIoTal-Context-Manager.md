@@ -24,11 +24,12 @@ SocIoTal Context Manager NGSI9 API is represented by the URI:
 Register NEW Context Entities or UPDATE existing ones, including their attribute names and availability. This should be the first operation to be performed when creating a new Context Entity.
 ```
 SocIoTal SERVER     SocIoTal_CM_V2_IP:PORT  
-POST                /SocIoTal_CM_REST_V2/NGSI9_API/registerContext
+POST                /SocIoTal_CM_REST_V3/NGSI9_API/registerContext
 HEADERS             
                     Content-type       application/json
                     Accept             application/json
                     Capability-token   [JSON file/text including SocIoTal Capability token]
+                    Community-Token    _community-token _                    
 ```
 
 Payload (example):
@@ -55,7 +56,7 @@ Payload (example):
 			"isDomain": "false",
 			"type": "http://sensorml.com/ont/swe/property/Location"
 		}],
-		"providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
+		"providingApplication": "http://SocIoTal_CM_V3_IP:PORT/SocIoTal_CM_REST_V3/NGSI10_API"
 	}],
 	"duration": "P1M"
 }
@@ -109,7 +110,7 @@ The registrationId provides a unique reference to the registration. It is used f
 			"isDomain": "false",
 			"type": "http://sensorml.com/ont/swe/property/Location"
 		}],
-		"providingApplication": "http://SocIoTal_CM_V2_IP:PORT/SocIoTal_CM_REST_V2/NGSI10_API"
+		"providingApplication": "http://SocIoTal_CM_V3_IP:PORT/SocIoTal_CM_REST_V3/NGSI10_API"
 	}],
 	"duration": "PT1H",
 	"registrationId": "549304a81860a3e2039f5ae4"
