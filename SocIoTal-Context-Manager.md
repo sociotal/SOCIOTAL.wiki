@@ -338,7 +338,7 @@ The following fields can be updated:
 Oriented to Manage (get, update, discover and subscribe) Context Information. SocIoTal CM’s NGSI10 API is represented by the URI:
 
 ```
-/SocIoTal_CM_REST_V2/NGSI10_API/{method}
+/SocIoTal_CM_REST_V3/NGSI10_API/{method}
 ```
 
 ###updateContext
