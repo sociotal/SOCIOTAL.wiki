@@ -4,6 +4,9 @@
 
 SocIoTal Context Manager (SCM) will provide a standard REST API OMA compliant, implementing both NGSI9 and NGSI10 to gain access to context information and manage context entities. SCM implements authentication support and PEP (Policy Enforcement Point) functionalities based on the SocIoTal Capability Token developed within SocIoTal project.
 
+The SCM is complemented with the SocIoTal Communities Manager, which provides a set of functionalities to create and manage groups of users and resources as well as controlling the access to these groups (info available in REF). 
+The first step to use the SocIoTal tools is to create a user (through the REF call available in REF). By default, a private community will be created for that user. Once the registration has been completed the user will be able to create new communities and register new resources into the platform. To register a new context entity in SCM, they will have to specify the community it will belong to. The user have three options when selecting a community: the private community, a new one created by the user or to which they belongs, or the default one (default community to which everyone has access to). Depending the selection they will have to add the corresponding token as a header in the calls of the SCM to point the chosen community. These tokens can be obtained through the corresponding call to the SocIoTal Communities Manager API. The token will relate the user with the community and their role within the community. In case of “Default Community” no Community-Token is required.
+
 The following @IP and PORT will be available for testing purposes:
 
 SocIoTal_CM_V3_IP =  193.144.201.50
@@ -351,6 +354,8 @@ Update Context NGSI10 method provides 3 main functionalities (specified through 
 If the entity described through “type” and “id” elements does not exist, the given entity (a NEW contextElement) with the set of attributes (context) specified in the JSON payload will be created, included the values also given in the request.
 
 If the entity pointed already exists, it will add all the new attributes specified in the JSON payload to the entity context. No checking of any value included in the attribute elements is initially performed, so temperatures like “-10000 ºC” or “hot” could be added as context values.
+
+When a user registers a resource adding the Community-Token header, the platform will automatically add and manage two new attributes to the entity: “owner” and “update”. The “owner” attribute will specify the userID of the user who has registered the resource, and will be extracted first form the attached Community-Token or, in second choice, from the AuthTokenID header. If no authentication token is attached to the request, the “none” value will be set and all users will be able to update any of its attributes and even delete the context entity. The owner value can be later changed by the owner to point other user. The “update” attribute will describe who will be able to update the resource, if the value is “restricted” only the owner will be able to update it, if it is “open” everyone belonging to the community will be able to update the resource. This value is set by default to “restricted” and can only be changed to “open” by the owner. 
 
 ```
 SocIoTal SERVER     SocIoTal_CM_V3_IP:PORT  
