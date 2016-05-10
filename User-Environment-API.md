@@ -273,7 +273,7 @@ URL Params:
 Return the data stored in the channel of all the Channels belonging to a user.
 
 ```
-GET /channels?access_token=AUTH_TOKEN
+GET /channels/:channelId?access_token=AUTH_TOKEN&limit=2&skip=0
 
 URL Params:
 	limit: the number of elements requested
