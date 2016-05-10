@@ -267,6 +267,59 @@ URL Params:
 |401 Unauthorized | AUTH_TOKEN missing or not valid|
 
 
+***
+
+### getChannelData
+Return the data stored in the channel of all the Channels belonging to a user.
+
+```
+GET /channels?access_token=AUTH_TOKEN
+
+URL Params:
+	limit: the number of elements requested
+	skip: from which element the data should be returned
+```
+
+**RESPONSE (example)**:
+
+```javascript
+{
+  "results": [
+    {
+      "_id": "5731b6bbb432bf744f0c8fd5",
+      "valid": true,
+      "unit": "",
+      "value": "1785",
+      "data_type": "Atmospheric_CO2",
+      "request_type": "read",
+      "date_created": "2016-05-10T10:23:55.907Z"
+    },
+    {
+      "_id": "5731b6bbb432bf744f0c8fd4",
+      "valid": true,
+      "unit": "",
+      "value": "1011.7",
+      "data_type": "Atmospheric_Pressure",
+      "request_type": "read",
+      "date_created": "2016-05-10T10:23:55.905Z"
+    }
+  ],
+  "_metadata": {
+    "totalCount": 76,
+    "limit": 2,
+    "skip": 0
+  }
+}
+```
+
+
+**STATUS CODES and ERROR MESSAGES**
+
+|Status Code   | Message/additional info |
+|-----------:|:-------------------------|
+|200 Ok     | Valid request|
+|401 Unauthorized | AUTH_TOKEN missing or not valid|
+        
 
 ***
 ##Process Modelling: Composition API
