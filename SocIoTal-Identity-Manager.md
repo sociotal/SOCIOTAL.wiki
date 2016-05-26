@@ -66,48 +66,91 @@ Simple usage example in Android:
 
     
 
-             //Before making any test be sure you have a proper client keystore containing a certificate signed by a CA (which must be trusted by the Issuer Server).
-             // Then set the proper values in the Constants class.
-             // Nonetheless, the API provides default values for testing purposes targeting to the provided test certificate
+             /////////////////////////////////////////////////
+                    // INITIALIZATION
+                    // Before making any test make sure you have set the proper values in the Constants class.
+                    // Nonetheless, the API provides default values of the SOCIOTAL deployment for testing purposes
+                    ////////////////////////////////////////////////////
 
+                    //Second parameters tells the IdemixManager that it is being instantiated in library mode
+                    IdemixManager.initialize(getApplicationContext(), Boolean.TRUE);
 
-                    //Initialize the system properties, the manager, the client and the service
-                    IdemixManager.initialize(getApplicationContext());
-
-                    //copy the CA cert and the clientkeystore files from the android raw directory to the sdcard
+                    //copy the CA cert from the android raw directory to the sdcard, from where is loaded
                     IdemixManager.getInstance().getConfig().copyResourceFileToSdCard(R.raw.ca);
-                    IdemixManager.getInstance().getConfig().copyResourceFileToSdCard(R.raw.clientkeystore);
 
-
-                    XMLRPCSecureClient client = new XMLRPCSecureClient(Constants.ISSUER_END_POINT);
+                    XMLRPCSecureClient client = new XMLRPCSecureClient(Constants.getISSUER_END_POINT());
                     IdemixSecureXMLRPCService idemixService = new IdemixSecureXMLRPCService(client);
                     IdemixManager.getInstance().setIdemixService(idemixService);
 
-                    //In the near future entity attributes will be managed in the database and synchronized with the KeyRock IdM,
-                    //in the meanwhile you can set entity attributes values of a predefined Java Enum, using the UserData class
-                    UserData.NICK_NAME.setValue("jorgebernal");
-                    UserData.EMAIL.setValue("email@email.com");
+                    Constants.ISSUER_ADDRESS = "xxxxxxxxxxx";
+                    Constants.ISSUER_PORT = "8443";
 
 
 
-                    //Get Idemix Credential
+                    /////////////////////////////////////////////////
+                    //GET USER ATTRIBUTES FROM KEYROCK.
+                    // The keyrock authentication service is provided by the Issuer entity. Thus, although the authentication end-point
+                    // is different from the issuer-end-point the address/port are the same
+                    // ////////////////////////////////////
+                    IdemixManager.getInstance().setServiceURL(Constants.getISSUER_AUTHN_SERVICE_END_POINT());
+                    String tokenId = KeyRockManager.getInstance().authenticate("username", "userpass");
+                    Map<String, EntityAttribute> attributeMap = KeyRockManager.getInstance().getEntityAttributes(tokenId);
+
+
+
+
+                    ////////////////////////////////////
+                    //GET IDEMIX CREDENTIAL, using all the attributes obtained from Keyrock. Notice that the Issuer will
+                    // check that attributes included in the requested credential match the attributes in Keyrock
+                    ////////////////////////////////////////////
+
+                    IdemixManager.getInstance().setServiceURL(Constants.getISSUER_END_POINT());
                     CredentialManager.initialize(getApplicationContext(), IdemixManager.getInstance().getConfig());
-                    Values values = CredentialManager.getInstance().getCredentialValues(Constants.USER_CRED_STRUCTURE);
-                    Boolean test = IdemixManager.getInstance().issuanceCredential(Constants.USER_CRED_STRUCTURE, values, "cred_test1a.bin");
+                    Values values = CredentialManager.getInstance().getCredentialValues(attributeMap);
+
+                    Boolean test = IdemixManager.getInstance().issuanceCredential(Constants.getUSER_CRED_STRUCTURE(), values, "cred_test1a.bin");
                     System.out.println("Result from Issuer server: " + test);
 
 
-                    //Validate Proof of having the credential (full credential values verification)
 
-                    test = IdemixManager.getInstance().verifyProof("http://host:port/idemix/files/proofspecuser1.xml", "cred_test1a.bin", "someRandomName");
+                    ///////////////////////////////
+                    // CREATE and VALIDATE a partial identity (i.e. idemix proof), containig all attributes from the credential
+                    //////////////////////////////
+                    List<Attribute> attributes = CredentialManager.getInstance().getAttributeList(attributeMap);
+                    List<Attribute> selectedAttributes =new ArrayList<>();
+
+                    for (Attribute a:attributes){ //we are going to create and verify a partial identity, that is going to contain only the "id" attribute among the ones of the credential
+                        if (a.getName().equals("id"))
+                            selectedAttributes.add(a);
+                    }
+
+                    //creates the idemix proof (i.e. the partial identity)
+                    String credentialName="usercredential";
+                    String credentialBinaryFile="cred_test1a.bin";
+
+                    ProofSpec proofSpec = IdemixManager.getInstance().createSimpleProof(Constants.getUSER_CRED_STRUCTURE(),credentialName, attributes, selectedAttributes);
+                    HashMap<String, CommitmentOpening> commitment = CredentialManager.getInstance().getCommitmentOpeningUser(proofSpec, selectedAttributes);
+
+                    Constants.VERIFIER_ADDRESS = "XXXXXXXX";
+                    Constants.VERIFIER_PORT = "8443";
+                    IdemixManager.getInstance().setServiceURL(Constants.getVERIFIER_END_POINT());
+
+                    //verifies the partial identity of having the credential (full credential values verification)
+                    test = IdemixManager.getInstance().verifyProof(proofSpec, credentialName, credentialBinaryFile,commitment);
                     System.out.println("Is valid the credential? " + test);
 
 
 
+                    ///////////////////////////////
                     //Get Capability Token
+                    ////////////////////////////////
+
+                    Constants.CAP_MANAGER_ADDRESS = "XXXXXXXXXX";
+                    Constants.CAP_MANAGER_PORT = "8443";
+
                     CapabilityManager.initialize(getApplicationContext());
-                    IdemixManager.getInstance().setServiceURL(Constants.CAP_MANAGER_END_POINT);
-                    Object token = CapabilityManager.getInstance().getCapabilityToken("http://host:port/idemix/files/proofspecuser1.xml", "someRandomName", "cred_test1a.bin", "humidity", "GET", "device1");
+                    IdemixManager.getInstance().setServiceURL(Constants.getCAP_MANAGER_END_POINT());
+                    Object token = CapabilityManager.getInstance().getCapabilityToken(proofSpec, credentialName, credentialBinaryFile, commitment, "GET", "device1");
                     System.out.println("the obtained token" + token);
 
 
@@ -129,37 +172,43 @@ The Issuer is deployed in the University of Murcia http://host:port/idemix. It i
 The Issuer requires client authentication with a valid certificate signed by the CA.
 Idemix provides an XML schema to define the structure of the credential to be issued by the Issuer. During the issuance protocol, the client must specify the particular credential specification that wants to obtain from the Issuer. That is, the identity attributes that are going to be included in the credential issued by the Issuer. The SocIoTal Issuer provides a predefined set of credential specifications, which are available at http://host:port/idemix/files/.
 
-The following snipped of code shows an Idemix credential structure example, with 10 identity attributes:
+The following snipped of code shows an Idemix credential structure example, with 13 identity attributes, corresponding to the 13 attributes supported by our Keyrock instance:
  
     <CredentialStructure xmlns="http://www.zurich.ibm.com/security/idemix/credentialStructure" xsi:schemaLocation="http://www.zurich.ibm.com/security/idemix/credentialStructure ./xsd/CredentialStructure.xsd">
     <References>
         <IssuerPublicKey>http://host:port/idemix/files/ipk.xml</IssuerPublicKey>
     </References>
     <Attributes>
-        <Attribute issuanceMode="known" name="Id" type="string"/>
-        <Attribute issuanceMode="known" name="NickName" type="string"/>
-        <Attribute issuanceMode="known" name="FirstName" type="string"/>
-        <Attribute issuanceMode="known" name="LastName" type="string"/>
-        <Attribute issuanceMode="known" name="NationalIdNumber" type="string"/>
-        <Attribute issuanceMode="known" name="Email" type="string"/>
-        <Attribute issuanceMode="known" name="Address" type="string"/>
-        <Attribute issuanceMode="known" name="PostalCode" type="int"/>
-        <Attribute issuanceMode="known" name="Country" type="string"/>
-        <Attribute issuanceMode="known" name="PhoneNumber" type="int"/>
+         <Attribute issuanceMode="known" name="id" type="string"/>
+        <Attribute issuanceMode="known" name="userName" type="string"/>
+        <Attribute issuanceMode="known" name="domain_id" type="string"/>
+        <Attribute issuanceMode="known" name="name" type="string"/>
+        <Attribute issuanceMode="known" name="active" type="string"/>
+        <Attribute issuanceMode="known" name="email" type="string"/>
+        <Attribute issuanceMode="known" name="nickName" type="string"/>
+        <Attribute issuanceMode="known" name="country" type="string"/>
+        <Attribute issuanceMode="known" name="locality" type="string"/>
+        <Attribute issuanceMode="known" name="postalCode" type="string"/>
+        <Attribute issuanceMode="known" name="streetAddress" type="string"/>
+        <Attribute issuanceMode="known" name="department" type="string"/>
+        <Attribute issuanceMode="known" name="organization" type="string"/>
     </Attributes>
     <Features/>
     <Implementation>
         <AttributeOrder>
-            <Attribute name="Id">1</Attribute>
-            <Attribute name="NickName">2</Attribute>
-            <Attribute name="FirstName">3</Attribute>
-            <Attribute name="LastName">4</Attribute>
-            <Attribute name="NationalIdNumber">5</Attribute>
-            <Attribute name="Email">6</Attribute>
-            <Attribute name="Address">7</Attribute>
-            <Attribute name="PostalCode">8</Attribute>
-            <Attribute name="Country">9</Attribute>
-            <Attribute name="PhoneNumber">10</Attribute>
+             <Attribute name="id">1</Attribute>
+            <Attribute name="userName">2</Attribute>
+            <Attribute name="domain_id">3</Attribute>
+            <Attribute name="name">4</Attribute>
+            <Attribute name="active">5</Attribute>
+            <Attribute name="email">6</Attribute>
+            <Attribute name="nickName">7</Attribute>
+            <Attribute name="country">8</Attribute>
+            <Attribute name="locality">9</Attribute>
+            <Attribute name="postalCode">10</Attribute>
+            <Attribute name="streetAddress">11</Attribute>
+            <Attribute name="department">12</Attribute>
+            <Attribute name="organization">13</Attribute>
         </AttributeOrder>
     </Implementation>
      </CredentialStructure>
