@@ -36,7 +36,7 @@ It should be noticed the previous stage is only required in case the Capability 
 ### Capability Client library
   
 To make use of the Capability Client library, below, a summary of such steps is also provided:
-* To use the library in your application, it is required to import the libs folder that is provided in the repository
+* To use the library in your application, it is required to import the libs folder that is provided in the repository, as well as the certificates folder (certs_sociotal) for HTTPS communications.
 
 Below, a summary of the Capability Client API is provided. 
 * **Settings** (String keystore_file, String certs_folder, String [] trustedCerts, String capability_tokens_folder, 
@@ -156,10 +156,11 @@ In addition, for the sake of clarity, a brief description of each field is provi
 * **Not After** (na). It represents the time after which the token must not be accepted.
 
 ### Capability Evaluator library
-The library of the Capability Evaluator for evaluating capability tokens. This library is already used by the SocIoTal Context Manager to deny or permit the access to an entity.
+The library of the Capability Evaluator for evaluating capability tokens. This library is already used by the SocIoTal Context Manager to deny or permit the access to an entity. In case you are using your own HTTPS or CoAPS server you can use this library independently. For a description of the API: 
 
-### Capability Evaluator
-This class is used by the Capability Verifier to evaluate a capability token. In case you are using your own HTTPS or CoAPS server you can use this library independently. For a description of the API: 
+* **CapabilityEvaluator ** (String certsFolder, String certKeyRock, String keyrockpassword, String keyRockIP, String keyRockPort). It build a CapabilityEvaluator instance specifying the certificates folder path, the name of the KeyRock's certificate, the KeyRock's password, and the IP address and port of it. 
+
+* CapabilityVerifierCode **evaluateCapabilityToken** (String capability_token, String signature, String cm_uri, String payload, String token_id, String client_id). It evaluates a capability token for the specified NGSI action (from cm_uri or payload depending on the NGSI action method) and entity (from cm_uri or payload depending on the NGSI action method). Optionally, it can use the signature, token_id and client_id parameters depending on the access if done with certificates or not. 
 
 #### Example
 
