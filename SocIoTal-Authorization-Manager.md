@@ -1,13 +1,13 @@
 The SocIoTal access control system is designed as a combination of different authorization technologies and tools in order to enable a suitable solution for IoT environments. Such system is based on the use of XACML access control policies, which are employed to generate authorization credentials in the form of capability tokens. Then, such tokens are used by smart objects to get access to services being provided by other IoT entities. 
 
-The design and implementation of this system have been realized through the convergence of technologies, and adapted to be integrated with other SocIoTal components. On the one hand, it has been integrated with the FI-WARE IdM, so authorization decisions are based on the identity attributes that are stored in the Keyrock IdM instance. On the other hand, part of this system is integrated in the SocIoTal Context Manager, which is also responsible for evaluating capability tokens to allow or not a specific NGSI action over a certain entity. Furthermore, it has been adapted to SocIoTal scenarios enabling the process to be carried out directly (by using user certificates) and through the Web User Environment without the need of such certificates.
+The design and implementation of this system have been realized through the convergence of technologies, and adapted to be integrated with other SocIoTal components. On the one hand, it has been integrated with the FI-WARE IdM, so authorization decisions are based on the identity attributes that are stored in the Keyrock IdM instance. On the other hand, part of this system is integrated in the SocIoTal Context Manager, which is also responsible for evaluating capability tokens to allow or not a specific NGSI action over a certain entity. Furthermore, it has been adapted to SocIoTal scenarios enabling the process to be carried out directly and through the Web User Environment without the need of certificates.
 
 The SocIoTal Authorization scenario consists of the following main entities:
 
 * **Capability Client**. It is a HTTPS client, which is intended to making request to the Capability Manager to obtain capability tokens, which are used to get access to resources hosted by other devices.
 * **Capability Evaluator**. It is a library intended to evaluate capability tokens. Such evaluation is based on the action and device being requested and the use of KeyRock authentication credentials. 
 * **Capability Manager**. It is a HTTPS server accepting requests for capability tokens generation. Additionally, this entity acts as a HTTP client requesting authorization decisions to the Policy Decision Point.
-* **Policy Decision Point (PDP)**. It is a HTTP server based on XACML and node.js. It accepts JSON-encoded XACML requests, which are attached into HTTP requests within the body. The PDP is contacted by the Capability Manager before generating a capability token for the Capability Client.
+* **Policy Decision Point (PDP)**. It is a HTTPS server based on XACML. It accepts  XACML requests, which are attached into HTTP requests within the body. The PDP is contacted by the Capability Manager before generating a capability token for the Capability Client.
 * **Policy Administration Point (PAP)**.
 It is the entity responsible for managing the access control policies. It provides the functionality so users can define XACML policies in user-friendly way. The PAP has a GUI to facilitate the generation of XACML policies. 
 
@@ -31,7 +31,7 @@ Taking into account the core entities of the process, the basic flow of the SocI
 It should be noticed the previous stage is only required in case the Capability Client does not possess a capability token for the resource and action specified. Regarding the use of capability tokens to get access an entity within the SocIoTal Context Manager, the flow is:
 
 1. The Capability Client issues a HTTPS request to the Context Manager. This request contains the entity and the NGSI action, as well as the capability token previously obtained. Furthermore, it contained the cliendID and authTokenID that were previously used for getting the capability token
-1. Then, the Context Manager, through the use of the Capability Evaluator library, carries out the evaluation and returns a response according the capability token evaluation.
+1. Then, the Context Manager, through the use of the Capability Evaluator library, carries out the evaluation and returns a response according the capability token evaluation. This process involves a request to the KeyRock IdM to validate the user's authentication.
 
 ### Capability Client library
   
@@ -39,17 +39,20 @@ To make use of the Capability Client library, below, a summary of such steps is 
 * To use the library in your application, it is required to import the libs folder that is provided in the repository
 
 Below, a summary of the Capability Client API is provided. 
-* CapabilityToken **ownToken**(String coap_http_method, String resource_uri). This method checks if the capability client already has a capability token for the action and resource being specified.
+* **Settings** (String keystore_file, String certs_folder, String [] trustedCerts, String capability_tokens_folder, 
+		String keystore_password, boolean cert_authentication, boolean useDelegation). It build a Settings object to configue the a HTTPSCapabilityClient instance.
 
-* CapabilityToken **requestCapabilityToken**(File keystore, String coap_http_method, String resource_uri, String ipCapabilityManager). It requests a capability token for a specific action and resource to the Capability Manager.
+* **HTTPSCapabilityClient** (Settings settings). It builds a HTTPSCapabilityClient instance through the use of the Settings object.
 
-* CapabilityToken **requestCapabilityToken**(String keystore, String coap_http_method, String resource_uri, String ipCapabilityManager). It requests a capability token for a specific action and resource to the Capability Manager.
+* CapabilityToken **ownToken**(NGSI_ACTION action, String entiy). This method checks if the capability client already has a capability token for the NGSI action and entity being specified.
 
-* boolean **tokenIsValid**(CapabilityToken capability_token). This method checks if a capability token is valid (if it is no expired)
+* CapabilityToken **requestCapabilityToken**(String user_id, String token_id, NGSI_ACTION ngsi_action, String entity, String ipCapabilityManager). It requests a capability token for a specific NGSI action and entity to the Capability Manager. It includes the userID and the tokenID (that can be obtained with the SocIoTal IdM API to validate authentication).
 
-* String **getAccess**(CapabilityToken token, File keystore, String coap_http_method, String resource_uri, String payload). It makes a CoAP request to perform a specific action on a particular resource, by making use of capability token. It returns the payload of the response received from the Capability Verifier component.
+* boolean **tokenIsValid**(). This method checks if a capability token is valid (if it is no expired)
 
-* String **getAccess**(CapabilityToken token, String keystore, String coap_http_method, String resource_uri, String payload). It makes a CoAPS request to perform a specific action on a particular resource, by making use of capability token t returns the payload of the response received from the Capability Verifier component.
+* **HTTPSContextManagerClient** (Settings settings). It builds a HTTPSContextManagerClient instance through the use of the Settings object.
+
+* String **getAccess** (CapabilityToken token, String cm_uri, String payload, String client_id, String token_id, String comm_id).  It makes a HTTPS request to the Context Manager to perform a specific action (identified in the cm_uri parameter) on a particular entity (identified in the cm_uri or payload depending on the NGSI method being used), by making use of a capability token. It returns an answer from the Context Manager.
 
 #### Examples
 ##### Capability Client example
