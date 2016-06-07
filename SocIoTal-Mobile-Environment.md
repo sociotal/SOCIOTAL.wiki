@@ -21,6 +21,6 @@ Requirements:
 You can generate you own qr code with your content on different websites, e.g.
 http://www.qr-code-generator.com/
 
-
+The executable .apk for the Android platform could be downloaded from the main repository at https://github.com/sociotal/SOCIOTAL/blob/master/sociotal-mobenv.apk
 
 
