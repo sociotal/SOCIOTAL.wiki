@@ -5,15 +5,15 @@ The Android mobile application is the extension of the SocIoTal user environment
  
 Adding device to the user's environment workspace can be one by scanning QR code with mobile app. QR code can be generated manually by the user and should contain JSON fields, e.g.:
 
-{
-    "sociotal_id": "SocIoTal:Sensor:Alcohol:detector:Dev_003",
-    "context": "MyDefualtContext",
-    "title": "Alcohol sensor",
-    "unit": "boolean",
-    "description": "Public Alcohol detector",
-    "tags": "alchol, public",
-    "channel_type": "SocIoTalChannel"
-}
+`{`
+    `"sociotal_id": "SocIoTal:Sensor:Alcohol:detector:Dev_003",`
+    `"context": "MyDefualtContext",`
+    `"title": "Alcohol sensor",`
+    `"unit": "boolean",`
+    `"description": "Public Alcohol detector",`
+    `"tags": "alchol, public",`
+    `"channel_type": "SocIoTalChannel"`
+`}`
 
 Requirements:
 * Device must be registered first in the Context Manager. 
