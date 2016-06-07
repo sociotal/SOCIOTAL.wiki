@@ -1,5 +1,5 @@
 # F2F Interactions API
-The following subsections provide the specification for the REST communication with SocIoTal Context Manager in order to query or update information related to F2F interactions.
+The following subsections provide the specification for the REST communication with SocIoTal Context Manager in order to query or update information related to F2F interactions. The executable .apk for the Android platform could be downloaded from the main repository at https://github.com/sociotal/SOCIOTAL/blob/master/sociotal-f2fenabler.apk
 
 
 ## Query F2F interaction Information
