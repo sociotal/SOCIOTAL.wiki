@@ -21,6 +21,13 @@ Requirements:
 You can generate you own qr code with your content on different websites, e.g.
 http://www.qr-code-generator.com/
 
+After scanning QR code the device is added to the user's workspace and is accessible from the list of channels.
+![](http://www.image-share.com/upload/3261/218m.jpg" alt="image jpg 3261-218)
+
+Device (channel) can be deleted, latest values can be obtained on click and user could set triggers on the web environment that are then sent as a push messages to the user's device.
+
+![](http://www.image-share.com/ijpg-3261-222.html)
+
+![](http://www.image-share.com/ijpg-3261-223.html)
+
 The executable .apk for the Android platform could be downloaded from the main repository at https://github.com/sociotal/SOCIOTAL/blob/master/sociotal-mobenv.apk
-
-
