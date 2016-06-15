@@ -3,7 +3,7 @@ The Android mobile application is the extension of the SocIoTal user environment
 * receiving alerts generated using triggers from web environment
 * reading last device values 
  
-Adding device to the user's environment workspace can be one by scanning QR code with mobile app. QR code can be generated manually by the user and should contain JSON fields, e.g.:
+Adding device to the user's environment workspace can be done by scanning QR code with mobile app. QR code can be generated manually by the user and should contain JSON fields, e.g.:
 
 `{`
     `"sociotal_id": "SocIoTal:Sensor:Alcohol:detector:Dev_003",`
