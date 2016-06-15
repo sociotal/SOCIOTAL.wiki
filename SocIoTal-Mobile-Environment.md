@@ -33,4 +33,6 @@ Device (channel) can be deleted, latest values can be obtained on click and user
 When a condition is met, push message with custom text is sent to the user's device
 
 <a href="http://tinypic.com?ref=21onevp" target="_blank"><img src="http://i64.tinypic.com/21onevp.jpg" border="0" alt="Image and video hosting by TinyPic"></a>
+
+
 The executable .apk for the Android platform could be downloaded from the main repository at https://github.com/sociotal/SOCIOTAL/blob/master/sociotal-mobenv.apk
