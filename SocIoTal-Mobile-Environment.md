@@ -15,6 +15,8 @@ Adding device to the user's environment workspace can be one by scanning QR code
     `"channel_type": "SocIoTalChannel"`
 `}`
 
+<a href="http://tinypic.com?ref=35ceu5g" target="_blank"><img src="http://i67.tinypic.com/35ceu5g.png" border="0" alt="Image and video hosting by TinyPic"></a>
+
 Requirements:
 * Device must be registered first in the Context Manager.
 * QR code must contain JSON with all fields from example above. 
