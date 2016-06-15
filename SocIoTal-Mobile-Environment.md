@@ -16,7 +16,8 @@ Adding device to the user's environment workspace can be one by scanning QR code
 `}`
 
 Requirements:
-* Device must be registered first in the Context Manager. 
+* Device must be registered first in the Context Manager.
+* QR code must contain JSON with all fields from example above. 
 
 You can generate you own qr code with your content on different websites, e.g.
 http://www.qr-code-generator.com/
