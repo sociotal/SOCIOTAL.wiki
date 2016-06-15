@@ -23,7 +23,7 @@ You can generate you own qr code with your content on different websites, e.g.
 http://www.qr-code-generator.com/
 
 After scanning QR code the device is added to the user's workspace and is accessible from the list of channels.
-![](http://www.image-share.com/upload/3261/218m.jpg" alt="image jpg 3261-218)
+<a href="http://tinypic.com?ref=e8juw0" target="_blank"><img src="http://i64.tinypic.com/e8juw0.jpg" border="0" alt="Image and video hosting by TinyPic"></a>
 
 Device (channel) can be deleted, latest values can be obtained on click and user could set triggers on the web environment that are then sent as a push messages to the user's device.
 
