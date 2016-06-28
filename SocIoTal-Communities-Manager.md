@@ -25,7 +25,7 @@ The users and the private communities will be defined by names and ids. The user
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
-PUT                 /SocIoTal_COMM_V1/USERS/registerUser
+POST                /SocIoTal_COMM_V1/USERS/addUser
 HEADERS             
                     Content-type       application/json
 
