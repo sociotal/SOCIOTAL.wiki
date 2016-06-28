@@ -559,7 +559,7 @@ Within the body it will be defined the community name or the communityID, and wi
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
-GET                 /SocIoTal_COMM_V1/COMMUNITIES/getCommunity
+POST                /SocIoTal_COMM_V1/COMMUNITIES/getCommunity
 HEADERS             
                     Content-type       application/json
                     Community-Token    community-token
