@@ -335,7 +335,7 @@ This functionality will allow the requester to get information about a user by p
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
-GET                 /SocIoTal_COMM_V1/USERS/getUserInfo/userID
+GET                 /SocIoTal_COMM_V1/USERS/getUserInfobyID/userID
 HEADERS             
                     Content-type       application/json
                     Community-Token    community-token
