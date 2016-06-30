@@ -456,7 +456,7 @@ Creates a community and assigns the “owner” role to the user which has reque
 
 ```
 SocIoTal SERVER     SocIoTal_CoMM_IP:PORT  
-PUT                 /SocIoTal_COMM_V1/COMMUNITIES/create
+POST                /SocIoTal_COMM_V1/COMMUNITIES/create
 HEADERS             
                     Content-type       application/json
                     Community-Token    community-token
