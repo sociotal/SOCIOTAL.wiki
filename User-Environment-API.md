@@ -56,7 +56,7 @@ HEADERS:
 
 ```javascript
 { 
- "channel_type": "GenericDeviceChannel",
+ "channel_type": "DebugChannel",
  "title": "MyTemperature",
  "context": "bed room",
  "unit": "centigrade",
@@ -110,7 +110,7 @@ HEADERS:
 
 ```javascript
 { 
- "channel_type": "GenericDeviceChannel",
+ "channel_type": "DebugChannel",
  "title": "MyTemperature",
  "context": "bed room",
  "unit": "centigrade",
