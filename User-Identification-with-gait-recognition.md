@@ -84,50 +84,6 @@ Payload:
 
 Response JSON:
 ```
-{
-    "contextResponses": [
-        {
-            "statusCode": {
-                "reasonPhrase": "OK",
-                "code": "200"
-            },
-            "contextElement": {
-                "type": "urn:x-org:sociotal:resource:device",
-                "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
-                "isPattern": "false",
-                "attributes": [
-                    {
-                        "type": "boolean",
-                        "value": "",
-                        "metadatas": [
-                            {
-                                "type": "http://sensorml.com/ont/swe/property/pseudonym",
-                                "value": "Kostas MacBook Pro",
-                                "name": "DiscoveredDevice"
-                            },
-                            {
-                                "type": "string",
-                                "value": "PUBLIC",
-                                "name": "SocialRelation"
-                            },
-                            {
-                                "type": "http://sensorml.com/ont/swe/property/DateTimeStamp",
-                                "value": "20150330T125957Z",
-                                "name": "DateTimeStamp"
-                            },
-                            {
-                                "type": "http://sensorml.com/ont/swe/property/Location",
-                                "value": "12.34567, -12.34567",
-                                "name": "Location"
-                            }
-                        ],
-                        "name": "F2FInteraction"
-                    }
-                ]
-            }
-        }
-    ]
-}
 ```
 
 ### “updateAction”: “UPDATE”
@@ -142,93 +98,10 @@ HEADERS
 ```
 Payload:
 ```
-{
-    "contextElements": [
-        {
-            "type": "urn:x-org:sociotal:resource:device",
-            "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
-            "attributes": [
-                {
-                    "type": "boolean",
-                    "value": "false",
-                    "metadatas": [
-                        {
-                            "type": "http://sensorml.com/ont/swe/property/pseudonym",
-                            "value": "Kostas MacBook Pro",
-                            "name": "DiscoveredDevice"
-                        },
-                        {
-                            "type": "string",
-                            "value": "PUBLIC",
-                            "name": "SocialRelation"
-                        },
-                        {
-                            "type": "http://sensorml.com/ont/swe/property/DateTimeStamp",
-                            "value": "20150330T130017Z",
-                            "name": "DateTimeStamp"
-                        },
-                        {
-                            "type": "http://sensorml.com/ont/swe/property/Location",
-                            "value": "12.34567, -12.34567",
-                            "name": "Location"
-                        }
-                    ],
-                    "name": "F2FInteraction"
-                }
-            ],
-            "isPattern": "false"
-        }
-    ],
-    "updateAction": "UPDATE"
-}
 ```
 
 Response JSON:
 ```
-{
-    "contextResponses": [
-        {
-            "statusCode": {
-                "reasonPhrase": "OK",
-                "code": "200"
-            },
-            "contextElement": {
-                "type": "urn:x-org:sociotal:resource:device",
-                "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
-                "isPattern": "false",
-                "attributes": [
-                    {
-                        "type": "boolean",
-                        "value": "",
-                        "metadatas": [
-                            {
-                                "type": "http://sensorml.com/ont/swe/property/pseudonym",
-                                "value": "Kostas MacBook Pro",
-                                "name": "DiscoveredDevice"
-                            },
-                            {
-                                "type": "string",
-                                "value": "PUBLIC",
-                                "name": "SocialRelation"
-                            },
-                            {
-                                "type": "http://sensorml.com/ont/swe/property/DateTimeStamp",
-                                "value": "20150330T130017Z",
-                                "name": "DateTimeStamp"
-                            },
-                            {
-                                "type": "http://sensorml.com/ont/swe/property/Location",
-                                "value": "12.34567, -12.34567",
-                                "name": "Location"
-                            }
-                        ],
-                        "name": "F2FInteraction"
-                    }
-                ]
-            }
-        }
-    ]
-}
 ```
 
 ### “updateAction”: “DELETE”
@@ -244,93 +117,10 @@ HEADERS
 
 Payload:
 ```
-{
-    "contextElements": [
-        {
-            "type": "",
-            "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_003",
-            "attributes": [
-                {
-                    "type": "boolean",
-                    "value": "false",
-                    "metadatas": [
-                        {
-                            "type": "http://sensorml.com/ont/swe/property/pseudonym",
-                            "value": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_004",
-                            "name": "DiscoveredDevice"
-                        },
-                        {
-                            "type": "string",
-                            "value": "SOCIAL",
-                            "name": "SocialRelation"
-                        },
-                        {
-                            "type": "http://sensorml.com/ont/swe/property/DateTimeStamp",
-                            "value": "20150330T201213Z",
-                            "name": "Timestamp"
-                        },
-                        {
-                            "type": "http://sensorml.com/ont/swe/property/Location",
-                            "value": "12.34567, -12.34567",
-                            "name": "Location"
-                        }
-                    ],
-                    "name": "F2FInteraction"
-                }
-            ],
-            "isPattern": "false"
-        }
-    ],
-    "updateAction": "DELETE"
-}
 ```
 
 Response JSON:
 ```
-{    
-"contextResponses": [
-        {
-            "statusCode": {
-                "reasonPhrase": "OK",
-                "code": "200"
-            },
-            "contextElement": {
-                "type": "",
-                "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_003",
-                "isPattern": "false",
-                "attributes": [
-                    {
-                        "type": "boolean",
-                        "value": "",
-                        "metadatas": [
-                            {
-                                "type": "http://sensorml.com/ont/swe/property/pseudonym",
-                                "value": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_004",
-                                "name": "DiscoveredDevice"
-                            },
-                            {
-                                "type": "string",
-                                "value": "SOCIAL",
-                                "name": "SocialRelation"
-                            },
-                            {
-                                "type": "http://sensorml.com/ont/swe/property/DateTimeStamp",
-                                "value": "20150330T201223Z",
-                                "name": "Timestamp"
-                            },
-                            {
-                                "type": "http://sensorml.com/ont/swe/property/Location",
-                                "value": "12.34567, -12.34567",
-                                "name": "Location"
-                            }
-                        ],
-                        "name": "F2FInteraction"
-                    }
-                ]
-            }
-        }
-    ]
-}
 ```
 
 ## Query gait recognition for a specific entity ID (i.e. device)
