@@ -168,12 +168,61 @@ HEADERS
                     Accept           application/json
 ```
 
+Payload:
+```
+{"entities":[
+    {"type":"",
+     "isPattern":"false",
+     "id":"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222"
+    }
+  ],
+"attributes":["PhoneUser"]
+}
+```
 Call
 ```
-http://xxx.xxx.xxx.xxx:xxxxx/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/SocIoTal:UNIS:SmartphoneContext:VirtualSmartpho
-neContext_002
+http://xxx.xxx.xxx.xxx:xxxxx/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002
 ```
 
 Response JSON:
-
-
+```
+{
+  "errorCode": {
+    "details": "Count: 1",
+    "reasonPhrase": "OK",
+    "code": "200"
+  },
+  "contextResponses": [
+    {
+      "statusCode": {
+        "reasonPhrase": "OK",
+        "code": "200"
+      },
+      "contextElement": {
+        "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222",
+        "attributes": [
+          {
+            "name": "PhoneUser",
+            "value": "true",
+            "type": "boolean",
+            "metadatas": [
+              {
+                "name": "DateTimeStamp",
+                "value": "20150330T125957Z",
+                "type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+              },
+              {
+                "name": "Location",
+                "value": "12.34567, -12.34567",
+                "type": "http://sensorml.com/ont/swe/property/Location"
+              }
+            ]
+          }
+        ],
+        "type": "urn:x-org:sociotal:resource:device",
+        "isPattern": "false"
+      }
+    }
+  ]
+}
+```
