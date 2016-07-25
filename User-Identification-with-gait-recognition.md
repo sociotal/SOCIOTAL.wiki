@@ -14,3 +14,27 @@ During the testing phase 30 second samples of the user's walking pattern are col
 
 The gait recognition app uses REST communication with the SocIoTal Context Manager in order to query or update information related to user identification. The API is based on that of the face-to-face enabler. The executable .apk for the Android platform can be downloaded from the main repository.
 
+# Query Gait recognition information
+
+A user's current gait recognition status can be retrieved by Context Manager. Each retrieved entity consists of one attribute:
+
+* "name":"PhoneUser"
+* "value":
+* "type":"boolean"
+
+## Query gait recognition for a specific entity ID (i.e. device)
+
+```
+SocIoTal SERVER     xxx.xxx.xxx.xxx:xxxxx
+GET                 /SocIoTal_Context_UC_REST/NGSI10_API/queryContext/Entity_ID
+HEADERS             
+                    Content-type     application/json
+                    Accept           application/json
+```
+
+
+
+
+
+
+
