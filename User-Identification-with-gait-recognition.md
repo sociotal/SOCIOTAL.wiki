@@ -133,6 +133,35 @@ HEADERS
 ```
 Payload:
 ```
+{
+    "contextElements": [
+        {
+            "type": "urn:x-org:sociotal:resource:device",
+            "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222",
+            "attributes": [
+                {
+                    "type": "boolean",
+                    "value": "false",
+                    "metadatas": [
+                        {
+                            "type": "http://sensorml.com/ont/swe/property/DateTimeStamp",
+                            "value": "20150330T130017Z",
+                            "name": "DateTimeStamp"
+                        },
+                        {
+                            "type": "http://sensorml.com/ont/swe/property/Location",
+                            "value": "12.34567, -12.34567",
+                            "name": "Location"
+                        }
+                    ],
+                    "name": "PhoneUser"
+                }
+            ],
+            "isPattern": "false"
+        }
+    ],
+    "updateAction": "UPDATE"
+}
 ```
 
 Response JSON:
