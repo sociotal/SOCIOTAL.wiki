@@ -46,22 +46,12 @@ Payload:
     "contextElements": [
         {
             "type": "urn:x-org:sociotal:resource:device",
-            "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
+            "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222",
             "attributes": [
                 {
                     "type": "boolean",
-                    "value": "false",
+                    "value": "true",
                     "metadatas": [
-                        {
-                            "type": "http://sensorml.com/ont/swe/property/pseudonym",
-                            "value": "Kostas MacBook Pro",
-                            "name": "DiscoveredDevice"
-                        },
-                        {
-                            "type": "string",
-                            "value": "PUBLIC",
-                            "name": "SocialRelation"
-                        },
                         {
                             "type": "http://sensorml.com/ont/swe/property/DateTimeStamp",
                             "value": "20150330T125957Z",
@@ -73,18 +63,61 @@ Payload:
                             "name": "Location"
                         }
                     ],
-                    "name": "F2FInteraction"
+                    "name": "PhoneUser"
                 }
             ],
             "isPattern": "false"
         }
     ],
     "updateAction": "APPEND"
-}
-```
+}```
 
 Response JSON:
 ```
+{
+  "contextResponses": [
+    {
+      "statusCode": {
+        "reasonPhrase": "OK",
+        "code": "200"
+      },
+      "contextElement": {
+        "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222",
+        "attributes": [
+          {
+            "name": "PhoneUser",
+            "value": "",
+            "type": "boolean",
+            "metadatas": [
+              {
+                "name": "DateTimeStamp",
+                "value": "20150330T125957Z",
+                "type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+              },
+              {
+                "name": "Location",
+                "value": "12.34567, -12.34567",
+                "type": "http://sensorml.com/ont/swe/property/Location"
+              }
+            ]
+          },
+          {
+            "name": "owner",
+            "value": "",
+            "type": "identitier:UUID"
+          },
+          {
+            "name": "update",
+            "value": "",
+            "type": "text"
+          }
+        ],
+        "type": "urn:x-org:sociotal:resource:device",
+        "isPattern": "false"
+      }
+    }
+  ]
+}
 ```
 
 ### “updateAction”: “UPDATE”
