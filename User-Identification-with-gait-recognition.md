@@ -270,6 +270,45 @@ neContext_002
 
 Response JSON:
 ```
+{
+  "errorCode": {
+    "details": "Count: 1",
+    "reasonPhrase": "OK",
+    "code": "200"
+  },
+  "contextResponses": [
+    {
+      "statusCode": {
+        "reasonPhrase": "OK",
+        "code": "200"
+      },
+      "contextElement": {
+        "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222",
+        "attributes": [
+          {
+            "name": "PhoneUser",
+            "value": "true",
+            "type": "boolean",
+            "metadatas": [
+              {
+                "name": "DateTimeStamp",
+                "value": "20150330T130017Z",
+                "type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+              },
+              {
+                "name": "Location",
+                "value": "12.34567, -12.34567",
+                "type": "http://sensorml.com/ont/swe/property/Location"
+              }
+            ]
+          }
+        ],
+        "type": "urn:x-org:sociotal:resource:device",
+        "isPattern": "false"
+      }
+    }
+  ]
+}
 ```
 
 
