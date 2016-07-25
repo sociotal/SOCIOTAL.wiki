@@ -181,6 +181,35 @@ HEADERS
 
 Payload:
 ```
+{
+    "contextElements": [
+        {
+            "type": "",
+            "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_003",
+            "attributes": [
+                {
+                    "type": "boolean",
+                    "value": "false",
+                    "metadatas": [
+                        {
+                            "type": "http://sensorml.com/ont/swe/property/DateTimeStamp",
+                            "value": "20150330T201213Z",
+                            "name": "Timestamp"
+                        },
+                        {
+                            "type": "http://sensorml.com/ont/swe/property/Location",
+                            "value": "12.34567, -12.34567",
+                            "name": "Location"
+                        }
+                    ],
+                    "name": "PhoneUser"
+                }
+            ],
+            "isPattern": "false"
+        }
+    ],
+    "updateAction": "DELETE"
+}
 ```
 
 Response JSON:
