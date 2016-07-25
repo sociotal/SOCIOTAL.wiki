@@ -22,6 +22,12 @@ A user's current gait recognition status can be retrieved by Context Manager. Ea
 * "value":
 * "type":"boolean"
 
+## Adding an entity to the Context Manager
+
+* APPEND. Creates a Gait Recognition entity with the given information as attributes, if the entity does not exist. If the entity does exist for a particular device, then the given attribute(s) are appended. 
+* UPDATE. Updates a gait recognition entity. Given the arguments, it updates the attributes of a particular gait recognition entity. The update operation requires that the entity to be deleted exists.
+* DELETE. Deletes the gait recognition entity based on the attributes provided as arguments. The delete operation requires that the entity to be deleted exists.
+
 ## Query gait recognition for a specific entity ID (i.e. device)
 
 ```
