@@ -250,7 +250,9 @@ Response JSON:
 }
 ```
 
-## Query gait recognition for a specific entity ID (i.e. device)
+## Query gait recognition for a specific entity ID (i.e. device) 
+
+### Using a payload
 
 ```
 SocIoTal SERVER     xxx.xxx.xxx.xxx:xxxxx
