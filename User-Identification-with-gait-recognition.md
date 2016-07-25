@@ -239,7 +239,7 @@ Payload:
 ```
 Call
 ```
-http://xxx.xxx.xxx.xxx:xxxxx/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002
+http://xxx.xxx.xxx.xxx:xxxxx/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222
 ```
 
 Response JSON:
