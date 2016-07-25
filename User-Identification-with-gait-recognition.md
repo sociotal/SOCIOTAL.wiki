@@ -34,7 +34,7 @@ This action should be called in order to create an entity in the SocIoTal Contex
 
 ```
 SocIoTal SERVER     xxx.xxx.xxx.xxx:xxxxx
-POST                /SocIoTal_Context_UC_REST/NGSI10_API/updateContext
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/updateContext
 HEADERS
                     Content-type     application/json
                     Accept           application/json
@@ -126,7 +126,7 @@ This action should be called in order to update an existing entity in the SocIoT
 
 ```
 SocIoTal SERVER     xxx.xxx.xxx.xxx:xxxxx
-POST                /SocIoTal_Context_UC_REST/NGSI10_API/updateContext
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/updateContext
 HEADERS
                     Content-type     application/json
                     Accept           application/json
@@ -173,7 +173,7 @@ This action should be called in order to delete an existing entity in the SocIoT
 
 ```
 SocIoTal SERVER     xxx.xxx.xxx.xxx:xxxxx
-POST                /SocIoTal_Context_UC_REST/NGSI10_API/updateContext
+POST                /SocIoTal_CM_REST_V3/NGSI10_API/updateContext
 HEADERS
                     Content-type     application/json
                     Accept           application/json
@@ -256,7 +256,7 @@ Response JSON:
 
 ```
 SocIoTal SERVER     xxx.xxx.xxx.xxx:xxxxx
-GET                 /SocIoTal_Context_UC_REST/NGSI10_API/queryContext/Entity_ID
+GET                 /SocIoTal_CM_REST_V3/NGSI10_API/queryContext/Entity_ID
 HEADERS             
                     Content-type     application/json
                     Accept           application/json
@@ -275,7 +275,7 @@ Payload:
 ```
 Call
 ```
-http://xxx.xxx.xxx.xxx:xxxxx/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222
+http://xxx.xxx.xxx.xxx:xxxxx/SocIoTal_CM_REST_V3/NGSI10_API/queryContext/"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222
 ```
 
 Response JSON:
