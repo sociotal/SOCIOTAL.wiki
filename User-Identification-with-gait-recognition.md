@@ -33,7 +33,11 @@ HEADERS
                     Accept           application/json
 ```
 
-
+Call
+```
+http://xxx.xxx.xxx.xxx:xxxxx/SocIoTal_Context_UC_REST/NGSI10_API/queryContext/SocIoTal:UNIS:SmartphoneContext:VirtualSmartpho
+neContext_002
+```
 
 
 
