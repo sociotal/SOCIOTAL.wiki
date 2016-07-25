@@ -24,14 +24,14 @@ A user's current gait recognition status can be retrieved by Context Manager. Ea
 
 ## Query gait recognition for a specific entity ID (i.e. device)
 
-    ```
+
+```
 SocIoTal SERVER     xxx.xxx.xxx.xxx:xxxxx
 GET                 /SocIoTal_Context_UC_REST/NGSI10_API/queryContext/Entity_ID
 HEADERS             
                     Content-type     application/json
                     Accept           application/json
-    ```
-
+```
 
 
 
