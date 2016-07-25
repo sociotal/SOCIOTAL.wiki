@@ -19,8 +19,9 @@ The gait recognition app uses REST communication with the SocIoTal Context Manag
 A user's current gait recognition status can be retrieved by Context Manager. Each retrieved entity consists of one attribute:
 
 * "name":"PhoneUser"
-* "value":
+* "value":"True" or "False". True indicates that the "rightful user" is in possession of the phone. "False" indicates that the phone is being used by another person.
 * "type":"boolean"
+* "metadatas". Additional information is included in the form of metadata. Both the timestamp and the location are included.
 
 ## Adding an entity to the Context Manager
 
