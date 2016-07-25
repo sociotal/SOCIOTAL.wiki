@@ -270,55 +270,6 @@ neContext_002
 
 Response JSON:
 ```
-{
-    "errorCode": {
-        "details": "Count: 1",
-        "reasonPhrase": "OK",
-        "code": "200"
-    },
-    "contextResponses": [
-        {
-            "statusCode": {
-                "reasonPhrase": "OK",
-                "code": "200"
-            },
-            "contextElement": {
-                "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
-                "attributes": [
-                    {
-                        "name": "F2FInteraction",
-                        "value": "false",
-                        "type": "boolean",
-                        "metadatas": [
-                            {
-                                "name": "DiscoveredDevice",
-                                "value": "Nick?s MacBook Air",
-                                "type": "http://sensorml.com/ont/swe/property/pseudonym"
-                            },
-                            {
-                                "name": "SocialRelation",
-                                "value": "PUBLIC",
-                                "type": "string"
-                            },
-                            {
-                                "name": "DateTimeStamp",
-                                "value": "20150317T134409Z",
-                                "type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
-                            },
-                            {
-                                "name": "Location",
-                                "value": "12.34567, -12.34567",
-                                "type": "http://sensorml.com/ont/swe/property/Location"
-                            }
-                        ]
-                    }
-                ],
-                "type": "urn:x-org:sociotal:resource:device",
-                "isPattern": "false"
-            }
-        }
-    ]
-}
 ```
 
 
