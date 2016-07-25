@@ -1,2 +1,16 @@
 # User identification using the walking pattern
 
+The SocIoTal gait recognition app aims to identify the user based on the walking pattern. 
+
+The steps of the app are training then testing
+
+## Training
+In training mode the app gathers data while the user is walking. Readings from the 3-axis of the accelerometer are collected for approximately 5 minutes. It then uses the three axis to construct the magnitude vector of each tuple of three points. Once the magnitude vector is calculated some further pre-processing is applied and then the data is used as feature vectors into a machine learning method. This is used to construct a model of the user's walk.
+
+## Testing
+During the testing phase 30 second samples of the user's walking pattern are collected. These are then applied to the model. The model will output "rightful user" if the data closely matches the data used to construct a model. The model will output "imposter" if the data differs from that used to construct the model.
+
+# Gait recognition API
+
+The gait recognition app uses REST communication with the SocIoTal Context Manager in order to query or update information related to user identification. The API is based on that of the face-to-face enabler. The executable .apk for the Android platform can be downloaded from the main repository.
+
