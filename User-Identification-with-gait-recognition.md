@@ -184,8 +184,8 @@ Payload:
 {
     "contextElements": [
         {
-            "type": "",
-            "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_003",
+            "type": "urn:x-org:sociotal:resource:device",
+            "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222",
             "attributes": [
                 {
                     "type": "boolean",
@@ -193,8 +193,8 @@ Payload:
                     "metadatas": [
                         {
                             "type": "http://sensorml.com/ont/swe/property/DateTimeStamp",
-                            "value": "20150330T201213Z",
-                            "name": "Timestamp"
+                            "value": "20150330T130017Z",
+                            "name": "DateTimeStamp"
                         },
                         {
                             "type": "http://sensorml.com/ont/swe/property/Location",
@@ -214,6 +214,40 @@ Payload:
 
 Response JSON:
 ```
+{
+  "contextResponses": [
+    {
+      "statusCode": {
+        "reasonPhrase": "OK",
+        "code": "200"
+      },
+      "contextElement": {
+        "id": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_222",
+        "attributes": [
+          {
+            "name": "PhoneUser",
+            "value": "",
+            "type": "boolean",
+            "metadatas": [
+              {
+                "name": "DateTimeStamp",
+                "value": "20150330T130017Z",
+                "type": "http://sensorml.com/ont/swe/property/DateTimeStamp"
+              },
+              {
+                "name": "Location",
+                "value": "12.34567, -12.34567",
+                "type": "http://sensorml.com/ont/swe/property/Location"
+              }
+            ]
+          }
+        ],
+        "type": "urn:x-org:sociotal:resource:device",
+        "isPattern": "false"
+      }
+    }
+  ]
+}
 ```
 
 ## Query gait recognition for a specific entity ID (i.e. device)
