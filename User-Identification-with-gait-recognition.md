@@ -87,7 +87,7 @@ Response JSON:
         "attributes": [
           {
             "name": "PhoneUser",
-            "value": "",
+            "value": "true",
             "type": "boolean",
             "metadatas": [
               {
