@@ -56,7 +56,7 @@ _**Figure 3 - The Channels page**_
 
 A Channel is a placeholder, like a personal link, to a SocIoTal physical or virtual Device. It allows to manage a Device and show its details and associate info and produced data. When you click in this box from the dashboard (“View Channels”) it will be shown a list including all your created Channels. 
 Currently, it is possible to create 4 different types of Channels:
-* **Xively Channel**: a channel connected to a Xively (LINK) feed
+* **Xively Channel**: a channel connected to a [Xively](https://xively.com) feed
 * **SocIoTal Channel**: a channel associated to a SocIoTal device
 * **Debug Channel**: an “actuator” channel used to debug received data in a simple log.
 * **Community Mail Channel**: an “actuator” Channel, linked to a particular SocIoTal Community, that can be used to send a notification email to all the members of the selected community.
