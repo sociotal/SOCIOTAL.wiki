@@ -1,4 +1,6 @@
 
+
+
 # 1.	The Web User Environment	
 
 The Web User Environment (WUE) is a the front-end dashboard of the User Environment, designed for desktop and tablets. The Web application integrates various server side components and provides a user-friendly user interface, targeted to end users like citizens. The WUE exposes the following functionalities:	
@@ -20,7 +22,8 @@ In this tutorial, the WUE will allow us to manage in a simple and comfortable wa
 ## 1.1.	How to use it
 The first step for a citizen using the WUE is to create an account which drives to create an associated user profile that can be used to manage our devices. 
 A new account can be created pressing the signup button, then the signup form is shown:
- 
+
+![Figure 1 - The signup page](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/1.png)
 _**Figure 1 - The signup page**_
 
 NB: It is important to insert a valid email because it will be used to confirm your account. Next step is to login with username and password in order to access to the dashboard page. 
@@ -32,7 +35,7 @@ NB: It is important to insert a valid email because it will be used to confirm y
 
 The Dashboard is a Web page that provides an overview of the user’s workspace.
 
- 
+![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/2.png)
 _**Figure 2 - The SocIoTal Web User Environment Dashboard**_
 
 The Dashboard is our main control panel and it is possible to notice 4 UI components to access to the main 4 entities/concepts to manage our personal IoT environment: 
