@@ -220,7 +220,7 @@ _**Figure 18 - Details about a Community where you don’t belong to.**_
 
 
 # 6.	Smartphones
-Smartphone is a special type of Channel that can be registered using the SocIoTal mobile app [LINK]. Through this Channel you can receive notifications and alert connecting it to another SocIoTal Channel in the WUE. 
+Smartphone is a special type of Channel that can be registered using the SocIoTal [Mobile User Environment](https://github.com/sociotal/mobile-environment). Through this Channel you can receive notifications and alert connecting it to another SocIoTal Channel in the WUE. 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/19.png)
 _**Figure 19 - The Smartphones page shows all the registered phones for a user**_
