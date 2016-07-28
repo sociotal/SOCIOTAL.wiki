@@ -215,7 +215,7 @@ If you are not a member of a particular Community you can ask owner to join it p
 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/18.png)
-_**Figure 18 - Details about a Community where you don’t belong to. **_
+_**Figure 18 - Details about a Community where you don’t belong to.**_
 
 
 
