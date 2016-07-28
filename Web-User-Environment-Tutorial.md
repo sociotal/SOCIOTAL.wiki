@@ -26,7 +26,7 @@ A new account can be created pressing the signup button, then the signup form is
 ![Figure 1 - The signup page](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/1.png)
 _**Figure 1 - The signup page**_
 
-NB: It is important to insert a valid email because it will be used to confirm your account. Next step is to login with username and password in order to access to the dashboard page. 
+**NB:** It is important to insert a valid email because it will be used to confirm your account. Next step is to login with username and password in order to access to the dashboard page. 
 
 
 
@@ -40,10 +40,10 @@ _**Figure 2 - The SocIoTal Web User Environment Dashboard**_
 
 The Dashboard is our main control panel and it is possible to notice 4 UI components to access to the main 4 entities/concepts to manage our personal IoT environment: 
 
-* Channels
-* Devices
-* Communities
-* Smartphones
+* **Channels**
+* **Devices**
+* **Communities**
+* **Smartphones**
 
 Each of these components will be explained in the following sections. 
 
@@ -56,10 +56,10 @@ _**Figure 3 - The Channels page**_
 
 A Channel is a placeholder, like a personal link, to a SocIoTal physical or virtual Device. It allows to manage a Device and show its details and associate info and produced data. When you click in this box from the dashboard (“View Channels”) it will be shown a list including all your created Channels. 
 Currently, it is possible to create 4 different types of Channels:
-* Xively Channel: a channel connected to a Xively (LINK) feed
-* SocIoTal Channel: a channel associated to a SocIoTal device
-* Debug Channel: an “actuator” channel used to debug received data in a simple log.
-* Community Mail Channel: an “actuator” Channel, linked to a particular SocIoTal Community, that can be used to send a notification email to all the members of the selected community.
+* **Xively Channel**: a channel connected to a Xively (LINK) feed
+* **SocIoTal Channel**: a channel associated to a SocIoTal device
+* **Debug Channel**: an “actuator” channel used to debug received data in a simple log.
+* **Community Mail Channel**: an “actuator” Channel, linked to a particular SocIoTal Community, that can be used to send a notification email to all the members of the selected community.
 Clicking on a Channel box (“View Details”) it is possible to see the Channel information: like author, channel type, its unique identifier, date, attributes,  etc.. 
 
 
@@ -168,7 +168,7 @@ Figure 14 shows Step 2,  you need to fill the form providing some Device details
 * Project: the project related to this Device. For example “SocIoTal”.
 * Deployment: the deployment where the device is located. For example: “CRS4” or “SAN” (Santander)
 * Context Type: The type of the information provided by the Device
-* Community: the community where the device belongs to. The general community is the “0C” community 
+* Community: the community where the device belongs to. 
 * Attributes: a list of sensors, attributes, properties of the Device. For example a Weather Station can have: “AmbientTemperature”, “Humidity” attributes,  etc...
 Attributes can be added pressing the <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/plus_blue.png" width="32">  button and choosing them from a separate window shown in figure 14. 
 
