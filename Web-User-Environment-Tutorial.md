@@ -82,7 +82,8 @@ To create a new Channel we need to click in the “+” button on the up-right c
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/6.png)
 _**Figure 6 - Creating a new Channel, Step 1: selecting the Channel type**_
 
-Once you have selected a Channel type, a Channel creation page will appear. Choosing a SocIoTal Channel you will guided to follow some simple steps to connect it to a SocIoTal device. If you choose “Sociotal Channel” the “Step 2 page” will show you a list of available Devices. A Device can then be associated to this channel clicking the “chain” icon  . 
+Once you have selected a Channel type, a Channel creation page will appear. Choosing a SocIoTal Channel you will guided to follow some simple steps to connect it to a SocIoTal device. If you choose “Sociotal Channel” the “Step 2 page” will show you a list of available Devices. A Device can then be associated to this channel clicking the “chain” icon  ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/chain.png)
+. 
 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/7.png)
@@ -102,21 +103,21 @@ _**Figure 8 - Creating a new Channel form**_
 If you click on the “Save” button this Channel will be created and added to your environment and will be shown in the Channel list. Then, it will be possible to receive data from the associated Device, detect anomalies in the data or connect this Channel to another one (for example, to a “Smartphone Channel”).
 
 ## 3.2.	The anomaly detection feature
-The Anomaly detection feature can be activated from the Channel data table by clicking on the   icon. Anomaly detection allows to receive notifications whenever an anomaly data is received. Anomaly data are highlighted in orange in the data table, as illustrated in figure 9.
+The Anomaly detection feature can be activated from the Channel data table by clicking on the <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/anomaly.png" width="32"> icon. Anomaly detection allows to receive notifications whenever an anomaly data is received. Anomaly data are highlighted in orange in the data table, as illustrated in figure 9.
 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/9.png)
 _**Figure 9 - An anomaly detection example. The anomaly data is highlighted in orange on the data table. **_
 
-In Figure 9, an example a weird value of 250 °C has been received from a weather station. Since the user has activated the anomaly detection   this data will be displayed as highlighted in orange, in order to catch the user attention. 
-Anomaly notification can be suspended by pressing the   button. 
+In Figure 9, an example a weird value of 250 °C has been received from a weather station. Since the user has activated the anomaly detection <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/anomaly_on.png" width="32">  this data will be displayed as highlighted in orange, in order to catch the user attention. 
+Anomaly notification can be suspended by pressing the <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/anomaly_on.png" width="32">  button. 
 
 
 
 ## 3.3.	Connecting Channels
 A Connection is a link between two Channels. To be more precise, a Sociotal Channel and Xively Channels are source channels (can provide data to another Channel), and a Debug Channel or a Community Mail Channel are destination channels (can only receive data from another Channel). 
 A Connection can be configured following a WHEN event occurs DO an action paradigm. For example, it allows a user to set a notification when a particular event occurs,  like sending a notification to a smartphone (if a Smartphone Channel is available. See paragraph ) when a temperature received from a Device is greater than 20 degrees, or when a motion sensor detects a presence in a room. 
-To create a Connection you need to press the   button in the Connection section of the Channel information page. 
+To create a Connection you need to press the <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/plus_blue.png" width="32">  button in the Connection section of the Channel information page. 
 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/10.png)
@@ -142,7 +143,7 @@ Devices are grouped by Communities and each one of them can be associated to a S
 
 
 ## 4.1.	How to create a new Device and connect it to a Channel 
-A new Device can be registered inside the SocIoTal Context Manager using the provided API  or through the WUE  “Devices” page. In that page you can find a   button on the top right corner. By clicking this button a new page with the list of the available Device types will be shown. 
+A new Device can be registered inside the SocIoTal Context Manager using the provided API  or through the WUE  “Devices” page. In that page you can find a <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/plus_blue.png" width="32">  button on the top right corner. By clicking this button a new page with the list of the available Device types will be shown. 
 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/13.png)
@@ -169,7 +170,7 @@ Figure 14 shows Step 2,  you need to fill the form providing some Device details
 * Context Type: The type of the information provided by the Device
 * Community: the community where the device belongs to. The general community is the “0C” community 
 * Attributes: a list of sensors, attributes, properties of the Device. For example a Weather Station can have: “AmbientTemperature”, “Humidity” attributes,  etc...
-Attributes can be added pressing the  button and choosing them from a separate window shown in figure 14. 
+Attributes can be added pressing the <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/plus_blue.png" width="32">  button and choosing them from a separate window shown in figure 14. 
 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/15.png)
@@ -206,10 +207,10 @@ The Community details include:
 * Domain: the domain of the Community. “Default” is the only domain available right now.
 
 The members section reports all the members affiliated to the community.
-You can manage the community details only if you are the owner. If you are already a member of a Community, you can leave it by pressing the   button. 
-To create a new Community you can press the   in the main Community page. The creation of the new one is straightforward: you need to fill the form entering a name and a description. Done.
+You can manage the community details only if you are the owner. If you are already a member of a Community, you can leave it by pressing the  <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/leave_community.png" width="32"> button. 
+To create a new Community you can press the  <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/plus_blue.png" width="32"> in the main Community page. The creation of the new one is straightforward: you need to fill the form entering a name and a description. Done.
 
-If you are not a member of a particular Community you can ask owner to join it pressing the  button. The owner will receive an email with a confirmation link to accept your request. In case of acceptance you will see the Community listed in the “My communities” section.
+If you are not a member of a particular Community you can ask owner to join it pressing the <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/join_community.png" width="32"> button. The owner will receive an email with a confirmation link to accept your request. In case of acceptance you will see the Community listed in the “My communities” section.
 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/18.png)
