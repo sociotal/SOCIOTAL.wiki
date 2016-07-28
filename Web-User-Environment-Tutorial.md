@@ -21,7 +21,7 @@ In this tutorial, the WUE will allow us to manage in a simple and comfortable wa
 The first step for a citizen using the WUE is to create an account which drives to create an associated user profile that can be used to manage our devices. 
 A new account can be created pressing the signup button, then the signup form is shown:
  
-Figure 1 - The signup page
+_**Figure 1 - The signup page**_
 
 NB: It is important to insert a valid email because it will be used to confirm your account. Next step is to login with username and password in order to access to the dashboard page. 
 
@@ -33,7 +33,7 @@ NB: It is important to insert a valid email because it will be used to confirm y
 The Dashboard is a Web page that provides an overview of the user’s workspace.
 
  
-Figure 2 - The SocIoTal Web User Environment Dashboard
+**_Figure 2 - The SocIoTal Web User Environment Dashboard_**
 
 The Dashboard is our main control panel and it is possible to notice 4 UI components to access to the main 4 entities/concepts to manage our personal IoT environment: 
 
@@ -48,7 +48,7 @@ Each of these components will be explained in the following sections.
 
 # 3.	The Channels
  
-Figure 3 - The Channels page
+**_Figure 3 - The Channels page_**
 
 A Channel is a placeholder, like a personal link, to a SocIoTal physical or virtual Device. It allows to manage a Device and show its details and associate info and produced data. When you click in this box from the dashboard (“View Channels”) it will be shown a list including all your created Channels. 
 Currently, it is possible to create 4 different types of Channels:
@@ -60,13 +60,13 @@ Clicking on a Channel box (“View Details”) it is possible to see the Channel
 
 
  
-Figure 4 - An example of a Channel Page
+**_Figure 4 - An example of a Channel Page_**
 
 Channel attributes are shown in a table on the right side of the page. These are the attributes related to the connected Device.
 In the Channel page you can also find some details about the data produced by the connected Device (for example, referring to Figure 4, the “NetAtmo@CRS4” Channel is connected to the device “SocIoTal:CRS4:weatherstation:NetAtmo@CRS4”). 
 You can gather data from the Device, clicking on the green button with the symbol of “play” . Once you click on it, you will receive an information message about the subscription to the device and the system starts to gather data whenever the data change.
  
-Figure 5 - An example of a data subscription of a Channel. The data logged is produced by the associated Device.
+**_Figure 5 - An example of a data subscription of a Channel. The data logged is produced by the associated Device._**
 	
 
 Data gathered from this Device is related to all the attributes. In the figure 5 for example, the represented Channel is receiving data for the attributes: “AmbientTemperature, HumidityValue, Atmospheric_Pressure, Atmospheric_CO2”. 
@@ -74,12 +74,12 @@ Data gathered from this Device is related to all the attributes. In the figure 5
 ## 3.1.	Creating a Channel
 To create a new Channel we need to click in the “+” button on the up-right corner in the channels page. A predefined list of Channels types is shown:
  
-Figure 6 - Creating a new Channel, Step 1: selecting the Channel type
+**_Figure 6 - Creating a new Channel, Step 1: selecting the Channel type_**
 
 Once you have selected a Channel type, a Channel creation page will appear. Choosing a SocIoTal Channel you will guided to follow some simple steps to connect it to a SocIoTal device. If you choose “Sociotal Channel” the “Step 2 page” will show you a list of available Devices. A Device can then be associated to this channel clicking the “chain” icon  . 
 
  
-Figure 7 - The list of available Devices. Devices are grouped by Communities they belong to. You will be allowed to see only your communities. 
+**_Figure 7 - The list of available Devices. Devices are grouped by Communities they belong to. You will be allowed to see only your communities. _**
 
 Once you have select a particular Device, the “New SocIoTal Channel” page it’s shown. You will be asked to enter some information about the new Channel: 
 
@@ -88,7 +88,7 @@ Once you have select a particular Device, the “New SocIoTal Channel” page it
 * Tags (optional): comma-separated tags, keywords or information
 
  
-Figure 8 - Creating a new Channel form
+_**Figure 8 - Creating a new Channel form**_
 
 If you click on the “Save” button this Channel will be created and added to your environment and will be shown in the Channel list. Then, it will be possible to receive data from the associated Device, detect anomalies in the data or connect this Channel to another one (for example, to a “Smartphone Channel”).
 
@@ -96,7 +96,7 @@ If you click on the “Save” button this Channel will be created and added to 
 The Anomaly detection feature can be activated from the Channel data table by clicking on the   icon. Anomaly detection allows to receive notifications whenever an anomaly data is received. Anomaly data are highlighted in orange in the data table, as illustrated in figure 9.
 
  
-Figure 9 - An anomaly detection example. The anomaly data is highlighted in orange on the data table. 
+_**Figure 9 - An anomaly detection example. The anomaly data is highlighted in orange on the data table. **_
 
 In Figure 9, an example a weird value of 250 °C has been received from a weather station. Since the user has activated the anomaly detection   this data will be displayed as highlighted in orange, in order to catch the user attention. 
 Anomaly notification can be suspended by pressing the   button. 
@@ -109,12 +109,12 @@ A Connection can be configured following a WHEN event occurs DO an action paradi
 To create a Connection you need to press the   button in the Connection section of the Channel information page. 
 
  
-Figure 10 - The WHEN - DO paradigm
+**_Figure 10 - The WHEN - DO paradigm_**
 
 A popup appears (as shown in the figure 10) and in its top there is a selection with “WHEN” to indicate the “trigger” attribute, in the bottom there is a “DO” section to indicate the destination Channel and the “action” to perform. For example, in Figure 10 is represented a Connection set as: WHEN the AmbientTemperature on the current Channel is greater than 20 degrees, DO log the message “Ambient Temperature is above 20 degrees” on the My_Debug Channel.  
 
  
-Figure 11 - A connection created and set following the WHEN - DO paradigm
+_**Figure 11 - A connection created and set following the WHEN - DO paradigm**_
 
 
 
@@ -123,16 +123,16 @@ Figure 11 - A connection created and set following the WHEN - DO paradigm
 A Device stands for a SocIoTal context element that can provide information data in the SocIotal environment. A Device can be a connected physical device or a virtual service or API. In the WUE, the Devices section is accessible clicking on the “Device” menu on the sidebar on the left. 
 
  
-Figure 12 - The devices page
+_**Figure 12 - The devices page**_
 
-Figure 10 The Devices page. Devices are grouped by Communities and each one of them can be associated to a SocIoTal Channel. 
+Devices are grouped by Communities and each one of them can be associated to a SocIoTal Channel. 
 
 
 ## 4.1.	How to create a new Device and connect it to a Channel 
 A new Device can be registered inside the SocIoTal Context Manager using the provided API  or through the WUE  “Devices” page. In that page you can find a   button on the top right corner. By clicking this button a new page with the list of the available Device types will be shown. 
 
  
-Figure 13 - Step 1: selecting the Device type
+**_Figure 13 - Step 1: selecting the Device type_**
 
 Figure 13 shows the Step 1: here you can select the type of the Device, available types are:
 * WeatherStation
@@ -143,7 +143,7 @@ These types are the ones currently available. Other Device types could be added 
 If you click on the “WeatherStation” you will be redirected to the “Step 2” page of the wizard. 
 
  
-Figure 14 - Step 2: creating the Device 
+**_Figure 14 - Step 2: creating the Device _**
 
 Figure 14 shows Step 2,  you need to fill the form providing some Device details:
 
@@ -157,7 +157,7 @@ Figure 14 shows Step 2,  you need to fill the form providing some Device details
 Attributes can be added pressing the  button and choosing them from a separate window shown in figure 14. 
 
  
-Figure 15 - A list of attributes available for a Weather Station Device.
+_**Figure 15 - A list of attributes available for a Weather Station Device.**_
 
 Pressing the save button, the Device is created and saved in the SocIoTal Context Manage. Thus, it will be available in the Devices list and then could be connected to a WUE Channel in order to receive data. See paragraph 3.1.
 To receive data you can program your real device to post data using the Context Manager API: https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager . Take a look to the NGSI10 updateContext API group and this tutorial. 
@@ -169,7 +169,7 @@ Devices can be registered in the SocIoTal system without any kind of restriction
 A Community is a group of people and Devices with restricted access to resources. A closed environment where people can share information only with the other members of that particular Community.
  
  
-Figure 16 - A list of Communities in the WUE
+_**Figure 16 - A list of Communities in the WUE**_
 
 It is possible to view all the Communities estabilished in the SocIoTal platform by clicking on the “Communities” link, placed in the sidebar of the WUE.
 In the main page you can find two sections: 
@@ -179,7 +179,7 @@ In the main page you can find two sections:
 
 By clicking the Community name, you can have access to the Community page as shown in the figure 16. 
  
-Figure 17 - A Community page: shows the details about the community named “TeamSociotalCRS4”.
+**_Figure 17 - A Community page: shows the details about the community named “TeamSociotalCRS4”._**
 
 The Community details include:
 
@@ -194,22 +194,22 @@ To create a new Community you can press the   in the main Community page. The cr
 If you are not a member of a particular Community you can ask owner to join it pressing the  button. The owner will receive an email with a confirmation link to accept your request. In case of acceptance you will see the Community listed in the “My communities” section.
 
  
-Figure 18 - Details about a Community where you don’t belong to. 
+_**Figure 18 - Details about a Community where you don’t belong to. **_
 
 
 
 # 6.	The Smartphones
 Smartphone is a special type of Channel that can be registered using the SocIoTal mobile app [LINK]. Through this Channel you can receive notifications and alert connecting it to another SocIoTal Channel in the WUE. 
  
-Figure 19 - The Smartphones page shows all the registered phones for a user 
+**_Figure 19 - The Smartphones page shows all the registered phones for a user _**
 
 
 The connection example described in 3.3 can be replicated using a Smartphone. For example:
 WHEN the AmbientTemperature is greater than 20 degrees, send the “Ambient Temperature is above 20 degrees” push notification to my Samsung Smartphone. 
  
-Figure 20 - The WHEN DO paradigm applied to a Connection involving a Smartphone Channel 
+**_Figure 20 - The WHEN DO paradigm applied to a Connection involving a Smartphone Channel _**
 
 
  
-Figure 21 - A Connection to a Smartphone for a particular Channel 
+**_Figure 21 - A Connection to a Smartphone for a particular Channel _**
 
