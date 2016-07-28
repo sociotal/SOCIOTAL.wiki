@@ -86,7 +86,8 @@ Once you have selected a Channel type, a Channel creation page will appear. Choo
 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/7.png)
-_**Figure 7 - The list of available Devices. Devices are grouped by Communities they belong to. You will be allowed to see only your communities. **_
+
+_**Figure 7 - The list of available Devices. Devices are grouped by Communities they belong to. You will be allowed to see only your communities.**_
 
 Once you have select a particular Device, the “New SocIoTal Channel” page it’s shown. You will be asked to enter some information about the new Channel: 
 
