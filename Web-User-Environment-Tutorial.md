@@ -49,7 +49,7 @@ Each of these components will be explained in the following sections.
 
 
 
-# 3.	The Channels
+# 3.	Channels
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/3.png)
 _**Figure 3 - The Channels page**_
@@ -102,7 +102,7 @@ _**Figure 8 - Creating a new Channel form**_
 
 If you click on the “Save” button this Channel will be created and added to your environment and will be shown in the Channel list. Then, it will be possible to receive data from the associated Device, detect anomalies in the data or connect this Channel to another one (for example, to a “Smartphone Channel”).
 
-## 3.2.	The anomaly detection feature
+## 3.2.	The Anomaly Detection Feature
 The Anomaly detection feature can be activated from the Channel data table by clicking on the <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/anomaly.png" width="32"> icon. Anomaly detection allows to receive notifications whenever an anomaly data is received. Anomaly data are highlighted in orange in the data table, as illustrated in figure 9.
 
  
@@ -133,7 +133,7 @@ _**Figure 11 - A connection created and set following the WHEN - DO paradigm**_
 
 
 
-# 4.	The Devices
+# 4.	Devices
 A Device stands for a SocIoTal context element that can provide information data in the SocIotal environment. A Device can be a connected physical device or a virtual service or API. In the WUE, the Devices section is accessible clicking on the “Device” menu on the sidebar on the left. 
 
  
@@ -182,7 +182,7 @@ To receive data you can program your real device to post data using the Context 
 
 
 
-# 5.	The Communities
+# 5.	Communities
 Devices can be registered in the SocIoTal system without any kind of restriction on their access (public) or can be associated to a community of users in order to be managed and accessed only by the members of that community. To do that you need first to know what is a Community and how you can create it using the Web User Environment. 
 A Community is a group of people and Devices with restricted access to resources. A closed environment where people can share information only with the other members of that particular Community.
  
@@ -219,7 +219,7 @@ _**Figure 18 - Details about a Community where you don’t belong to. **_
 
 
 
-# 6.	The Smartphones
+# 6.	Smartphones
 Smartphone is a special type of Channel that can be registered using the SocIoTal mobile app [LINK]. Through this Channel you can receive notifications and alert connecting it to another SocIoTal Channel in the WUE. 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/19.png)
