@@ -107,7 +107,8 @@ The Anomaly detection feature can be activated from the Channel data table by cl
 
  
 ![](https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/9.png)
-_**Figure 9 - An anomaly detection example. The anomaly data is highlighted in orange on the data table. **_
+
+_**Figure 9 - An anomaly detection example. The anomaly data is highlighted in orange on the data table**_
 
 In Figure 9, an example a weird value of 250 °C has been received from a weather station. Since the user has activated the anomaly detection <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/anomaly_on.png" width="32">  this data will be displayed as highlighted in orange, in order to catch the user attention. 
 Anomaly notification can be suspended by pressing the <img src="https://github.com/sociotal/SOCIOTAL/blob/master/components/web_user_environment/documentation/images/anomaly_on.png" width="32">  button. 
