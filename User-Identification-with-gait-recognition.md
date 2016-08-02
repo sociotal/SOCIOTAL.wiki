@@ -380,5 +380,9 @@ Response JSON:
 }
 ```
 
+# Configuration
+
+It is necessary to specify the IP address of the Context Manager. This is done by tapping the screen three times. The following dialogue box will appear in which the IP address of the Context Manager can be entered.
+
 ![Figure 1 - Alter the IP address of the Context Manager](https://github.com/sociotal/SOCIOTAL/blob/master/components/gaitrecognitionenabler/documentation/images/alter_CM_ip.png)
 _**Figure 1 - Alter IP of CM**_
