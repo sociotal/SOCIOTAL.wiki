@@ -2,7 +2,7 @@
 
 The SocIoTal gait recognition app aims to identify the user based on the walking pattern. The executable .apk for the Android platform could be downloaded from the main repository at https://github.com/sociotal/gait-recognition/blob/master/deployment/application/gait_recognition.apk 
 
-The steps of the app are training then testing.
+The first stage is for the algorithm to be trained on your walking pattern, and the next stage is the test phase where the user is continuously authenticated in the background.
 
 ## Training
 In training mode the app gathers data while the user is walking. Readings from the 3-axis of the accelerometer are collected for approximately 5 minutes. It then uses the three axis to construct the magnitude vector of each tuple of three points. Once the magnitude vector is calculated some further pre-processing is applied and then the data is used as feature vectors into a machine learning method. This is used to construct a model of the user's walk.
