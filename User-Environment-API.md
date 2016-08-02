@@ -597,21 +597,13 @@ HEADERS:
 **REQUEST PAYLOAD (example)**:
 
 ```javascript
-{ 
-  "trigger": {
-               "attribute": "Speed", 
-               "name": "greaterThan", 
-               "check": "56" 
-             },
-  "action": 
-             {
-               "targetChannelId": "54d38e928ae5cd360fc3ec23",
-               "actionName": "consoleAction",
-               "arg": "you are driving nicely!!!" 
-              },
-  "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')" 
-          
-}
+{ "trigger": { "attribute": "AmbientTemperature", "name": "greaterThan", "check": "30" },
+ "action": 
+  { "targetChannelId": "57a05934163a7770499573a7",
+    "actionName": "logAction",
+    "arg": "Temperature is above 30!!!" },
+ "label": "WHEN AmbientTemperature greater than 30 DO mydebug.consoleAction(Temperature is above 30!!!')" }
+
 
 ```
 
@@ -619,31 +611,23 @@ HEADERS:
 **RESPONSE PAYLOAD (Example)**
 ```
 {
-   "compositions": [
-       {
-           "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')",
-           "id": "54d8832245d0ed612953fcda",
-           "active": false,
-           "action": {
-               "targetChannelId": "54d38e928ae5cd360fc3ec23",
-               "actionName": "consoleAction",
-               "arg": "you are driving nicely!!!"
-           },
-           "trigger": {"attribute": "Speed",  "name": "greaterThan",  "check": "56", "negation": false}
-       },
-       {
-           "label": "WHEN Fuel lower than 10 DO mydebug.consoleAction('WARNING: search a gas station!!!')",
-           "id": "54d895f705bd390136359e3a",
-           "active": false,
-           "action": {
-               "targetChannelId": "54d38e928ae5cd360fc3ec23",
-               "actionName": "consoleAction",
-               "arg": "WARNING: search a gas station!!!"
-           },
-           "trigger": {"attribute": "Fuel",  "name": "lowerThan",  "check": "10", "negation": false},
-       }
-   ]
+  "composition": {
+    "label": "WHEN AmbientTemperature greater than 30 DO mydebug.consoleAction(Temperature is above 30!!!')",
+    "active": false,
+    "action": {
+      "targetChannelId": "57a05934163a7770499573a7",
+      "actionName": "logAction",
+      "arg": "Temperature is above 30!!!"
+    },
+    "trigger": {
+      "attribute": "AmbientTemperature",
+      "name": "greaterThan",
+      "check": "30"
+    },
+    "id": "57a0679ed0e7bf8e53dadf99"
+  }
 }
+
 
 ```
 
