@@ -582,7 +582,7 @@ HEADERS:
 
            `name`: string, name of the compare operation;
 
-           `arg`: string, the argument to compare;
+           `check`: string, the argument to compare;
 
  `action`: JSON, where (required):
 
