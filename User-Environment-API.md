@@ -351,7 +351,7 @@ HEADERS:
 
            `name`: string, name of the compare operation;
 
-**Here you can find the name of the available triggers. Channels with triggers are Sociotal and Xively. The following table shows some examples with the sociotal channel.**
+**Channels with triggers are Sociotal and Xively. The following table shows some “triggerName” examples for the sociotal channel.**
 
 | Channel | triggerName | description |
 |---------:|:-------------------------|:--------------|
