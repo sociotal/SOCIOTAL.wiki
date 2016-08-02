@@ -379,3 +379,6 @@ Response JSON:
   ]
 }
 ```
+
+![Figure 1 - Alter the IP address of the Context Manager](https://github.com/sociotal/SOCIOTAL/blob/master/components/gaitrecognitionenabler/documentation/images/alter_CM_ip.png)
+_**Figure 1 - Alter IP of CM**_
