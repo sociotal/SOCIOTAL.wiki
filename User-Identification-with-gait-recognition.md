@@ -393,3 +393,20 @@ _**Figure 1 - Alter the IP address of the Context Manager**_
 ## Certificate for secure communication with the Context Manager
 
 In order to post data securely to the Context Manager, some certificates are needed. These need to be placed in the root of the file system of the mobile device.
+
+# Operation
+
+![Figure 2 - App Screen](https://github.com/sociotal/SOCIOTAL/blob/master/components/gaitrecognitionenabler/documentation/images/app_screen.png)
+
+_**Figure 2 - App Screen**_
+
+Figure 2 displays the app screen.
+
+* Class: 0 for rightful user, 1 for imposter
+* Train Status: Current training status and whether training has been performed
+* Train Process: If training is being done, the current process that is occurring
+* Security Status: Current testing status and whether testing is being performed
+* Test Process: If testing is being done, the current process that is occurring
+* Current Activity: The current activity that the phone has detected using Google Play Services
+* Auth Result: A history of the authentication results. Black square for '''rightful user''', white square for '''imposter'''
+* A list of the time authentications occurred and their score.
