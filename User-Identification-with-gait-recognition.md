@@ -409,4 +409,5 @@ Figure 2 displays the app screen.
 * Test Process: If testing is being done, the current process that is occurring
 * Current Activity: The current activity that the phone has detected using Google Play Services
 * Auth Result: A history of the authentication results. Black square for '''rightful user''', white square for '''imposter'''
+* Current Test Score: The score from the last authentication
 * A list of the time authentications occurred and their score.
