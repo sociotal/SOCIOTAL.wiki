@@ -359,6 +359,13 @@ HEADERS:
 
            `actionName`: string, name of the action;
 
+**Here you can find the actionName and the description. Channels with actions are DebugChannel and Community Mail**
+
+|Channel   | actionName | description
+|-----------:|:-------------------------|:--------------|
+|DebugChannel    | logAction| print a message in the channel |
+|CommunityMailChannel | emailAction |Send email to community members|
+
 
  `label`: string, the message to send to the trigger Channel (required);
 
@@ -375,7 +382,7 @@ HEADERS:
   "action": 
              {
                "targetChannelId": "54d38e928ae5cd360fc3ec23",
-               "actionName": "consoleAction",
+               "actionName": "logAction",
                "arg": "you are driving nicely!!!" 
               },
   "label": "WHEN Speed greater than 56 DO mydebug.consoleAction('you are driving nicely!!!')" 
