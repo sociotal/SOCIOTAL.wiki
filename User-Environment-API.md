@@ -351,7 +351,17 @@ HEADERS:
 
            `name`: string, name of the compare operation;
 
-           `arg`: string, the argument to compare;
+**Here you can find the name of the available triggers. Channels with triggers are Sociotal and Xively**
+
+| Channel | triggerName | description |
+|---------:|:-------------------------|:--------------|
+|SociotalChannel| greaterThan| attribute greater than "check" value|
+|SociotalChannel| lessThan| attribute lesser than "check" value |
+|SociotalChannel| equalsTo| attribute equals to "check" value |
+|SociotalChannel| notEqualsTo| attribute not equals to "check" value |
+|SociotalChannel| stringEqualsTo| string attribute not equals to "check" value |
+
+           `check`: string, the argument to compare;
 
  `action`: JSON, where (required):
 
