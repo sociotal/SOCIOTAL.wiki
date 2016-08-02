@@ -351,7 +351,7 @@ HEADERS:
 
            `name`: string, name of the compare operation;
 
-**Here you can find the name of the available triggers. Channels with triggers are Sociotal and Xively**
+**Here you can find the name of the available triggers. Channels with triggers are Sociotal and Xively. The following table shows some examples with the sociotal channel.**
 
 | Channel | triggerName | description |
 |---------:|:-------------------------|:--------------|
@@ -369,12 +369,13 @@ HEADERS:
 
            `actionName`: string, name of the action;
 
-**Here you can find the actionName and the description. Channels with actions are DebugChannel and Community Mail**
+**Here you can find the actionName and the description. Channels with actions are DebugChannel, Community Mail Channel and Smartphone Channel**
 
 |Channel   | actionName | description
 |-----------:|:-------------------------|:--------------|
 |DebugChannel    | logAction| print a message in the channel |
 |CommunityMailChannel | emailAction |Send email to community members|
+|SmartphoneChannel | sendNotification |Send notification message to the phone|
 
 
  `label`: string, the message to send to the trigger Channel (required);
