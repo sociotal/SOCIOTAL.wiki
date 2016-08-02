@@ -1,6 +1,6 @@
 # User identification using the walking pattern
 
-The SocIoTal gait recognition app aims to identify the user based on the walking pattern. 
+The SocIoTal gait recognition app aims to identify the user based on the walking pattern. The executable .apk for the Android platform could be downloaded from the main repository at https://github.com/sociotal/gait-recognition/blob/master/deployment/application/gait_recognition.apk 
 
 The steps of the app are training then testing
 
