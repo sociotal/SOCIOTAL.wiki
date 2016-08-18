@@ -1,8 +1,8 @@
 # Trust Manager API
-Trust Manager (TM) is envisioned as a mixture of the REST webservice and logic with a set of different rules for building a reputation score. Generic model for rules enables mapping between provided JSON format and relational database for mining and extraction of rules previously added over a registration API. The crucial component that Trust Manager utilize to continuously maintain the updated version of score in respect to last attribute value changes is the SocIoTal Context Manager. 
+Trust Manager is a mixture of the REST webservice and logic with a set of different rules for building a reputation score. Generic model for rules enables mapping between provided JSON format and relational database for mining and extraction of rules previously added over a registration API. The crucial component that Trust Manager utilize to continuously maintain the updated version of score in respect to last attribute value changes is the SocIoTal Context Manager. 
 
 ## Rule registration
-Registration is a process that must be done for each application that consumes final reputation score and this is a first operation that initiates the start of the score quantification. THIS should be the first operation that initiates the start of reputation computation. Trust Manager is comparing two attribute values or attribute value against custom value and assigns 5 if condition is true and 1 if not. Final score is a mean of all conditions. 
+Registration is a process that must be done for each application that consumes final reputation score and this is a first operation that initiates the score quantification. Trust Manager is comparing two attribute values or attribute value against custom value and assigns 5 if condition is true and 1 if not. Final score is a mean of all conditions. 
 
 ```
 SERVER              SERVER_IP 
@@ -14,77 +14,23 @@ HEADERS
 Payload (example):
 ```
  
-[ 
-  { 
-    "applicationId":"iot_week",
-    "attribute":{ 
-      "deviceId":"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
-      "name":"SocialRelation"
-    },
+[{
+	"applicationId": "iot_week",
+	"attribute": {
+		"deviceId": "SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
+		"name": "SocialRelation"
+	},
 
-    "operandKeyword":"IS",
+	"operandKeyword": "IS",
+	"compareAttribute": {
+		"value": "SOCIAL",
+		"type": "String"
+	}
 
-    "compareAttribute":{ 
-         
-      "value":"SOCIAL",
-      "type":"String"
-    }
-    
-   
-  },
 
-  { 
-    "applicationId":"iot_week",
-    "attribute":{ 
-      "deviceId":"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_002",
-      "name":"SocialRelation"
-    },
-   
-   "operandKeyword":"IS",
 
-    "compareAttribute":{ 
-      "value":"PERSONAL",
-     "type":"String"
+}]
 
-    }    
-
-  },
-  
-  { 
-    "applicationId":"iot_week",
-    "attribute":{ 
-      "deviceId":"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_001",
-      "name":"SocialRelation"
-    },
-
-    "operandKeyword":"IS",
-
-    "compareAttribute":{ 
-         
-      "value":"SOCIAL",
-      "type":"String"
-    }
-    
-   
-  },
-
-  { 
-    "applicationId":"iot_week",
-    "attribute":{ 
-      "deviceId":"SocIoTal:UNIS:SmartphoneContext:VirtualSmartphoneContext_001",
-      "name":"SocialRelation"
-    },
-   
-   "operandKeyword":"IS",
-
-    "compareAttribute":{ 
-      "value":"PERSONAL",
-     "type":"String"
-
-    }    
-
-  }
-]
 
 ```
 The payload includes a list of rules elements, each one with the following information:
