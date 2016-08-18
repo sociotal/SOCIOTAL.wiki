@@ -44,7 +44,7 @@ Error Messages (status codes):
 |errorCode   | Message/additional info |
 |-----------:|:-------------------------|
 |200"OK"     |The request has been properly executed|
-|400"BAD REQUEST" | Any of the fields have been not properly performed.|
+|400"BAD REQUEST" | Any of the fields have been not properly formed.|
 
 ## Reputation query
 
