@@ -107,7 +107,40 @@ _**Fig 6. Log in SocIoTal WUE with Alice user**_
 _**Fig 7. Alice WUE dashboard**_
 
 Detailed information about the SocIoTal Web User Environment and the features it offers can be found on its SocIoTal WiKi page
-PENDING:: Add the modifyUser call to “change” the “name” attribute.
+NOTE: If you create the user through the WUE interface, you will need to set manually its internal “userName” attribute (automatically set to user ID value). To do this, you have to call SocIoTal ComM” modifyUser method to set this attribute as your real user name:
+1-	We need a token (not necessary linked to any community) that identifies us as platform user. This time, we will request it using the user ID (and simpleRequest method)
+POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
+Host: platform.sociotal.eu:8443 (https)
+Content-Type: application/json
+Cache-Control: no-cache
+Payload:
+{
+   "id":"ec1b1f1f-790a-498d-9393-fe9e7c1533d1",
+   "password":"passAlice",
+   "domainName":"Default"
+}
+Response: 13dae75cdabb4f4b8e6870bba6bb709f
+We can obtain the Alice (user) ID from Alice dashboard, by click on “Alice” name (top right corner)
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig8.png" width="500">
+ 
+_**Fig 8. Alice WUE dashboard**_
+
+2-	Once we have a valid token, we can call “modifyUser” method, setting the “userName” parameter the same you used in the WUE registration:
+PUT /SocIoTal_COMM_V1/USERS/modifyUser HTTP/1.1
+Host: platform.sociotal.eu:8443
+Accept: application/json
+Community-Token: 13dae75cdabb4f4b8e6870bba6bb709f
+Content-Type: application/json
+Cache-Control: no-cache
+{
+"userName":"Alice",
+"domainName":"Default",
+"active":true
+}
+Here, you can include as many parameters as you want to modify, following the same structure used in addUser method.
+
+
 
 ## Creating the Community
 Now we have created SocIoTal User Alice (username = Alice), we can start using SocIoTal Platform features. We have 2 complementary main options to start using it:
