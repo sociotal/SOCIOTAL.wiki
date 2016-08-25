@@ -45,7 +45,7 @@ The following diagram shows in one shot the different steps we will later descri
 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig2.png" width="500">
  
--**Fig 2. Demo schema**-
+_**Fig 2. Demo schema**_
 
 ## Create a SocIoTal User
 Previously to star with demo’s steps, we consider, SocIoTal user “Alice” already exists within the platform.
@@ -96,11 +96,14 @@ _**Fig 4. WUE Create user screen**_
 _**Fig 5. WUE create user confirmation screen**_
 
 c)	After checking your mail account and activate your new user (and SocIoTal account) you will be able to access SocIoTal Web User Interface and you will have already registered a user. You will see your dashboard and will have access to different SocIoTal Platform features. 
- 
-Fig 6.	Log in SocIoTal WUE with Alice user
 
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig6.png" width="500">
  
-Fig 7.	Alice WUE dashboard
+_**Fig 6. Log in SocIoTal WUE with Alice user**_
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig7.png" width="500">
+ 
+_**Fig 7. Alice WUE dashboard**_
 
 Detailed information about the SocIoTal Web User Environment and the features it offers can be found on its SocIoTal WiKi page
 PENDING:: Add the modifyUser call to “change” the “name” attribute.
@@ -178,31 +181,44 @@ Having as a response, the Id, name, Owner and domain where the new community has
 }
 
 From the WUE Alice dashboard (Fig 7) we can also create a community. Just, by clicking the “Create Community” button.
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig8.png" width="500">
  
-Fig 8.	MyFamily community creation screen
+_**Fig 8. MyFamily community creation screen**_
 
 After clicking the “Save” button, the “MyFamily” community will be created and you will be redirected the WUE communities screen (Fig 9), where all communities registered within the SocIoTal instance in use will be shown. The screen will first show those communities where you belong (notice that, in this use case, both communities, the one created directly with the Communities API and the one created through the WUE, appear) and you have access to, and later, all the available communities. To access any of the communities you have no membership, the system will send a notification (if you use the WUE) to that community owner, requesting access.
  
-Fig 9.	WUE screen listing all registered commuities
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig9.png" width="500">
+
+_**Fig 9. WUE screen listing all registered communities**_
 
 By clicking the “MyFamily” box name, you will access your community info, showing the owner, the current members, their roles and the domain the community (an all the members) belong to.
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig10.png" width="500">
  
-Fig 10.	WUE’s Community info screen
+_**Fig 10. WUE’s Community info screen**_
  
 The “x” button on the top right corner will delete your community.
 ## Add Members to the Community
 We will work, within this use case, with the “MyFamily” community. The idea now is to add other registered SocIoTal users to “MyFamily” community, in particular, Alice’s family, those we’re interested to be part of the application. To do this, we’ve created, following Create a SocIoTal User section and directly using Communities Manager API two new SocIoTal users, corresponding to two Alice relatives: Relative_01 and Relative_02.
 Using WUE, we access as Relative_01 user to its Dashboard
  
-Fig 11.	Alice’s Grandfather Tom (Relative_01 user) WUE dashboard
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig11.png" width="500">
+
+_**Fig 11. Alice’s Grandfather Tom (Relative_01 user) WUE dashboard**_
 
 And clicking “View Communities” we select “MyFamily” community, within SocIoTal Communities group
 MyFamily community screen [WUE FAILURE]
-Fig 12.	MyFamily Community membership request WUE screen
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig12.png" width="500">
+
+_**Fig 12. MyFamily Community membership request WUE screen**_
 
 As Relative_01 is not still a member of this community, by clicking the blue cross, the system will automatically send an email to Alice (the owner of the community) to accept user Realtive_01 as a member. Within the email sent, Alice will find a link (requires a web open session as Alice in the same PC to work) which directly adds the requestor user (Relative_01) to the selected community (MyFamily). After Alice execute this, Relative_01 will be part of the community and will be able to register devices and access registered devices within MyFamily.
  
-Fig 13.	Alice’s Grandfather Tom (Relative_01 user) list of communities
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig13.png" width="500">
+
+_** Fig 13. Alice’s Grandfather Tom (Relative_01 user) list of communities **_
 
 The same can be done using directly the SocIoTal ComM API (WUE uses these methods to internally add members and show communities info) [Supposing that we (Alice) already know the user (userName) we want to add to our community (MyFamily)]:
 1-	As “Alice” user, we request a Community-Token to operate with SocIoTal Communities. In this case, as we want to work with “MyFamily” community, the token must be scoped to this community
