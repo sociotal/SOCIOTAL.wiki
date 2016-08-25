@@ -353,7 +353,8 @@ Cache-Control: no-cache
 Once we’ve added both users (Relative_01 and Relative_02), the MyFamily community will look like this:
  
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig14.png" width="500">
-_**Fig 14.	MyFamily community info screen (WUE)**_
+
+_**Fig 14. MyFamily community info screen (WUE)**_
 
 ## Add Devices to the Community
 Now, Alice, Relative_01 and Relative_02 SocIoTal users will be able to register new devices and access provided info within MyFamily community. The process to register a new device is the same in any case. To carry on with the use case, we will use as SocIoTal Device the mobile phone of each member of the community, with the Android APK described in the tools section installed.
