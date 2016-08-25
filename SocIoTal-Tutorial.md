@@ -806,7 +806,7 @@ _**Fig 21. Channel creation to track Grandfather’s location**_
 
 Then, once saved, by clicking on “subscribe” text (Fig 21), the WUE automatically executes a subscription to the selected device and data will appear on the Data section of the screen every time new location info is sent to the SocIoTal CM by the “GrandPa” device.
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig22.png" width="750">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig22.jpg" width="750">
 
 _**Fig 22. WUE Channel information**_
 
