@@ -22,21 +22,27 @@ With this data, the app can first request a token for the pointed user within th
 Once the App has obtained a valid Community-Token from the SocIoTal Communities Manager, it executes a call to the SocIoTal Context Manager [updateContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#updatecontext) method including on its header the obtained Community-Token that identifies the user and the community where the update goes to and within its payload, the corresponding device Id that identifies the mobile terminal,  the attribute “location” with the GPS coordinates captured and the action “UPDATE” that allows the position update performing. This way, the GPS coordinates of this device will be updated every time we push the “click me!” button (if we want the app do it automatically every X seconds, we should modify its source code. This should be easy to do for any android programmer).
 
 In order to latter access this updated data, we should execute a SocIoTal Context Manager [queryContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#querycontext) or [extended queryContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#querycontext-by-entityid) including, on its header, a Community-Token valid for the initial SocIoTal pointed community, that only members of this community may obtain.
+
 ### The SocIoTal Integrated Platform instance
 In order to properly run the SocIoTal Test APK, we require an instance of SocIoTal Integrated Platform that includes, at least:
--	SocIoTal IdM, to support new user creations, identifications and authentications
--	SocIoTal Context Manager, to keep devices and manage provided context information
--	SocIoTal Commuities Manager, that allows the user to create and manage communities, as well as assign users and context entities to these communities
+-	[SocIoTal IdM](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Identity-Manager#sociotal-identity-manager), to support new user creations, identifications and authentications
+-	[SocIoTal Context Manager](https://github.com/sociotal/Context-Manager), to keep devices and manage provided context information
+-	[SocIoTal Commuities Manager](https://github.com/sociotal/CommunitiesManager), that allows the user to create and manage communities, as well as assign users and context entities to these communities
 In order to enhance the user experience when working with SocIoTal Integrated Platform, we will use its
--	SocIoTal Web User Environment that provides a simple user interface to create and execute most of the actions required to run the use case while makes easier the presentation layer.
+-	[SocIoTal Web User Environment](https://github.com/sociotal/SOCIOTAL/wiki/Web-User-Environment-Tutorial#1----the-web-user-environment) that provides a simple user interface to create and execute most of the actions required to run the use case while makes easier the presentation layer.
+
 Other SocIoTal components (trust manager, Security Framework, SocIoTal Enablers…) can be linked to this scenario to expand functionalities or to create a different one. This is up to the user imagination.
-SocIoTal project provides the user with a complete cloud instance of its Integrated platform, able to support all the methods, functionalities and capabilities required for this use case, as well as all those documented in the SocIoTal WiKi for all SocIoTal Components.
+
+SocIoTal project provides the user with a complete cloud instance of its Integrated platform, able to support all the methods, functionalities and capabilities required for this use case, as well as all those documented in the [SocIoTal WiKi](https://github.com/sociotal/SOCIOTAL/wiki#sociotal-api-documentation-hub) for all SocIoTal Components.
+
 The SocIoTal Integrated Platform to evaluate components and build applications url is:
 http://platform.sociotal.eu
 https://platform.sociotal.eu
+
 Directly executing this url will access the SocIoTal Web User Interface, either, over http or https protocol. For this demo we will use http, but the same can be done using https protocol.
 No direct access to SocIoTal IdM is required for this demo (these accesses will be done through the Web User Environment or the Communities Manager). To know more about accessing SocIoTal IdM refer to its WiKi section. 
-To access SocIoTal Context Manager and SocIoTal Communities Manager respective APIs (either over http or https), the IP and ports will be:
+
+To access [SocIoTal Context Manager](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager) and [SocIoTal Communities Manager](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager) respective APIs (either over http or https), the IP and ports will be:
 https://platform.sociotal.eu:8443/
 http://platform.sociotal.eu:3500/
 The respective linked SocIoTal WiKi pages will provide detailed information about how to execute the different methods played along this demo, including the provided specific information referred to the Cloud Instance.
@@ -51,8 +57,9 @@ _**Fig 2. Demo schema**_
 ## Create a SocIoTal User
 Previously to star with demo’s steps, we consider, SocIoTal user “Alice” already exists within the platform.
 To create a SocIoTal user you can use 2 alternative ways, both of them relaying on the same User’s directory (created user’s will be compatible).
-1-	Use the SocIoTal IdM Java libraries described in SocIoTal WiKi and create (or embed) your own code to register SocIoTal users within a given SocIoTal Integrated Platform. This is useful when creating your own apps.
-2-	Use the Communities Manager API and directly, through its “addUser” HTTP POST method create the required user
+
+1-	Use the [SocIoTal IdM Java libraries](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Identity-Manager#keyrockclient) described in SocIoTal WiKi and create (or embed) your own code to register SocIoTal users within a given SocIoTal Integrated Platform. This is useful when creating your own apps.
+2-	Use the [Communities Manager API](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#sociotal-communities-manager) and directly, through its “[addUser](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#register-a-user)” HTTP POST method create the required user
 SocIoTal SERVER     http://platform.sociotal.eu:3500/  
 POST                /SocIoTal_COMM_V1/USERS/addUser
 HEADERS             
@@ -107,7 +114,8 @@ _**Fig 6. Log in SocIoTal WUE with Alice user**_
  
 _**Fig 7. Alice WUE dashboard**_
 
-Detailed information about the SocIoTal Web User Environment and the features it offers can be found on its SocIoTal WiKi page
+Detailed information about the SocIoTal Web User Environment and the features it offers can be found on its [SocIoTal WiKi page](https://github.com/sociotal/SOCIOTAL/wiki/Web-User-Environment-Tutorial#1----the-web-user-environment)
+
 NOTE: If you create the user through the WUE interface, you will need to set manually its internal “userName” attribute (automatically set to user ID value). To do this, you have to call SocIoTal ComM” modifyUser method to set this attribute as your real user name:
 1-	We need a token (not necessary linked to any community) that identifies us as platform user. This time, we will request it using the user ID (and simpleRequest method)
 POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
@@ -144,9 +152,11 @@ Cache-Control: no-cache
 Here, you can include as many parameters as you want to modify, following the same structure used in addUser method.
 
 ## Creating the Community
+
 Now we have created SocIoTal User Alice (username = Alice), we can start using SocIoTal Platform features. We have 2 complementary main options to start using it:
+
 a)	We can do a login (userName/password) within the WUE, as shown in Create a SocIoTal User section, to access our dashboard and execute some of the available SocIoTal functionalities.
-b)	We can request a Community Token and directly use the SocIoTal Communities Manager and/or the Context Manager APIs to create communities, register devices, add users or share information.
+b)	We can request a Community Token and directly use the [SocIoTal Communities Manager](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#sociotal-communities-manager) and/or the [Context Manager APIs](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#sociotal-context-manager-api) to create communities, register devices, add users or share information.
 To request a token (initially not linked to any community) we can use any of the available methods:
 
 `POST /SocIoTal_COMM_V1/TOKEN/request HTTP/1.1
@@ -242,7 +252,7 @@ _**Fig 11. WUE’s Community info screen**_
  
 The “x” button on the top right corner will delete your community.
 ## Add Members to the Community
-We will work, within this use case, with the “MyFamily” community. The idea now is to add other registered SocIoTal users to “MyFamily” community, in particular, Alice’s family, those we’re interested to be part of the application. To do this, we’ve created, following Create a SocIoTal User section and directly using Communities Manager API two new SocIoTal users, corresponding to two Alice relatives: Relative_01 and Relative_02.
+We will work, within this use case, with the “MyFamily” community. The idea now is to add other registered SocIoTal users to “MyFamily” community, in particular, Alice’s family, those we’re interested to be part of the application. To do this, we’ve created, following Create a SocIoTal User section and directly using [Communities Manager API](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#sociotal-communities-manager) two new SocIoTal users, corresponding to two Alice relatives: Relative_01 and Relative_02.
 Using WUE, we access as Relative_01 user to its Dashboard
  
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig12.png" width="500">
@@ -317,7 +327,7 @@ This way, the retrieved Community-Token is linked to user Alice and MyFamily com
     "communityToken": "94c11d9264e2428799539ac906ac3fbb"
 }`
 
-2-	In order to add a user to a community, its user Id is required. We know the username (Relative_01) so, with the obtained Community-Token and the “Get user Info by Name” method, we will obtain the description of the user (and its id)
+2-	In order to add a user to a community, its user Id is required. We know the username (Relative_01) so, with the obtained Community-Token and the “[Get user Info by Name](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#get-user-info-by-name)” method, we will obtain the description of the user (and its id)
 
 `GET /SocIoTal_COMM_V1/USERS/getUserInfobyName/Relative_01 HTTP/1.1
 Host: platform.sociotal.eu:8443
@@ -536,7 +546,7 @@ _**Fig 19. Alice’s Grandfather SocIoTal Test apk capture**_
 •	DeviceID: the device ID we used when the device was registered in the pointed community. This app uses only the name (not the complete ID) the rest of the ID components are automatically set by this app.
 •	Domain: de domain ID where the user, de community and the device belong to (so far only “default” is allowed)
 This set of data is used by the app to form and execute the API calls required to update the data. In TOKEN URL and POST URL fields, we can set the instance of the platform we are working with. This instance should host the SocIoTal IdM where we registered the user, the SocIoTal ComM where we created the community and the SocIoTal CM storing the context element and information. This example uses the SocIoTal cloud instance (platform.sociotal.eu) and the apk supports only http. To use https or other SocIoTal instance, just modify these elements. When we push “Click Me!” button, the apk captures the location data and:
-1-	With provided User, Pass, Community and Domain data and the URL to the selected platform, creates and executes a token simpleRequest method:
+1-	With provided User, Pass, Community and Domain data and the URL to the selected platform, creates and executes a token [simpleRequest](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#simple-token-request-by-username) method:
 
 `POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
 Host: platform.sociotal.eu:3500
@@ -551,7 +561,7 @@ Cache-Control: no-cache
 
 *Notice the method uses “domainName” instead of “domain ID”. Currently “Default/default” is managed by the platform but the corresponding domain name/id will be easily obtained through an existing method (but not yet documented) provided by the Communities API.
 Response: fdc94b84c1a34af4becf220e87c03c18
-2-	The obtained Community Token identifies the user and the community. Now, the APK creates and executes the SocIoTal CM updateContext method
+2-	The obtained Community Token identifies the user and the community. Now, the APK creates and executes the SocIoTal CM [updateContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#updatecontext) method
 
 `POST /SocIoTal_CM_REST_V3/NGSI10_API/updateContext HTTP/1.1
 Host: platform.sociotal.eu:3500
@@ -579,10 +589,10 @@ Cache-Control: no-cache
 ### Accessing shared Mobile Location Data
 
 Data now is stored in the SocIoTal CM and protected by the Community-Token. In order to access information uploaded in the community, basically you can proceed in two “different” ways:
-a)	You can just directly query for the last update of any of the registered devices (or all in a row): queryContext method
-b)	You can subscribe and receive a notification every time a new data is available (asynchronous) or every X minutes (synchronous): subscribeContext method
+a)	You can just directly query for the last update of any of the registered devices (or all in a row): [queryContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#querycontext) method
+b)	You can subscribe and receive a notification every time a new data is available (asynchronous) or every X minutes (synchronous): [subscribeContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#subscribecontext) method
 To close this demo, we will show a direct query using the SocIoTal CM API (implementing Option A):
-1-	First, we need a Community-Token scoped to “MyFamily” community. We can use any of the methods already shown in this demo or documented in the Communities WiKi:
+1-	First, we need a Community-Token scoped to “MyFamily” community. We can use any of the methods already shown in this demo or documented in the [Communities WiKi](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#sociotal-communities-manager):
 
 `POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
 Host: platform.sociotal.eu:8443
@@ -596,7 +606,7 @@ Cache-Control: no-cache
 }`
 
 Response: bd0b8c10367b444486b0eaf0079a0275
-2-	Then, we can execute a simple queryContext (we will use here the EXTENDED queryContext) to ask for a concrete device:
+2-	Then, we can execute a simple queryContext (we will use here the [EXTENDED queryContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#querycontext-by-entityid)) to ask for a concrete device:
 
 `GET /SocIoTal_CM_REST_V3/EXTENDED/queryContext/SocIoTal:SAN:MobileLoc:GrandPa HTTP/1.1
 Host: platform.sociotal.eu:8443
@@ -663,14 +673,14 @@ Response
     ]
 }`
 
-And here we obtain the last update on GrandPa device. We can play with NGSI10 SocIoTal CM queryContext method to obtain all registered devices or perform any search. NGSI9 SocIoTal CM discoverContextAvailability will help on discover available devices and context information.
+And here we obtain the last update on GrandPa device. We can play with [NGSI10 SocIoTal CM queryContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#querycontext) method to obtain all registered devices or perform any search. [NGSI9 SocIoTal CM discoverContextAvailability](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#discovercontextavailability) will help on discover available devices and context information.
 By clicking on “View Details” of any of the presented devices on Fig 17, the WUE will show its related information and the last update.
  
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig20.png" width="500">
 
 _**Fig 20. Detailed info of a registered device, including context information**_
 
-In order to implement option B and automatically receive notifications on a “listener”, SocIoTal CM provides NGSI10 subscribeContext method. A “listener” is considered here as the URL of an endpoint able to receive and process an HTTP POST. When any subscription condition happens, SocIoTal CM will automatically send a HTTP POST to this specified URL including, as payload, the subscribed new context information.
+In order to implement option B and automatically receive notifications on a “listener”, SocIoTal CM provides [NGSI10 subscribeContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#subscribecontext) method. A “listener” is considered here as the URL of an endpoint able to receive and process an HTTP POST. When any subscription condition happens, SocIoTal CM will automatically send a HTTP POST to this specified URL including, as payload, the subscribed new context information.
 To perform a subscription to any device belonging to MyFamily (here we show ONCHANGE option), the steps are:
 1-	First, as in most operations involving communities, we need a Community-Token scoped to “MyFamily” community. This way, we will be able to access all devices registered within this community:
 
@@ -715,7 +725,7 @@ Cache-Control: no-cache
    "throttling": "PT5S"
 }`
 
-With this request, we’re asking SocIoTal CM to send an HTTP POST to http://193.143.201.50:3570/Callback_Apps/Listeners/LogWriterFile every time any change on “location” is reported by ANY MobileLoc belonging to SocIoTal:SAN deployment registered in MyFamily community. This is, when any of the three registered devices reports a new location.
+With this request, we’re asking SocIoTal CM to send an HTTP POST to [http://193.143.201.50:3570/Callback_Apps/Listeners/LogWriterFile](http://193.143.201.50:3570/Callback_Apps/Listeners/LogWriterFile) every time any change on “location” is reported by ANY MobileLoc belonging to SocIoTal:SAN deployment registered in MyFamily community. This is, when any of the three registered devices reports a new location.
 The response:
 
 `{
@@ -727,7 +737,7 @@ The response:
 }`
 
 Reports everything was fine and requested subscription was registered.
-These steps are performed by the WUE when creating a CHANNEL. By clicking on the blue chain (top right) on Fig 19, we create a channel for the selected device.
+These steps are performed by the WUE when creating a [CHANNEL](https://github.com/sociotal/SOCIOTAL/wiki/Web-User-Environment-Tutorial#3----channels). By clicking on the blue chain (top right) on Fig 19, we create a channel for the selected device.
  
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig21.png" width="500">
 
