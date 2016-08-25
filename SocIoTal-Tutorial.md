@@ -13,7 +13,7 @@ All the software required to play this demo is available to be tested by the use
 
 Can be downloaded from SocIoTal [GitHub](https://github.com/sociotal/Context-Manager/blob/master/deployment/application/app-debug.apk) and installed on an android smartphone supporting location services. For the sake of simplicity and focused on show how the SocIoTal Integrated platform works, we’ve designed a very simple interface where we can easily show the different actions an application like this should perform in order to send data to the SocIoTal Context manager. The figure below shows a capture of this SocIoTal_Test APK
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig1.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig1.png" width="1000">
 
 _**Fig 1.	SocIoTal Test APK for the demo**_
  
@@ -74,7 +74,7 @@ The main target of this demo is to introduce the user to the basic main features
 
 The following diagram shows in one shot the different steps we will later describe in order to execute the complete demo.
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig2.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig2.png" width="1000">
  
 _**Fig 2. Demo schema**_
 
@@ -117,27 +117,27 @@ Web User Environment (WUE) allows the user to register their identities, providi
 
 a)	Call http://platform.sociotal.eu
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig3.png" width="500"> 
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig3.png" width="1000"> 
 
 _**Fig 3. Web User Environment-WUE- (platform.sociotal.eu) log in screen**_
 
 b)	Press “Sign Up” and fill the minimum required data (username, password and email address)
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig4.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig4.png" width="1000">
 
 _**Fig 4. WUE Create user screen**_
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig5.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig5.png" width="1000">
  
 _**Fig 5. WUE create user confirmation screen**_
 
 c)	After checking your mail account and activate your new user (and SocIoTal account) you will be able to access SocIoTal Web User Interface and you will have already registered a user. You will see your dashboard and will have access to different SocIoTal Platform features. 
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig6.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig6.png" width="1000">
  
 _**Fig 6. Log in SocIoTal WUE with Alice user**_
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig7.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig7.png" width="1000">
  
 _**Fig 7. Alice WUE dashboard**_
 
@@ -160,7 +160,7 @@ Payload:
 Response: 13dae75cdabb4f4b8e6870bba6bb709f
 We can obtain the Alice (user) ID from Alice dashboard, by click on “Alice” name (top right corner)
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig8.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig8.png" width="1000">
  
 _**Fig 8. Alice WUE dashboard**_
 
@@ -266,19 +266,19 @@ Having as a response, the Id, name, Owner and domain where the new community has
 
 From the WUE Alice dashboard (Fig 7) we can also create a community. Just, by clicking the “Create Community” button.
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig9.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig9.png" width="1000">
  
 _**Fig 9. MyFamily community creation screen**_
 
 After clicking the “Save” button, the “MyFamily” community will be created and you will be redirected the WUE communities screen (Fig 9), where all communities registered within the SocIoTal instance in use will be shown. The screen will first show those communities where you belong (notice that, in this use case, both communities, the one created directly with the Communities API and the one created through the WUE, appear) and you have access to, and later, all the available communities. To access any of the communities you have no membership, the system will send a notification (if you use the WUE) to that community owner, requesting access.
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig10.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig10.png" width="1000">
 
 _**Fig 10. WUE screen listing all registered communities**_
 
 By clicking the “MyFamily” box name, you will access your community info, showing the owner, the current members, their roles and the domain the community (an all the members) belong to.
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig11.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig11.png" width="1000">
  
 _**Fig 11. WUE’s Community info screen**_
  
@@ -290,20 +290,20 @@ We will work, within this use case, with the “MyFamily” community. The idea 
 
 Using WUE, we access as Relative_01 user to its Dashboard
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig12.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig12.png" width="1000">
 
 _**Fig 12. Alice’s Grandfather Tom (Relative_01 user) WUE dashboard**_
 
 And clicking “View Communities” we select “MyFamily” community, within SocIoTal Communities group
 MyFamily community screen [WUE FAILURE]
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig13.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig13.png" width="1000">
 
 _**Fig 13. MyFamily Community membership request WUE screen**_
 
 As Relative_01 is not still a member of this community, by clicking the blue cross, the system will automatically send an email to Alice (the owner of the community) to accept user Realtive_01 as a member. Within the email sent, Alice will find a link (requires a web open session as Alice in the same PC to work) which directly adds the requestor user (Relative_01) to the selected community (MyFamily). After Alice execute this, Relative_01 will be part of the community and will be able to register devices and access registered devices within MyFamily.
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig14.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig14.png" width="1000">
 
 _**Fig 14. Alice’s Grandfather Tom (Relative_01 user) list of communities**_
 
@@ -447,7 +447,7 @@ The response now will point the role, the community and the user we’ve just ad
 
 Once we’ve added both users (Relative_01 and Relative_02), the MyFamily community will look like this:
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig15.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig15.png" width="1000">
 
 _**Fig 15. MyFamily community info screen (WUE)**_
 
@@ -457,13 +457,13 @@ Now, Alice, Relative_01 and Relative_02 SocIoTal users will be able to register 
 
 Using the WUE (from any of these three users) and accessing the Device Screen (Fig 15), just click the blue cross on the top right corner.
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig16.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig16.png" width="1000">
 
 _**Fig 16.	Relative_01 WUE Device screen**_
 
 Let’s use a blank template to register the device and fill the different boxes according to what we want to register. Within this use case, the Mobile App has been internally programmed (this cannot be changed without modifying the code of the APK) to work in SocIoTal project, belonging to SAN deployment and as urn:x-org:sociotal:resource:MobileLoc context type, but we can use the Entity Name we consider best. With all of this, the Relative_01 complete Entity ID will be SocIoTal:SAN:MobileLoc:GrandPa. The community box will let us register this device within any of the communities we belong to (or by default, in the “open” one). We select here MyFamily, so, only MyFamily members will be able to access it. In “Attributes” menu (click the blue cross) we will select “Location” attribute, since this will be the data the device will share.
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig17.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig17.png" width="1000">
 
 _**Fig 17. WUE Device registration template**_
 
@@ -565,7 +565,7 @@ Response
 
 After registering a device for every community member, MyFamily community have three members: Alice, Relative_01 (Grandfather) and Relative_02 (Mother) and three devices: “GrandPa”, “Mother” and “Alice”.
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig18.png" width="500"> 
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig18.png" width="1000"> 
 
 _**Fig 18. Devices registered in MyFamily community (from Alice dashboard)**_
 
@@ -581,7 +581,7 @@ The SocIoTal Test APK described in “The Android APK” section is intended to 
 
 Executing SocIoTal Test app in Grandfather’s mobile and using Grandfather’s SocIoTal user (Relative_01) we fill the data required by the app:
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig19.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig19.png" width="1000">
 
 _**Fig 19. Alice’s Grandfather SocIoTal Test apk capture**_
 
@@ -732,7 +732,7 @@ And here we obtain the last update on GrandPa device. We can play with [NGSI10 S
 
 By clicking on “View Details” of any of the presented devices on Fig 17, the WUE will show its related information and the last update.
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig20.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig20.png" width="1000">
 
 _**Fig 20. Detailed info of a registered device, including context information**_
 
@@ -800,13 +800,13 @@ Reports everything was fine and requested subscription was registered.
 
 These steps are performed by the WUE when creating a [CHANNEL](https://github.com/sociotal/SOCIOTAL/wiki/Web-User-Environment-Tutorial#3----channels). By clicking on the blue chain (top right) on Fig 19, we create a channel for the selected device.
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig21.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig21.png" width="1000">
 
 _**Fig 21. Channel creation to track Grandfather’s location**_
 
 Then, once saved, by clicking on “subscribe” text (Fig 21), the WUE automatically executes a subscription to the selected device and data will appear on the Data section of the screen every time new location info is sent to the SocIoTal CM by the “GrandPa” device.
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig22.jpg" width="1000">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig22.png" width="1000">
 
 _**Fig 22. WUE Channel information**_
 
