@@ -218,7 +218,7 @@ As Relative_01 is not still a member of this community, by clicking the blue cro
  
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig13.png" width="500">
 
-_** Fig 13. Alice’s Grandfather Tom (Relative_01 user) list of communities **_
+_**Fig 13. Alice’s Grandfather Tom (Relative_01 user) list of communities **_
 
 The same can be done using directly the SocIoTal ComM API (WUE uses these methods to internally add members and show communities info) [Supposing that we (Alice) already know the user (userName) we want to add to our community (MyFamily)]:
 1-	As “Alice” user, we request a Community-Token to operate with SocIoTal Communities. In this case, as we want to work with “MyFamily” community, the token must be scoped to this community
