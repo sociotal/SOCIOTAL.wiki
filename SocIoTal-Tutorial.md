@@ -1,10 +1,16 @@
 #SocIoTal: Communities Manager & Context Manager Demo
 This document intends to present the main functionalities of the SocIoTal Communities, playing a demonstrator about a SocIoTal application that involves also (and also demonstrates a set of functionalities) the SocIoTal Context Manager and the SocIoTal Web User Environment. All the here presented functionalities conform only a subset of all capabilities offered by the SocIoTal integrated platform. Expanded information can be found in SocIoTal GitHub
+
 ## The scenario
+
 Within the proposed scenario, Alice is a SocIoTal user that plans to build, over SocIoTal platform, an application for her closer relatives. Alice’s grandfather has Alzheimer’s disease and, due to this, he sometimes suffers from sudden episodes of disorientation and confusion when he walks outside home. In order to help her family to take care of her grandfather and avoid him to get lost, Alice has programmed an easy android app to be installed in her relative’s smartphones, and mainly in her grandfather’s one. This app is able to capture the GPS coordinates and send it every 2 minutes. Supported by SocIoTal platform, she plans to create a SocIoTal Community, made up of her family members, install her application on their smartphones, register them within her Community and share here the position of each one. This way, every Alice relative (and ONLY Alice’s relatives) will easily know the last valid position of each other relative, including Alice’s grandfather, what helps to find him if necessary.
+
 ## The tools
+
 All the software required to play this demo is available to be tested by the user. All this software is fully operative and could be used to extend, complement and even inspire other use cases and applications, but its main objective is to help on understand SocIoTal and what can this project offer to final users.
+
 ### The Android APK
+
 Can be downloaded from SocIoTal [GitHub](https://github.com/sociotal/Context-Manager/blob/master/deployment/application/app-debug.apk) and installed on an android smartphone supporting location services. For the sake of simplicity and focused on show how the SocIoTal Integrated platform works, we’ve designed a very simple interface where we can easily show the different actions an application like this should perform in order to send data to the SocIoTal Context manager. The figure below shows a capture of this SocIoTal_Test APK
 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig1.png" width="500">
@@ -14,21 +20,32 @@ _**Fig 1.	SocIoTal Test APK for the demo**_
 
 
 In order to be able to send a captured GPS position to the specified SocIoTal Context Manager and this captured data will be shared only within a given SocIoTal Community, the app requires:
+
 1-	A valid SocIoTal user (User field) plus its corresponding password (Pass field)
+
 2-	An existing SocIoTal Community, given by its Community name (Community field)
+
 3-	A device ID (just the last name of the complete ID) identifying the mobile terminal sending the data (DeviceID field) and that belongs to the pointed community. This ID will be created when we first register the device.
+
 4-	The domain id (Domain field) the community and the user have been created (currently, only default domain is available)
+
 With this data, the app can first request a token for the pointed user within the specified community. The Token URL field points to the SocIoTal’s Communities Manager instance where the community was created and the SocIoTal IdM that hosts the user. It executes the Communities Manager [simpleRequest](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#simple-token-request-by-username) method to obtain the Community-Token that authenticates the user and identifies it as member of the pointed community. If the user and password are correct and belong to the pointed SocIoTal Community, this method will retrieve directly a valid Community-Token.
+
 Once the App has obtained a valid Community-Token from the SocIoTal Communities Manager, it executes a call to the SocIoTal Context Manager [updateContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#updatecontext) method including on its header the obtained Community-Token that identifies the user and the community where the update goes to and within its payload, the corresponding device Id that identifies the mobile terminal,  the attribute “location” with the GPS coordinates captured and the action “UPDATE” that allows the position update performing. This way, the GPS coordinates of this device will be updated every time we push the “click me!” button (if we want the app do it automatically every X seconds, we should modify its source code. This should be easy to do for any android programmer).
 
 In order to latter access this updated data, we should execute a SocIoTal Context Manager [queryContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#querycontext) or [extended queryContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#querycontext-by-entityid) including, on its header, a Community-Token valid for the initial SocIoTal pointed community, that only members of this community may obtain.
 
 ### The SocIoTal Integrated Platform instance
+
 In order to properly run the SocIoTal Test APK, we require an instance of SocIoTal Integrated Platform that includes, at least:
+
 -	[SocIoTal IdM](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Identity-Manager#sociotal-identity-manager), to support new user creations, identifications and authentications
+
 -	[SocIoTal Context Manager](https://github.com/sociotal/Context-Manager), to keep devices and manage provided context information
+
 -	[SocIoTal Commuities Manager](https://github.com/sociotal/CommunitiesManager), that allows the user to create and manage communities, as well as assign users and context entities to these communities
 In order to enhance the user experience when working with SocIoTal Integrated Platform, we will use its
+
 -	[SocIoTal Web User Environment](https://github.com/sociotal/SOCIOTAL/wiki/Web-User-Environment-Tutorial#1----the-web-user-environment) that provides a simple user interface to create and execute most of the actions required to run the use case while makes easier the presentation layer.
 
 Other SocIoTal components (trust manager, Security Framework, SocIoTal Enablers…) can be linked to this scenario to expand functionalities or to create a different one. This is up to the user imagination.
@@ -40,14 +57,21 @@ http://platform.sociotal.eu
 https://platform.sociotal.eu
 
 Directly executing this url will access the SocIoTal Web User Interface, either, over http or https protocol. For this demo we will use http, but the same can be done using https protocol.
+
 No direct access to SocIoTal IdM is required for this demo (these accesses will be done through the Web User Environment or the Communities Manager). To know more about accessing SocIoTal IdM refer to its WiKi section. 
 
 To access [SocIoTal Context Manager](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager) and [SocIoTal Communities Manager](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager) respective APIs (either over http or https), the IP and ports will be:
+
 https://platform.sociotal.eu:8443/
+
 http://platform.sociotal.eu:3500/
+
 The respective linked SocIoTal WiKi pages will provide detailed information about how to execute the different methods played along this demo, including the provided specific information referred to the Cloud Instance.
+
 # Playing the Demo
+
 The main target of this demo is to introduce the user to the basic main features of SocIoTal Integrated Platform while, at the same time, provides (and guides) them with the access to the Cloud Instance of this platform and the tools to build their apps or even their own SocIoTal instances.
+
 The following diagram shows in one shot the different steps we will later describe in order to execute the complete demo.
 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig2.png" width="500">
@@ -55,10 +79,12 @@ The following diagram shows in one shot the different steps we will later descri
 _**Fig 2. Demo schema**_
 
 ## Create a SocIoTal User
+
 Previously to star with demo’s steps, we consider, SocIoTal user “Alice” already exists within the platform.
 To create a SocIoTal user you can use 2 alternative ways, both of them relaying on the same User’s directory (created user’s will be compatible).
 
 1-	Use the [SocIoTal IdM Java libraries](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Identity-Manager#keyrockclient) described in SocIoTal WiKi and create (or embed) your own code to register SocIoTal users within a given SocIoTal Integrated Platform. This is useful when creating your own apps.
+
 2-	Use the [Communities Manager API](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#sociotal-communities-manager) and directly, through its “[addUser](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#register-a-user)” HTTP POST method create the required user
 SocIoTal SERVER     http://platform.sociotal.eu:3500/  
 POST                /SocIoTal_COMM_V1/USERS/addUser
@@ -88,6 +114,7 @@ Payload (example)
 }`
 
 Web User Environment (WUE) allows the user to register their identities, providing a user interface that makes more friendly the new user registration. Behind this interface, one of the above mentioned methods is used.
+
 a)	Call http://platform.sociotal.eu
 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig3.png" width="500"> 
