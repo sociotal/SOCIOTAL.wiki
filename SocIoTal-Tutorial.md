@@ -13,7 +13,7 @@ All the software required to play this demo is available to be tested by the use
 
 Can be downloaded from SocIoTal [GitHub](https://github.com/sociotal/Context-Manager/blob/master/deployment/application/app-debug.apk) and installed on an android smartphone supporting location services. For the sake of simplicity and focused on show how the SocIoTal Integrated platform works, we’ve designed a very simple interface where we can easily show the different actions an application like this should perform in order to send data to the SocIoTal Context manager. The figure below shows a capture of this SocIoTal_Test APK
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig1.png" width="500">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig1.png" width="250">
 
 _**Fig 1.	SocIoTal Test APK for the demo**_
  
