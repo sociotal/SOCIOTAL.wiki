@@ -74,7 +74,7 @@ The main target of this demo is to introduce the user to the basic main features
 
 The following diagram shows in one shot the different steps we will later describe in order to execute the complete demo.
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig2.png" width="1000">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig2.png" width="500">
  
 _**Fig 2. Demo schema**_
 
