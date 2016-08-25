@@ -581,7 +581,7 @@ The SocIoTal Test APK described in “The Android APK” section is intended to 
 
 Executing SocIoTal Test app in Grandfather’s mobile and using Grandfather’s SocIoTal user (Relative_01) we fill the data required by the app:
  
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig19.png" width="1000">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig19.png" width="250">
 
 _**Fig 19. Alice’s Grandfather SocIoTal Test apk capture**_
 
