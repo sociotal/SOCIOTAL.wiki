@@ -42,8 +42,11 @@ The respective linked SocIoTal WiKi pages will provide detailed information abou
 # Playing the Demo
 The main target of this demo is to introduce the user to the basic main features of SocIoTal Integrated Platform while, at the same time, provides (and guides) them with the access to the Cloud Instance of this platform and the tools to build their apps or even their own SocIoTal instances.
 The following diagram shows in one shot the different steps we will later describe in order to execute the complete demo.
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig2.png" width="500">
  
-Fig 2.	Demo schema
+-**Fig 2. Demo schema**-
+
 ## Create a SocIoTal User
 Previously to star with demo’s steps, we consider, SocIoTal user “Alice” already exists within the platform.
 To create a SocIoTal user you can use 2 alternative ways, both of them relaying on the same User’s directory (created user’s will be compatible).
@@ -77,15 +80,20 @@ Payload (example)
 
 Web User Environment (WUE) allows the user to register their identities, providing a user interface that makes more friendly the new user registration. Behind this interface, one of the above mentioned methods is used.
 a)	Call http://platform.sociotal.eu
- 
-Fig 3.	Web User Environment-WUE- (platform.sociotal.eu) log in screen
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig3.png" width="500"> 
+
+_**Fig 3. Web User Environment-WUE- (platform.sociotal.eu) log in screen**_
 
 b)	Press “Sign Up” and fill the minimum required data (username, password and email address)
  
-Fig 4.	WUE Create user screen
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig4.png" width="500">
 
+_**Fig 4. WUE Create user screen**_
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig5.png" width="500">
  
-Fig 5.	WUE create user confirmation screen
+_**Fig 5. WUE create user confirmation screen**_
 
 c)	After checking your mail account and activate your new user (and SocIoTal account) you will be able to access SocIoTal Web User Interface and you will have already registered a user. You will see your dashboard and will have access to different SocIoTal Platform features. 
  
