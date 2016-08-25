@@ -1,0 +1,12 @@
+# SocIoTal: Communities Manager & Context Manager Demo
+This document intends to present the main functionalities of the SocIoTal Communities, playing a demonstrator about a SocIoTal application that involves also (and also demonstrates a set of functionalities) the SocIoTal Context Manager and the SocIoTal Web User Environment. All the here presented functionalities conform only a subset of all capabilities offered by the SocIoTal integrated platform. Expanded information can be found in SocIoTal GitHub
+##	The scenario
+Within the proposed scenario, Alice is a SocIoTal user that plans to build, over SocIoTal platform, an application for her closer relatives. Alice’s grandfather has Alzheimer’s disease and, due to this, he sometimes suffers from sudden episodes of disorientation and confusion when he walks outside home. In order to help her family to take care of her grandfather and avoid him to get lost, Alice has programmed an easy android app to be installed in her relative’s smartphones, and mainly in her grandfather’s one. This app is able to capture the GPS coordinates and send it every 2 minutes. Supported by SocIoTal platform, she plans to create a SocIoTal Community, made up of her family members, install her application on their smartphones, register them within her Community and share here the position of each one. This way, every Alice relative (and ONLY Alice’s relatives) will easily know the last valid position of each other relative, including Alice’s grandfather, what helps to find him if necessary.
+##	The tools
+All the software required to play this demo is available to be tested by the user. All this software is fully operative and could be used to extend, complement and even inspire other use cases and applications, but its main objective is to help on understand SocIoTal and what can this project offer to final users.
+###	The Android APK
+Can be downloaded from SocIoTal GitHub (link) and installed on an android smartphone supporting location services. For the sake of simplicity and focused on show how the SocIoTal Integrated platform works, we’ve designed a very simple interface where we can easily show the different actions an application like this should perform in order to send data to the SocIoTal Context manager. The figure below shows a capture of this SocIoTal_Test APK
+ 
+![](https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/apk_demo.png)
+_**Figure 2 - The SocIoTal Web User Environment Dashboard**_
+
