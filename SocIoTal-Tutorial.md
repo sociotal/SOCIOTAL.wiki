@@ -352,17 +352,22 @@ Cache-Control: no-cache
 
 Once we’ve added both users (Relative_01 and Relative_02), the MyFamily community will look like this:
  
-Fig 14.	MyFamily community info screen (WUE)
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig14.png" width="500">
+_**Fig 14.	MyFamily community info screen (WUE)**_
 
 ## Add Devices to the Community
 Now, Alice, Relative_01 and Relative_02 SocIoTal users will be able to register new devices and access provided info within MyFamily community. The process to register a new device is the same in any case. To carry on with the use case, we will use as SocIoTal Device the mobile phone of each member of the community, with the Android APK described in the tools section installed.
 Using the WUE (from any of these three users) and accessing the Device Screen (Fig 15), just click the blue cross on the top right corner.
  
-Fig 15.	Relative_01 WUE Device screen
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig15.png" width="500">
+
+_**Fig 15.	Relative_01 WUE Device screen**_
 
 Let’s use a blank template to register the device and fill the different boxes according to what we want to register. Within this use case, the Mobile App has been internally programmed (this cannot be changed without modifying the code of the APK) to work in SocIoTal project, belonging to SAN deployment and as urn:x-org:sociotal:resource:MobileLoc context type, but we can use the Entity Name we consider best. With all of this, the Relative_01 complete Entity ID will be SocIoTal:SAN:MobileLoc:GrandPa. The community box will let us register this device within any of the communities we belong to (or by default, in the “open” one). We select here MyFamily, so, only MyFamily members will be able to access it. In “Attributes” menu (click the blue cross) we will select “Location” attribute, since this will be the data the device will share.
  
-Fig 16.	WUE Device registration template
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig16.png" width="500">
+
+_**Fig 16. WUE Device registration template**_
 
 Just click “save” button and the system will ask us if we want to create a “channel” for this new entity. This channel will be used later to access (from the WUE session of the current user) the data uploaded by this device.
 Using the SocIoTal CM API, the steps will be:
@@ -453,8 +458,10 @@ Response
 }
 
 After registering a device for every community member, MyFamily community have three members: Alice, Relative_01 (Grandfather) and Relative_02 (Mother) and three devices: “GrandPa”, “Mother” and “Alice”.
- 
-Fig 17.	Devices registered in MyFamily community (from Alice dashboard)
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig17.png" width="500"> 
+
+_**Fig 17. Devices registered in MyFamily community (from Alice dashboard)**_
 
 Notice that you have to belong to “MyFamily” community to see the devices registered in the community. Otherwise, you will only see the community name.
 ## Sharing Information within the Community
@@ -463,7 +470,9 @@ Now, we have created the community as the environment where data will be shared,
 The SocIoTal Test APK described in “The Android APK” section is intended to provide a quick and easy look at the way data is uploaded/updated in the SocIoTal integrated platform. What this apk does is just UPDATE the data of an already registered context entity with new information captured. This is, previously to properly run the APK, we have registered the entity we want to update within the platform and in the corresponding community (as done in “Add Devices to the Community” section). Taking this into account, we’re going to update the location data of GrandPa device (the mobile phone belonging to Alice Grandfather).
 Executing SocIoTal Test app in Grandfather’s mobile and using Grandfather’s SocIoTal user (Relative_01) we fill the data required by the app:
  
-Fig 18.	Alice’s Grandfather SocIoTal Test apk capture
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig18.png" width="500">
+
+_**Fig 18. Alice’s Grandfather SocIoTal Test apk capture**_
 
 •	User: the userName defined when creating the user
 •	Pass: the password defined when creating the user
@@ -593,7 +602,9 @@ Response
 And here we obtain the last update on GrandPa device. We can play with NGSI10 SocIoTal CM queryContext method to obtain all registered devices or perform any search. NGSI9 SocIoTal CM discoverContextAvailability will help on discover available devices and context information.
 By clicking on “View Details” of any of the presented devices on Fig 17, the WUE will show its related information and the last update.
  
-Fig 19.	Detailed info of a registered device, including context information
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig19.png" width="500">
+
+_**Fig 19. Detailed info of a registered device, including context information**_
 
 In order to implement option B and automatically receive notifications on a “listener”, SocIoTal CM provides NGSI10 subscribeContext method. A “listener” is considered here as the URL of an endpoint able to receive and process an HTTP POST. When any subscription condition happens, SocIoTal CM will automatically send a HTTP POST to this specified URL including, as payload, the subscribed new context information.
 To perform a subscription to any device belonging to MyFamily (here we show ONCHANGE option), the steps are:
@@ -651,9 +662,13 @@ The response:
 Reports everything was fine and requested subscription was registered.
 These steps are performed by the WUE when creating a CHANNEL. By clicking on the blue chain (top right) on Fig 19, we create a channel for the selected device.
  
-Fig 20.	Channel creation to track Grandfather’s location
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig20.png" width="500">
+
+_**Fig 20. Channel creation to track Grandfather’s location**_
 
 Then, once saved, by clicking on “subscribe” text (Fig 21), the WUE automatically executes a subscription to the selected device and data will appear on the Data section of the screen every time new location info is sent to the SocIoTal CM by the “GrandPa” device.
  
-Fig 21.	WUE Channel information
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig21.png" width="500">
+
+_**Fig 21. WUE Channel information**_
 
