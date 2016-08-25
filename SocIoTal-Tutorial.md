@@ -117,7 +117,7 @@ Web User Environment (WUE) allows the user to register their identities, providi
 
 a)	Call http://platform.sociotal.eu
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig3.png" width="500"> 
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig3.png" width="1000"> 
 
 _**Fig 3. Web User Environment-WUE- (platform.sociotal.eu) log in screen**_
 
