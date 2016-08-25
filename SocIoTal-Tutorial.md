@@ -5,7 +5,7 @@ Within the proposed scenario, Alice is a SocIoTal user that plans to build, over
 ## The tools
 All the software required to play this demo is available to be tested by the user. All this software is fully operative and could be used to extend, complement and even inspire other use cases and applications, but its main objective is to help on understand SocIoTal and what can this project offer to final users.
 ### The Android APK
-Can be downloaded from SocIoTal GitHub (link) and installed on an android smartphone supporting location services. For the sake of simplicity and focused on show how the SocIoTal Integrated platform works, we’ve designed a very simple interface where we can easily show the different actions an application like this should perform in order to send data to the SocIoTal Context manager. The figure below shows a capture of this SocIoTal_Test APK
+Can be downloaded from SocIoTal [GitHub](https://github.com/sociotal/Context-Manager/blob/master/deployment/application/app-debug.apk) and installed on an android smartphone supporting location services. For the sake of simplicity and focused on show how the SocIoTal Integrated platform works, we’ve designed a very simple interface where we can easily show the different actions an application like this should perform in order to send data to the SocIoTal Context manager. The figure below shows a capture of this SocIoTal_Test APK
 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig1.png" width="500">
 
