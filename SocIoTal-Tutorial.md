@@ -8,9 +8,10 @@ All the software required to play this demo is available to be tested by the use
 Can be downloaded from SocIoTal GitHub (link) and installed on an android smartphone supporting location services. For the sake of simplicity and focused on show how the SocIoTal Integrated platform works, we’ve designed a very simple interface where we can easily show the different actions an application like this should perform in order to send data to the SocIoTal Context manager. The figure below shows a capture of this SocIoTal_Test APK
 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/fig1.png" width="500">
-_**Figure 1 - The Channels page**_
+
+_**Fig 1.	SocIoTal Test APK for the demo**_
  
-Fig 1.	SocIoTal Test APK for the demo
+
 
 In order to be able to send a captured GPS position to the specified SocIoTal Context Manager and this captured data will be shared only within a given SocIoTal Community, the app requires:
 1-	A valid SocIoTal user (User field) plus its corresponding password (Pass field)
