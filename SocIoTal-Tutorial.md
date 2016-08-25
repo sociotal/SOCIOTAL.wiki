@@ -58,6 +58,7 @@ HEADERS
                     Content-type       application/json
 
 Payload (example)
+
 `{
 "userName":"Alice",
 "nickName":"aliceTest",
@@ -118,13 +119,15 @@ Content-Type: application/json
 Cache-Control: no-cache
 
 Payload:
-{
+
+`{
    "userName":"Alice",
    "password":"passAlice",
    "domainName":"Default"
-}
+}`
  We will get the UUID token that later will be used in further HTTP Requests and identifies and authenticates Alice:
-{
+
+`{
     "values": {
         "token": {
             "methods": [
@@ -146,7 +149,7 @@ Payload:
         }
     },
     "communityToken": "f6dfacabaa8f4fe6a783051b38770d5f"
-}
+}`
 With this token, we can create directly a community using “create” method:
 POST /SocIoTal_COMM_V1/COMMUNITIES/create HTTP/1.1
 Host: platform.sociotal.eu:8443 (https)
@@ -154,7 +157,7 @@ Content-Type: application/json
 Community-Token: f6dfacabaa8f4fe6a783051b38770d5f
 Cache-Control: no-cache
 
-{
+`{
 "description":"Alice Own Comm",
 "communityName": "AliceOwn",
 "contact":{
@@ -163,9 +166,10 @@ Cache-Control: no-cache
 "extraData":{
     "extradesc":"This is reserved for Alice purposes"
     }
-}
+}`
 Having as a response, the Id, name, Owner and domain where the new community has been created
-{
+
+`{
     "community": {
         "id": "48ed9867307848caa43e3311d83130b1",
         "name": "AliceOwn"
@@ -178,7 +182,7 @@ Having as a response, the Id, name, Owner and domain where the new community has
         "id": "86f27b97-b8e4-4290-88d0-63625c6d73b3",
         "userName": "Alice"
     }
-}
+}`
 
 From the WUE Alice dashboard (Fig 7) we can also create a community. Just, by clicking the “Create Community” button.
 
@@ -235,7 +239,8 @@ Cache-Control: no-cache
 }
   
 This way, the retrieved Community-Token is linked to user Alice and MyFamily community
-{
+
+`{
     "values": {
         "token": {
             "methods": [
@@ -271,7 +276,7 @@ This way, the retrieved Community-Token is linked to user Alice and MyFamily com
         }
     },
     "communityToken": "94c11d9264e2428799539ac906ac3fbb"
-}
+}`
 
 2-	In order to add a user to a community, its user Id is required. We know the username (Relative_01) so, with the obtained Community-Token and the “Get user Info by Name” method, we will obtain the description of the user (and its id)
 GET /SocIoTal_COMM_V1/USERS/getUserInfobyName/Relative_01 HTTP/1.1
