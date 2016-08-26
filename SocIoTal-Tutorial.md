@@ -92,7 +92,8 @@ HEADERS
                     Content-type       application/json
 
 Payload (example)
-```json{
+```json
+{
 "userName":"Alice",
 "nickName":"aliceTest",
 "formatted": "Alice Community Testing",
@@ -110,7 +111,8 @@ Payload (example)
 "organization":"HOME",
 "department":"none",
 "active":true
-}```
+}
+```
 
 Web User Environment (WUE) allows the user to register their identities, providing a user interface that makes more friendly the new user registration. Behind this interface, one of the above mentioned methods is used.
 
