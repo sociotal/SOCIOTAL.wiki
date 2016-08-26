@@ -324,7 +324,7 @@ URL Params:
         
 
 ***
-##Process Modelling: Composition API
+##Composition API
 These APIs allow a user to create compositions between triggers and actions of different Channels. 
 A trigger, registered in a business logic composition, is a condition to be evaluated on the incoming data on the source entity. An action is the set of operations to be executed on the destination entity when the trigger is valid. 	
 First three methods aim to handle the management of Composition objects. A Composition object is composed by a trigger for the source entity and an action for a destination entity.
