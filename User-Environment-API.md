@@ -29,7 +29,7 @@ ALL the endpoints requests and response bodies are represented in **JSON** forma
 A **Channel** is an API connector that allows interfacing the UserEnv to a SocIoTal API (eg. A SocIoTal Context Manager) or to a 3rd party device API (e.g., Xively), or a social/online service (eg. Facebook). Each category of device or services to be managed in the UserEnv will have a corresponding Channel.
 
 ### createChannel
-Create a new Channel inside the User Environment. A Channel is created following a set of templates. One of this template is the SocIoTal Channel. 
+Creates a new Channel inside the User Environment. A Channel is created following a set of templates. One of this template is the SocIoTal Channel. 
 
 ```
 POST /channels?access_token=AUTH_TOKEN
@@ -79,7 +79,7 @@ HEADERS:
 ***
 
 ### updateChannel
-Update a user's Channel inside the User Environment.
+Updates a previously created channel inside the User Environment.
 
 ```
 PUT /channels/:channelId?access_token=AUTH_TOKEN
@@ -134,7 +134,7 @@ HEADERS:
 ***
 
 ### deleteChannel
-Remove a user's Channel from the User Environment.
+Removes a user's Channel from the User Environment.
 
 ```
 DELETE /channels/:channelId?access_token=AUTH_TOKEN
@@ -214,7 +214,7 @@ GET /channels?access_token=AUTH_TOKEN
 ***
 
 ### getChannelInformation
-Return a Channel data representation
+Returns a Channel data representation
 
 ```
 GET /channels/:channelId?access_token=AUTH_TOKEN
@@ -331,7 +331,7 @@ First three methods aim to handle the management of Composition objects. A Compo
 
 
 ### addComposition
-To connect a source Channel that produces data, to a target Channel able to receive and read the data. This data is the result of a triggered composition. 
+To connect a source Channel that produces data to a target Channel able to receive and read the data. This data is the result of a triggered composition. 
 
 ```
 POST /channels/:channelId/compositions?access_token=AUTH_TOKEN
@@ -446,7 +446,7 @@ HEADERS:
 ***
 
 ### getCompositionsList
-Return all the Compositions for a Channel
+Returns all the Compositions for a Channel
 
 ```
 GET /channels/:channelId/compositions?access_token=AUTH_TOKEN
@@ -510,7 +510,7 @@ URL Params:
 ***
 
 ### getComposition
-Return a Composition representation given a Channel
+Returns a Composition representation given a Channel
 
 ```
 GET /channels/:channelId/compositions/:compositionId?access_token=AUTH_TOKEN
@@ -560,7 +560,7 @@ URL Params:
 ***
 
 ### updateComposition
-Update a Composition for a Channel
+Updates a Composition for a Channel
 
 ```
 PUT /channels/:channelId/compositions/:compositionId?access_token=AUTH_TOKEN
@@ -645,7 +645,7 @@ HEADERS:
 ***
 
 ### deleteComposition
-Remove a Channel Composition from the User Environment.
+Removes a Channel Composition from the User Environment.
 
 ```
 DELETE /channels/:channelId/compositions/:compositionId?access_token=AUTH_TOKEN
@@ -673,7 +673,7 @@ This API allows users to add a new virtual entity representing a smartphone and 
 Currently, only Android platform is supported.
 
 ### registerDevice
-Register an Android smartphone device giving a GCM (Google Cloud Messaging) token. It is useful to send push notification from the User Environment.
+Registers an Android smartphone device giving a GCM (Google Cloud Messaging) token. It is useful to send push notification from the User Environment.
 
 ```
 POST /users/devices/register?access_token=AUTH_TOKEN
