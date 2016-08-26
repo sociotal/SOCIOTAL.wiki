@@ -148,6 +148,7 @@ NOTE: If you create the user through the WUE interface, you will need to set man
 
 1-	We need a token (not necessary linked to any community) that identifies us as platform user. This time, we will request it using the user ID (and simpleRequest method)
 
+```json
 POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
 Host: platform.sociotal.eu:8443 (https)
 Content-Type: application/json
@@ -158,6 +159,8 @@ Payload:
    "password":"passAlice",
    "domainName":"Default"
 }
+```
+
 Response: 13dae75cdabb4f4b8e6870bba6bb709f
 We can obtain the Alice (user) ID from Alice dashboard, by click on “Alice” name (top right corner)
 
@@ -167,7 +170,8 @@ _**Fig 8. Alice WUE dashboard**_
 
 2-	Once we have a valid token, we can call “modifyUser” method, setting the “userName” parameter the same you used in the WUE registration:
 
-`PUT /SocIoTal_COMM_V1/USERS/modifyUser HTTP/1.1
+```json
+PUT /SocIoTal_COMM_V1/USERS/modifyUser HTTP/1.1
 Host: platform.sociotal.eu:8443
 Accept: application/json
 Community-Token: 13dae75cdabb4f4b8e6870bba6bb709f
@@ -177,7 +181,8 @@ Cache-Control: no-cache
 "userName":"Alice",
 "domainName":"Default",
 "active":true
-}`
+}
+```
 
 Here, you can include as many parameters as you want to modify, following the same structure used in addUser method.
 
@@ -190,22 +195,25 @@ a)	We can do a login (userName/password) within the WUE, as shown in Create a So
 b)	We can request a Community Token and directly use the [SocIoTal Communities Manager](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#sociotal-communities-manager) and/or the [Context Manager APIs](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#sociotal-context-manager-api) to create communities, register devices, add users or share information.
 To request a token (initially not linked to any community) we can use any of the available methods:
 
-`POST /SocIoTal_COMM_V1/TOKEN/request HTTP/1.1
+POST /SocIoTal_COMM_V1/TOKEN/request HTTP/1.1
 Host: platform.sociotal.eu:8443 (https)
 Content-Type: application/json
 Cache-Control: no-cache`
 
 Payload:
 
-`{
+```json
+{
    "userName":"Alice",
    "password":"passAlice",
    "domainName":"Default"
-}`
+}
+```
 
  We will get the UUID token that later will be used in further HTTP Requests and identifies and authenticates Alice:
 
-`{
+```json
+{
     "values": {
         "token": {
             "methods": [
@@ -227,7 +235,8 @@ Payload:
         }
     },
     "communityToken": "f6dfacabaa8f4fe6a783051b38770d5f"
-}`
+}
+```
 
 With this token, we can create directly a community using “create” method:
 
@@ -237,7 +246,8 @@ Content-Type: application/json
 Community-Token: f6dfacabaa8f4fe6a783051b38770d5f
 Cache-Control: no-cache
 
-`{
+```json
+{
 "description":"Alice Own Comm",
 "communityName": "AliceOwn",
 "contact":{
@@ -246,11 +256,13 @@ Cache-Control: no-cache
 "extraData":{
     "extradesc":"This is reserved for Alice purposes"
     }
-}`
+}
+```
 
 Having as a response, the Id, name, Owner and domain where the new community has been created
 
-`{
+```json
+{
     "community": {
         "id": "48ed9867307848caa43e3311d83130b1",
         "name": "AliceOwn"
@@ -263,7 +275,8 @@ Having as a response, the Id, name, Owner and domain where the new community has
         "id": "86f27b97-b8e4-4290-88d0-63625c6d73b3",
         "userName": "Alice"
     }
-}`
+}
+```
 
 From the WUE Alice dashboard (Fig 7) we can also create a community. Just, by clicking the “Create Community” button.
 
@@ -312,7 +325,8 @@ The same can be done using directly the SocIoTal ComM API (WUE uses these method
 
 1-	As “Alice” user, we request a Community-Token to operate with SocIoTal Communities. In this case, as we want to work with “MyFamily” community, the token must be scoped to this community
 
-`POST /SocIoTal_COMM_V1/TOKEN/request HTTP/1.1
+```json
+POST /SocIoTal_COMM_V1/TOKEN/request HTTP/1.1
 Host: platform.sociotal.eu:8443
 Content-Type: application/json
 Cache-Control: no-cache
@@ -322,11 +336,13 @@ Cache-Control: no-cache
 "password":"passAlice",
 "domainName":"Default",
 "communityName":"MyFamily"
-}`
+}
+```
   
 This way, the retrieved Community-Token is linked to user Alice and MyFamily community
 
-`{
+```json
+{
     "values": {
         "token": {
             "methods": [
@@ -362,20 +378,24 @@ This way, the retrieved Community-Token is linked to user Alice and MyFamily com
         }
     },
     "communityToken": "94c11d9264e2428799539ac906ac3fbb"
-}`
+}
+```
 
 2-	In order to add a user to a community, its user Id is required. We know the username (Relative_01) so, with the obtained Community-Token and the “[Get user Info by Name](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#get-user-info-by-name)” method, we will obtain the description of the user (and its id)
 
-`GET /SocIoTal_COMM_V1/USERS/getUserInfobyName/Relative_01 HTTP/1.1
+```json
+GET /SocIoTal_COMM_V1/USERS/getUserInfobyName/Relative_01 HTTP/1.1
 Host: platform.sociotal.eu:8443
 Content-Type: application/json
 Community-Token: 94c11d9264e2428799539ac906ac3fbb
 Accept-Type: application/json
-Cache-Control: no-cache`
+Cache-Control: no-cache
+```
 
 Response:
 
-`{
+```json
+{
     "users": [
         {
             "formatted": "Alice Grandfather Tom",
@@ -410,11 +430,13 @@ Response:
             ]
         }
     ]
-}`
+}
+```
 
 3-	With the proper user ID and the Community-Token, now Alice can add Relative_01 to her community, as a member
 
-`PUT /SocIoTal_COMM_V1/COMMUNITIES/assignRole HTTP/1.1
+```json
+PUT /SocIoTal_COMM_V1/COMMUNITIES/assignRole HTTP/1.1
 Host: platform.sociotal.eu:8443
 Content-Type: application/json
 Community-Token: 94c11d9264e2428799539ac906ac3fbb
@@ -444,7 +466,8 @@ The response now will point the role, the community and the user we’ve just ad
         "id": "0c194bb5-4600-4771-81fe-3b6c09681ad5",
         "userName": "Relative_01"
     }
-}`
+}
+```
 
 Once we’ve added both users (Relative_01 and Relative_02), the MyFamily community will look like this:
  
@@ -474,7 +497,8 @@ Using the SocIoTal CM API, the steps will be:
 
 1-	Request a Community-Token (now as Relative_02 user) to operate with SocIoTal Communities. In this case, as we want to work with “MyFamily” community, the token must be scoped to this community. This way, when we later use this token to register the device, the CM will automatically assign it to MyFamily community and Relative_02 as its owner.
 
-`POST /SocIoTal_COMM_V1/TOKEN/request HTTP/1.1
+```json
+POST /SocIoTal_COMM_V1/TOKEN/request HTTP/1.1
 Host: platform.sociotal.eu:8443
 Content-Type: application/json
 Cache-Control: no-cache
@@ -484,11 +508,13 @@ Cache-Control: no-cache
 "password":"passRelative_02",
 "domainName":"Default",
 "communityName":"MyFamily"
-}`
+}
+```
 
 As a response:
 
-`{
+```json
+{
     "values": {
         "token": {
             "methods": [
@@ -524,11 +550,13 @@ As a response:
         }
     },
     "communityToken": "d1cedc1843324131a6a9fa37afdc485c"
-}`
+}
+```
 
 2-	To create a new entity, we can follow different ways, depending on the use of pure NGSI we want. We can use NGSI9 registerContext if we want to create a registry in the SocIoTal context entities directory and an NGSI10 updateContext (append) if we want later to provide context info OR, in this case, use the EXTENDED createContextEntity to do both actions in just one HTTP call. Either the way we use, we need to attach (in header) a valid Community-Token
 
-`POST /SocIoTal_CM_REST_V3/EXTENDED/createContextEntity HTTP/1.1
+```json
+POST /SocIoTal_CM_REST_V3/EXTENDED/createContextEntity HTTP/1.1
 Host: platform.sociotal.eu:8443
 Accept: application/json
 Content-Type: application/json
@@ -553,16 +581,19 @@ Cache-Control: no-cache
 	}],
 	"duration": "PT1H",
 	"providingApplication": "http://platform.sociotal.eu:3500/SocIoTal_CM_REST_V3/NGSI10_API"
-}` 
+}
+```
 
 Response
 
-`{
+```json
+{
     "id": "SocIoTal:SAN:MobileLoc:Mother",
     "duration": "PT1H",
     "registrationId": "57b492e8d9a45c626dc575a1",
     "communityId": "15a4bc07a9ce446784ee0780ce437582"
-}`
+}
+```
 
 After registering a device for every community member, MyFamily community have three members: Alice, Relative_01 (Grandfather) and Relative_02 (Mother) and three devices: “GrandPa”, “Mother” and “Alice”.
 
@@ -596,7 +627,8 @@ This set of data is used by the app to form and execute the API calls required t
 
 1-	With provided User, Pass, Community and Domain data and the URL to the selected platform, creates and executes a token [simpleRequest](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#simple-token-request-by-username) method:
 
-`POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
+```json
+POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
 Host: platform.sociotal.eu:3500
 Content-Type: application/json
 Cache-Control: no-cache
@@ -605,7 +637,8 @@ Cache-Control: no-cache
 "password":"passRelative_01",
 "domainName":"Default",
 "communityName":"MyFamily"
-}`
+}
+```
 
 *Notice the method uses “domainName” instead of “domain ID”. Currently “Default/default” is managed by the platform but the corresponding domain name/id will be easily obtained through an existing method (but not yet documented) provided by the Communities API.
 
@@ -613,7 +646,8 @@ Response: fdc94b84c1a34af4becf220e87c03c18
 
 2-	The obtained Community Token identifies the user and the community. Now, the APK creates and executes the SocIoTal CM [updateContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#updatecontext) method
 
-`POST /SocIoTal_CM_REST_V3/NGSI10_API/updateContext HTTP/1.1
+```json
+POST /SocIoTal_CM_REST_V3/NGSI10_API/updateContext HTTP/1.1
 Host: platform.sociotal.eu:3500
 Accept: application/json
 Content-Type: application/json
@@ -632,7 +666,8 @@ Cache-Control: no-cache
         }]
     }],
     "updateAction": "UPDATE"
-}`
+}
+```
 
  The platform will return an HTTP 200 OK message when the updateContext has been properly executed and the data relies now in the SocIoTal CM instance.
 
@@ -649,7 +684,8 @@ To close this demo, we will show a direct query using the SocIoTal CM API (imple
 1-	First, we need a Community-Token scoped to “MyFamily” community. We can use any of the methods already shown in 
 this demo or documented in the [Communities WiKi](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Communities-Manager#sociotal-communities-manager):
 
-`POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
+```json
+POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
 Host: platform.sociotal.eu:8443
 Content-Type: application/json
 Cache-Control: no-cache
@@ -658,21 +694,25 @@ Cache-Control: no-cache
 "password":"passAlice",
 "domainName":"Default",
 "communityName":"MyFamily"
-}`
+}
+```
 
 Response: bd0b8c10367b444486b0eaf0079a0275
 
 2-	Then, we can execute a simple queryContext (we will use here the [EXTENDED queryContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#querycontext-by-entityid)) to ask for a concrete device:
 
-`GET /SocIoTal_CM_REST_V3/EXTENDED/queryContext/SocIoTal:SAN:MobileLoc:GrandPa HTTP/1.1
+```json
+GET /SocIoTal_CM_REST_V3/EXTENDED/queryContext/SocIoTal:SAN:MobileLoc:GrandPa HTTP/1.1
 Host: platform.sociotal.eu:8443
 Accept: application/json
 Community-Token: bd0b8c10367b444486b0eaf0079a0275
-Cache-Control: no-cache`
+Cache-Control: no-cache
+```
 
 Response
 
-`{
+```json
+{
     "contextResponses": [
         {
             "statusCode": {
@@ -727,7 +767,8 @@ Response
             }
         }
     ]
-}`
+}
+```
 
 And here we obtain the last update on GrandPa device. We can play with [NGSI10 SocIoTal CM queryContext](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#querycontext) method to obtain all registered devices or perform any search. [NGSI9 SocIoTal CM discoverContextAvailability](https://github.com/sociotal/SOCIOTAL/wiki/SocIoTal-Context-Manager#discovercontextavailability) will help on discover available devices and context information.
 
@@ -743,7 +784,8 @@ To perform a subscription to any device belonging to MyFamily (here we show ONCH
 
 1-	First, as in most operations involving communities, we need a Community-Token scoped to “MyFamily” community. This way, we will be able to access all devices registered within this community:
 
-`POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
+```json
+POST /SocIoTal_COMM_V1/TOKEN/simpleRequest HTTP/1.1
 Host: platform.sociotal.eu:8443
 Content-Type: application/json
 Cache-Control: no-cache
@@ -752,13 +794,15 @@ Cache-Control: no-cache
 "password":"passAlice",
 "domainName":"Default",
 "communityName":"MyFamily"
-}`
+}
+```
 
 Response: 9da287d5171c435f817c0909a727e10b
 
 2-	Perform subscribeContext operation:
 
-`POST /SocIoTal_CM_REST_V3/NGSI10_API/subscribeContext HTTP/1.1
+```json
+POST /SocIoTal_CM_REST_V3/NGSI10_API/subscribeContext HTTP/1.1
 Host: platform.sociotal.eu:8443
 Accept: application/json
 Content-Type: application/json
@@ -783,19 +827,22 @@ Cache-Control: no-cache
        }
    ],
    "throttling": "PT5S"
-}`
+}
+```
 
 With this request, we’re asking SocIoTal CM to send an HTTP POST to [http://193.143.201.50:3570/Callback_Apps/Listeners/LogWriterFile](http://193.143.201.50:3570/Callback_Apps/Listeners/LogWriterFile) every time any change on “location” is reported by ANY MobileLoc belonging to SocIoTal:SAN deployment registered in MyFamily community. This is, when any of the three registered devices reports a new location.
 
 The response:
 
-`{
+```json
+{
     "subscribeResponse": {
         "duration": "P1D",
         "throttling": "PT5S",
         "subscriptionId": "57b5cc70d9a45c626dc575a4"
     }
-}`
+}
+```
 
 Reports everything was fine and requested subscription was registered.
 
