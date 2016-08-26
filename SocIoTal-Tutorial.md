@@ -92,8 +92,7 @@ HEADERS
                     Content-type       application/json
 
 Payload (example)
-```json
-`{
+```json{
 "userName":"Alice",
 "nickName":"aliceTest",
 "formatted": "Alice Community Testing",
