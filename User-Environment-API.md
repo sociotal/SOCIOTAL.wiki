@@ -272,7 +272,7 @@ URL Params:
 ***
 
 ### getChannelData
-Return the data stored in the channel of all the Channels belonging to a user.
+Get data stored in the channel or a list of channels belonging to a user.
 
 ```
 GET /channels/:id/data?access_token=AUTH_TOKEN&limit=2&skip=0
