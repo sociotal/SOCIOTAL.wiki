@@ -30,29 +30,29 @@ The library of the Group Manager Client can be used on Android devices, and the 
   
 
 ### Example
-    
+
     import java.util.ArrayList;
-import java.util.List;
-import org.umu.https.contextmanager.client.HTTPContextManagerClient;
-import org.umu.https.contextmanager.messages.ContextManagerMessage;
-import org.umu.https.contextmanager.messages.QueryContextMessage;
-import org.umu.https.contextmanager.messages.QueryContextResponse;
-import org.umu.https.contextmanager.messages.UpdateContextMessage;
-import org.umu.https.groupmanager.client.GroupManagerClient;
-import org.umu.https.groupmanager.client.GroupManagerClientUtils;
-import org.umu.https.groupmanager.client.Settings;
-import org.umu.https.groupmanager.cpabe.CPABEObject;
-import org.umu.https.groupmanager.cpabe.CPABEOperator;
-import org.umu.https.groupmanager.cpabe.CPABEPolicy;
+    import java.util.List;
+    import org.umu.https.contextmanager.client.HTTPContextManagerClient;
+    import org.umu.https.contextmanager.messages.ContextManagerMessage;
+    import org.umu.https.contextmanager.messages.QueryContextMessage;
+    import org.umu.https.contextmanager.messages.QueryContextResponse;
+    import org.umu.https.contextmanager.messages.UpdateContextMessage;
+    import org.umu.https.groupmanager.client.GroupManagerClient;
+    import org.umu.https.groupmanager.client.GroupManagerClientUtils;
+    import org.umu.https.groupmanager.client.Settings;
+    import org.umu.https.groupmanager.cpabe.CPABEObject;
+    import org.umu.https.groupmanager.cpabe.CPABEOperator;
+    import org.umu.https.groupmanager.cpabe.CPABEPolicy;
 
-import es.um.security.idm.tokens.Token;
-import es.um.security.idm.user.IdMUser;
-import es.um.security.idm.user.IdMUserException;
-import es.um.security.idm.user.implementation.KeyRockIdMUserClient;
-import es.um.security.utilities.Protocols;
+    import es.um.security.idm.tokens.Token;
+    import es.um.security.idm.user.IdMUser;
+    import es.um.security.idm.user.IdMUserException;
+    import es.um.security.idm.user.implementation.KeyRockIdMUserClient;
+    import es.um.security.utilities.Protocols;
 
 
-public class HTTPSGroupManagerClientTestSimple {
+    public class HTTPSGroupManagerClientTestSimple {
 	private static final String CPABEKEY_FILE = "sharing_material_folder\\cpabe_key.txt";
 	private static final String PUBLICPARAMETERS_FILE = "sharing_material_folder\\public_parameters.txt";
 	private static final String AA_IP = "https://platform.sociotal.eu:8443/AttributeAuthorityServlet/AttributeAuthority";
