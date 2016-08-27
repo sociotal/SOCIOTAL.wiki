@@ -144,3 +144,39 @@ By making use of the Group Manager Client library, we have developed and Android
 
 ### 3. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_3.png" width="150">
+
+### 4. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_4.png" width="150">
+
+### 5. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_5.png" width="150">
+
+### 6. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_6.png" width="150">
+
+### 7. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_7.png" width="150">
+
+### 8. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_8.png" width="150">
+
+### 9. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_9.png" width="150">
+
+### 10. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_10.png" width="150">
+
+### 11. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_11.png" width="150">
+
+### 12. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_12.png" width="150">
+
+### 13. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_13.png" width="150">
+
+### 14. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_14.png" width="150">
+
+### 15. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_15.png" width="150">
