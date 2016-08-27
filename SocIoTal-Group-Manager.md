@@ -133,49 +133,49 @@ The library of the Group Manager Client can be used on Android devices, and the 
 
 # SocIoTal Bubbles Android Application
 
-By making use of the Group Manager Client library, we have developed and Android Application to provide data sharing procedures within SocIoTal bubbles. Below, a summary of the main steps of this application is provided.
+By making use of the Group Manager Client library, we have developed and Android Application to provide data sharing procedures within SocIoTal bubbles. Before giving a description of the application's functionality, let us assume the user has already defined different communities and bubbles through the Web User Environment.
+https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/communities.png
+Below, a summary of the main steps of this application is provided.
 
 ### 1. Once you have installed the apk, the main screen is shown, in which you can provide your user ID and password that you provided when registering in the SocIoTal IdM.
 
-<p style="text-align:center;"><img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_1.png" width="150"></p>
+<p style="text-align:center"><img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_1.png" width="150"> </p>
 
 ### 2. Note that you can configure the application by making use of the Settings menu. 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_2.png" width="150">
 
-### 3. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 3. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_3.png" width="150">
 
-### 4. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 4. When login, the application will detect if the user already has the cryptographic material required to sharin within bubbles. 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_4.png" width="150">
 
-### 5. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 5. If not, the user is forced to get this material (CP-ABE key and Public Parameters) from the Attribute Authority
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_5.png" width="150">
 
-### 6. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 6. When the user has obtained the required cryptographic material, she is able to see her attributes (associated to the CP-ABE key previously obtained and share within bubbles
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_6.png" width="150">
 
-### 7. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 7. The aspect of the My Attributes screen.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_7.png" width="150">
 
-### 8. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 8. If the user makes clic on Go to Share, the first screen contains the communities of that user
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_8.png" width="150">
 
-### 9. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 9. In this case, she clics on the second community in which a bubbles is defined. On the one hand, the members field indicates the entities that are associated to this bubble. On the other hand, the Policy makes reference to the CP-ABE policy that is employed to encrypt all the information of the entities associated to this bubble.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_9.png" width="150">
 
-### 10. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 10. When clics, the user can see the entities of that bubble, as well as the attributes of each entity.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_10.png" width="150">
-
-### 11. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_11.png" width="150">
 
-### 12. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 11. The user is able to query each attribute of each entity of the bubble by clicking on Query (e.g. the attribute Location)
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_12.png" width="150">
 
-### 13. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 12. The user is able to update each attribute of each entity of the bubble by clicking on Update. In this case, she is asked to encrypt the value of the attribute being specified.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_13.png" width="150">
 
-### 14. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 13. When she specifies the new value, it is encrypted with the policy that was defined for that bubble
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_14.png" width="150">
 
 ### 15. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
