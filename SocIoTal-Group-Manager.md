@@ -131,4 +131,7 @@ The library of the Group Manager Client can be used on Android devices, and the 
 	}
     }
 
-<div style="text-align:center"><img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_1.png" width="80">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_1.png" width="80">{: .callout}
+.callout {
+    float: center;
+}
