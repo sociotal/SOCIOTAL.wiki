@@ -30,6 +30,7 @@ The library of the Group Manager Client can be used on Android devices, and the 
   
 
 ### Example
+
 import java.util.ArrayList;
 import java.util.List;
 import org.umu.https.contextmanager.client.HTTPContextManagerClient;
