@@ -133,9 +133,7 @@ The library of the Group Manager Client can be used on Android devices, and the 
 
 # SocIoTal Bubbles Android Application
 
-By making use of the Group Manager Client library, we have developed and Android Application to provide data sharing procedures within SocIoTal bubbles. Before giving a description of the application's functionality, let us assume the user has already defined different communities and bubbles through the Web User Environment.
-https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/communities.png
-Below, a summary of the main steps of this application is provided.
+By making use of the Group Manager Client library, we have developed and Android Application to provide data sharing procedures within SocIoTal bubbles. Before giving a description of the application's functionality, let us assume the user has already defined different communities and bubbles through the Web User Environment. Below, a summary of the main steps of this application is provided.
 
 ### 1. Once you have installed the apk, the main screen is shown, in which you can provide your user ID and password that you provided when registering in the SocIoTal IdM.
 
@@ -159,8 +157,12 @@ Below, a summary of the main steps of this application is provided.
 ### 7. The aspect of the My Attributes screen.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_7.png" width="150">
 
-### 8. If the user makes clic on Go to Share, the first screen contains the communities of that user
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_8.png" width="150">
+### 8. If the user makes clic on Go to Share, the first screen contains the communities of that user (left image). We see the user had already defined those communities through the WUE (right image).
+
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_8.png" 
+width="150">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/communities.png" width="150">
+
 
 ### 9. In this case, she clics on the second community in which a bubbles is defined. On the one hand, the members field indicates the entities that are associated to this bubble. On the other hand, the Policy makes reference to the CP-ABE policy that is employed to encrypt all the information of the entities associated to this bubble.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_9.png" width="150">
