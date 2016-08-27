@@ -130,3 +130,6 @@ The library of the Group Manager Client can be used on Android devices, and the 
 		String answer = cmc.getAccess(CONTEXTMANAGER_IP + UPDATECONTEXT_URI, updateContextmessage, "communityToken");
 	}
 }
+
+
+![](https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_1.png)
