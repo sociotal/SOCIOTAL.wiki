@@ -137,9 +137,10 @@ By making use of the Group Manager Client library, we have developed and Android
 
 ### 1. Once you have installed the apk, the main screen is shown, in which you can provide your user ID and password that you provided when registering in the SocIoTal IdM.
 
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_1.png" width="150" class="centerImage">
+<p style="text-align:center;"><img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_1.png" width="150"></p>
 
 ### 2. Note that you can configure the application by making use of the Settings menu. 
-<center><img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_2.png" width="150"></center>
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_2.png" width="150">
 
-### 3. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessb
+### 3. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_3.png" width="150">
