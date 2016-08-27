@@ -131,4 +131,12 @@ The library of the Group Manager Client can be used on Android devices, and the 
 	}
     }
 
+# SocIoTal Bubbles Android Application
+
+By making use of the Group Manager Client library, we have developed and Android Application to provide data sharing procedures within SocIoTal bubbles. Below, a summary of the main steps of this application is provided.
+
+## 1. Once you have installed the apk, the main screen is shown, in which you can provide your user ID and password that you provided when registering in the SocIoTal IdM.
+
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_1.png" width="150">
+
+## 2. Once you have installed the apk, the main screen is shown, in which you can provide your user ID and password that you provided when registering in the SocIoTal IdM.
