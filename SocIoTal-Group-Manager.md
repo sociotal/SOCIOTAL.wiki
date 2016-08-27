@@ -30,13 +30,10 @@ The library of the Group Manager Client can be used on Android devices, and the 
   
 
 ### Example
-
-
-
-
-import java.util.ArrayList;
-import java.util.List;
-import org.umu.https.contextmanager.client.HTTPContextManagerClient;
-import org.umu.https.contextmanager.messages.ContextManagerMessage;
-import org.umu.https.contextmanager.messages.QueryContextMessage;
-import org.umu.https.contextmanager.messages.QueryContextResponse;
+    
+    import java.util.ArrayList;
+    import java.util.List;
+    import org.umu.https.contextmanager.client.HTTPContextManagerClient;
+    import org.umu.https.contextmanager.messages.ContextManagerMessage;
+    import org.umu.https.contextmanager.messages.QueryContextMessage;
+    import org.umu.https.contextmanager.messages.QueryContextResponse;
