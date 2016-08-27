@@ -161,11 +161,13 @@ By making use of the Group Manager Client library, we have developed and Android
 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_8.png" 
 width="150">
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/communities.png" width="150">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/communities.png" width="600">
 
 
 ### 9. In this case, she clics on the second community in which a bubbles is defined. On the one hand, the members field indicates the entities that are associated to this bubble. On the other hand, the Policy makes reference to the CP-ABE policy that is employed to encrypt all the information of the entities associated to this bubble.
+
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_9.png" width="150">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubble.png" width="600">
 
 ### 10. When clics, the user can see the entities of that bubble, as well as the attributes of each entity.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_10.png" width="150">
@@ -177,8 +179,9 @@ width="150">
 ### 12. The user is able to update each attribute of each entity of the bubble by clicking on Update. In this case, she is asked to encrypt the value of the attribute being specified.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_13.png" width="150">
 
-### 13. When she specifies the new value, it is encrypted with the policy that was defined for that bubble
+### 13. When she specifies the new value, it is encrypted with the policy that was defined for that bubble. We see the effect on the WUE.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_14.png" width="150">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/encrypted.png" width="600">
 
-### 15. The aspect of the Settings menu. Important: you need to download the certificates folder and make them accessible to the application by specifying it in the Certificates Folder option
+### 14. Finally, she is able to decrypt the new value.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_15.png" width="150">
