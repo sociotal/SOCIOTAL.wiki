@@ -70,44 +70,6 @@ The cryptographic credential from the issuer (a binary file), which is given a c
 
 Request Credential structure example	
 
-   <CredentialStructure xmlns="http://www.zurich.ibm.com/security/idemix/credentialStructure" xsi:schemaLocation="http://www.zurich.ibm.com/security/idemix/credentialStructure ./xsd/CredentialStructure.xsd">
-   <References>
-       <IssuerPublicKey>http://host:port/idemix/files/ipk.xml</IssuerPublicKey>
-   </References>
-   <Attributes>
-      <Attribute issuanceMode="known" name="id" type="string"/>
-      <Attribute issuanceMode="known" name="userName" type="string"/>
-      <Attribute issuanceMode="known" name="domain_id" type="string"/>
-      <Attribute issuanceMode="known" name="name" type="string"/>
-      <Attribute issuanceMode="known" name="active" type="string"/>
-      <Attribute issuanceMode="known" name="email" type="string"/>
-      <Attribute issuanceMode="known" name="nickName" type="string"/>
-      <Attribute issuanceMode="known" name="country" type="string"/>
-      <Attribute issuanceMode="known" name="locality" type="string"/>
-      <Attribute issuanceMode="known" name="postalCode" type="string"/>
-      <Attribute issuanceMode="known" name="streetAddress" type="string"/>
-      <Attribute issuanceMode="known" name="department" type="string"/>
-      <Attribute issuanceMode="known" name="organization" type="string"/>
-   </Attributes>
-   <Features/>
-   <Implementation>
-    <AttributeOrder>
-         <Attribute name="id">1</Attribute>
-        <Attribute name="userName">2</Attribute>
-        <Attribute name="domain_id">3</Attribute>
-        <Attribute name="name">4</Attribute>
-        <Attribute name="active">5</Attribute>
-        <Attribute name="email">6</Attribute>
-        <Attribute name="nickName">7</Attribute>
-        <Attribute name="country">8</Attribute>
-        <Attribute name="locality">9</Attribute>
-        <Attribute name="postalCode">10</Attribute>
-        <Attribute name="streetAddress">11</Attribute>
-        <Attribute name="department">12</Attribute>
-        <Attribute name="organization">13</Attribute>
-    </AttributeOrder>
-</Implementation>
- </CredentialStructure>
 
 
 
@@ -127,34 +89,6 @@ Parameters:
 Return value	
 Indicates whether the proof is valid or not according to the proof specification and the credential passed as parameters
 
-Request proof structure example	
-   <?xml version="1.0" encoding="UTF-8"?>
-   <ProofSpec xmlns="http://www.zurich.ibm.com/security/idemix"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://www.zurich.ibm.com/security/idemix xsd/ProofSpec.xsd">
-
-  <Declaration>
-   
-  <AttributeId name="id1" proofMode="unrevealed" type="int" />
-  <AttributeId name="id2" proofMode="unrevealed" type="int" />
-  </Declaration>
-
-  <Specification>
-  <Credentials>
-  <Credential name="someRandomName"          credStruct="http://sociotal.inf.um.es/idemix/files/credstruct1a.xml" >
-  <Attribute name="attr1">id1</Attribute>
-  <Attribute name="attr2">id2</Attribute>
-  </Credential>
-  </Credentials>
-  <EnumAttributes />
-  <Inequalities />
-  <Commitments />
-  <Representations />
-  <Pseudonyms />
-  <VerifiableEncryptions />
-  <Messages />
-  </Specification>
-  </ProofSpec>
 
 
 **getCapabilityToken**
