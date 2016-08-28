@@ -34,6 +34,13 @@ This first proof-of-concept android app provides three main functionalities:
 
 The application requires a proper certificate signed by the CA. The certificate is used to authenticate the user against the Issuer Server. The communication with the Issuer is done by HTTPs. The app already includes a valid certificate for testing purposes. Notice that the Issuer web container (i.e. Apache Tomcat) is configured to trust the certificate signed by the CA.
 
+Following figure shows three screen shoots of the IdM android app
+
+![IdM app screeshots](https://github.com/sociotal/IdentityManager/blob/master/SocIoTal-IdM-Android-Client/documentation/idm-app.png)
+
+
+
+
 Idemix cryptographic library requires the recipient (the client user) to share the same Idemix system parameters and group parameters with the Issuer Server. These parameters are public and accessible by two configuration files. The android client is already configured to read from these two files to perform the cryptographic operations required in the issuance and proving Idemix operations.
 
 SYSTEM_PARAM_LOCATION = "http://host:port/idemix/files/sp.xml";
