@@ -167,7 +167,7 @@ width="150">
 ### 9. In this case, she clics on the second community in which a bubbles is defined. On the one hand, the members field indicates the entities that are associated to this bubble. On the other hand, the Policy makes reference to the CP-ABE policy that is employed to encrypt all the information of the entities associated to this bubble.
 
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_9.png" width="150">
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubble.png" width="600">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubble.png" width="500">
 
 ### 10. When clics, the user can see the entities of that bubble, as well as the attributes of each entity.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_10.png" width="150">
