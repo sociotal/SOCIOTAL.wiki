@@ -181,7 +181,7 @@ width="150">
 
 ### 13. When she specifies the new value, it is encrypted with the policy that was defined for that bubble. We see the effect on the WUE.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_14.png" width="150">
-<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/encrypted.png" width="600">
+<img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/encrypted.png" width="500">
 
 ### 14. Finally, she is able to decrypt the new value.
 <img src="https://github.com/sociotal/SOCIOTAL/blob/master/documentation/images/bubbles_application_15.png" width="150">
