@@ -14,9 +14,9 @@ Following, there are described the most important concepts to manage SocIoTal co
 
 The following @IP and PORT will be available for testing purposes:  
 
-SocIoTal_CoMM_IP = 193.144.201.50  
+SocIoTal_CoMM_IP = platform.sociotal.eu  
 
-PORT = 3570 
+PORT = http --> 3500 https--> 8443 
 
 ###Register a user
 
