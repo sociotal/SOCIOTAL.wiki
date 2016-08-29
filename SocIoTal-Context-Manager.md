@@ -7,9 +7,9 @@ The first step to use the SocIoTal tools is to create a user (through the call [
 
 The following @IP and PORT will be available for testing purposes:
 
-SocIoTal_CM_V3_IP =  193.144.201.50
+SocIoTal_CM_V3_IP =  platform.sociotal.eu
 
-PORT = 3570
+PORT = http --> 3500   https--> 8443
 
 ## NGSI9 API
 Oriented to Manage Context Entities: define, register, modify, discover and subscribe context entities and their attributes. It can be seen as a **Context Entities Directory** (or a resource directory), providing info about the entities registered and their set of attributes but not attribute values.
