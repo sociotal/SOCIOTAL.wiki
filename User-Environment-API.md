@@ -3,7 +3,9 @@
 
 ##Endpoints Base URL
 
-SocIoTal UserEnv base URL is: **`https://sociotal.crs4.it/api`**
+SocIoTal UserEnv base URL is: **`https://platform.sociotal.eu/api`**
+
+A temporary backup server is also available, with base URL for API: **`https://sociotal.crs4.it/api`**
 
 Although the API endpoints can be reached also through http protocol, **using https protocol is highly recommended**.
 
