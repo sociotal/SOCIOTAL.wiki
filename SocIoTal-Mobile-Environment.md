@@ -8,7 +8,7 @@ Adding device to the user's environment workspace can be done by scanning QR cod
 `{`
     `"sociotal_id": "SocIoTal:Sensor:Fire:Building:Dev_001",`
     `"context": "MyDefualtContext",`
-    `"title": "Alcohol sensor",`
+    `"title": "Fire and hear detector",`
     `"unit": "boolean",`
     `"description": "Fire building detector",`
     `"tags": "fire, public",`
