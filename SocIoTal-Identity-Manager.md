@@ -117,7 +117,7 @@ Return value	Capability token in Json format
 
 **authenticate**
 
-The keyrock authentication service is provided by the Issuer entity. Although the authentication end-point is different from the issuer-end-point the address/port are the same. The java client API provides a method for final user to authenticate themselves against the issuer to obtain a keyrock token.
+The keyrock authentication service is provided by the Issuer entity. Although the authentication end-point is different from the issuer-end-point the address/port are the same. The java client API provides a method for final user to authenticate themselves against the issuer to obtain a keyrock token. It is located in KeyRockManager class.
 
 SocIoTal Server	https://plaltform.sociotal.eu:8443/idemix/KeyRockAuthNServlet
 Method	String authenticate (String username, String userpass)
