@@ -5,7 +5,6 @@
 
 SocIoTal UserEnv base URL is: **`https://platform.sociotal.eu/api`**
 
-A temporary backup server is also available, with base URL for API: **`https://sociotal.crs4.it/api`**
 
 Although the API endpoints can be reached also through http protocol, **using https protocol is highly recommended**.
 
@@ -21,7 +20,7 @@ ALL the endpoints **require** authentication & authorization through an **Author
 AUTH_TOKEN is an unique token associated to a UserEnv user and can be obtained from the user profile web page.
 
 **channelId** is the id of the Channel. You can find it in the url of the channel details page. For example:
-https://sociotal.crs4.it/channels/5g864bdsvd1706fr09c5a88b  --> 5g864bdsvd1706fr09c5a88b is the channel id.
+https://platform.sociotal.eu/channels/5g864bdsvd1706fr09c5a88b  --> 5g864bdsvd1706fr09c5a88b is the channel id.
 
 ##Supported Formats
 ALL the endpoints requests and response bodies are represented in **JSON** format. It is the only supported format.
